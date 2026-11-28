@@ -102,12 +102,10 @@ export function initPitModal({ pits }) {
         close();
       } else if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        // photoViewer.navigate(-1);
-        navigation.previous();
+        event.shiftKey ? photoViewer.navigate(-1) : navigation.previous();
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
-        // photoViewer.navigate(1);
-        navigation.next();
+        event.shiftKey ? photoViewer.navigate(1) : navigation.next();
       }
     });
   }
