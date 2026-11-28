@@ -22,11 +22,11 @@ A small project to document and explore a plantation through an interactive map.
 ```text
 index.html
 styles.css
-pits.js
 app.js
 js/
   map.js
   pit-utils.js
+  pits.js
   modal/
     modal.js
     photo-viewer.js
@@ -39,7 +39,7 @@ js/
 - `js/modal/photo-viewer.js`: photograph loading, display, navigation and touch gestures
 - `js/modal/navigation.js`: previous/next pit navigation
 - `js/pit-utils.js`: shared pit and date formatting helpers
-- `pits.js`: plantation data, exported as an ES module
+- `js/pits.js`: plantation data, exported as an ES module
 
 The description panel is supported when a pit object contains a `description` property. The current `pits.js` data does not provide descriptions, so the panel remains hidden until descriptions are added.
 
