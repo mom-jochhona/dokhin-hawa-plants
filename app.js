@@ -1,4 +1,4 @@
-import { pits } from './pits.js';
+import { pits } from './js/pits.js';
 import { initMap } from './js/map.js';
 import { initPitModal } from './js/modal/modal.js';
 

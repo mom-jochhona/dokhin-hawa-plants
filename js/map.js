@@ -1,4 +1,4 @@
-import { pits } from '../pits.js';
+import { pits } from './pits.js';
 import { getPitId } from './pit-utils.js';
 
 const mapSettings = {
