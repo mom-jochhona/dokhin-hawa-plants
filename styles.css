@@ -56,7 +56,7 @@ button:disabled {
   flex: 0 0 var(--header-height);
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 8px;
   padding: 8px 24px;
   background: #fff;
 }
@@ -70,7 +70,7 @@ button:disabled {
 .brand-wordmarks {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
 }
 
 .brand-wordmark {
@@ -437,17 +437,12 @@ button:disabled {
   }
 
   .site-header {
-    gap: 10px;
     padding: 6px 12px;
   }
 
   .brand-logo {
     width: 44px;
     height: 44px;
-  }
-
-  .brand-wordmarks {
-    gap: 8px;
   }
 
   .brand-wordmark {
