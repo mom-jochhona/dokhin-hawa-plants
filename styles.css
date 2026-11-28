@@ -1,6 +1,19 @@
+
 /* =========================================================
-   PAGE AND MAP
+   BASE AND PAGE LAYOUT
 ========================================================= */
+
+:root {
+  --header-height: 76px;
+  --photo-control-size: 62px;
+  --photo-control-font: 48px;
+  --page-bg: #f4f4f4;
+  --modal-bg: #192725;
+}
+
+* {
+  box-sizing: border-box;
+}
 
 html,
 body {
@@ -8,12 +21,13 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: #f4f4f4;
+  background: var(--page-bg);
   font-family: Arial, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
+body {
+  display: flex;
+  flex-direction: column;
 }
 
 [hidden] {
@@ -34,20 +48,94 @@ button:disabled {
   opacity: .35;
 }
 
-.toolbar {
+/* =========================================================
+   BRANDING
+========================================================= */
+
+.site-header {
+  flex: 0 0 var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 24px;
+  background: #fff;
+}
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.brand-wordmarks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-wordmark {
+  display: block;
+  width: auto;
+  height: 42px;
+  object-fit: contain;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 34px;
+  background: #ccc;
+}
+
+.site-footer {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  background: #fff;
+  color: #66716e;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================================
+   MAP
+========================================================= */
+
+#map-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.map-wrap {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
+.map-canvas {
+  width: min(100%, 1772px);
+  height: min(100%, 1000px);
+  background: #fff;
+  box-shadow: 0 1px 8px #0002;
+  touch-action: none;
+}
+
+.toolbar,
+.north-indicator {
   position: fixed;
+}
+
+.toolbar {
   z-index: 10;
-  top: 12px;
+  top: calc(var(--header-height) + 12px);
   left: 12px;
   display: flex;
   gap: 8px;
 }
 
 .north-indicator {
-  position: fixed;
-  top: 20px;
-  right: 28px;
   z-index: 20;
+  top: calc(var(--header-height) + 20px);
+  right: 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -68,29 +156,14 @@ button:disabled {
   font-weight: 700;
 }
 
-.map-wrap {
-  display: grid;
-  width: 100%;
-  height: 100%;
-  place-items: center;
-}
-
-.map-canvas {
-  width: min(100vw, 1772px);
-  height: min(100vh, 1000px);
-  background: #fff;
-  box-shadow: 0 1px 8px #0002;
-  touch-action: none;
-}
-
 /* =========================================================
-   MODAL SHELL
+   MODAL
 ========================================================= */
 
 .modal-overlay {
   position: fixed;
-  inset: 0;
   z-index: 30;
+  inset: 0;
   display: none;
   place-items: center;
   padding: 2vh 2vw;
@@ -110,14 +183,12 @@ button:disabled {
   min-height: 0;
   overflow: hidden;
   border-radius: 18px;
-  background: #192725;
+  background: var(--modal-bg);
   color: #f5f7f6;
   box-shadow: 0 12px 50px #0006;
 }
 
-/* =========================================================
-   HEADER
-========================================================= */
+/* Modal header */
 
 .modal-header {
   flex: 0 0 auto;
@@ -155,7 +226,7 @@ button:disabled {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: white;
+  color: #fff;
   font-size: 40px;
   line-height: 1;
 }
@@ -164,23 +235,19 @@ button:disabled {
   background: #ffffff18;
 }
 
-/* =========================================================
-   COLLAPSIBLE DESCRIPTION
-========================================================= */
+/* Pit action */
 
 .pit-action-panel {
   flex: 0 0 auto;
   margin: 0 28px;
-  /* border-top: 1px solid #ffffff25;
-  border-bottom: 1px solid #ffffff25; */
 }
 
 .pit-action-panel summary {
   padding: 12px 0;
   cursor: pointer;
-  color: #ff0000;
-  text-transform: uppercase;
+  color: #f00;
   font-size: 20px;
+  text-transform: uppercase;
 }
 
 .pit-action {
@@ -189,17 +256,13 @@ button:disabled {
   line-height: 1.55;
 }
 
-/* =========================================================
-   PHOTO STAGE
-   The stage receives all remaining vertical space.
-   The image is contained, never cropped or distorted.
-========================================================= */
+/* Photo stage */
 
 .photo-stage {
   flex: 1 1 0;
+  width: 100%;
   min-width: 0;
   min-height: 0;
-  width: 100%;
   overflow: hidden;
 }
 
@@ -217,8 +280,8 @@ button:disabled {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: var(--modal-bg);
   touch-action: pan-x pan-y pinch-zoom;
-  background: #192725;
 }
 
 .photo-image {
@@ -230,25 +293,23 @@ button:disabled {
   -webkit-user-drag: none;
 }
 
-/* =========================================================
-   LOADING AND EMPTY/ERROR STATES
-========================================================= */
+/* Photo loading and error states */
 
-.photo-loader {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  background: #192725;
-  font-size: 32px;
-}
-
+.photo-loader,
 .no-photo-message {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+}
+
+.photo-loader {
+  z-index: 2;
+  background: var(--modal-bg);
+  font-size: 32px;
+}
+
+.no-photo-message {
   margin: 0;
   padding: 28px;
   color: #c5cecc;
@@ -256,14 +317,12 @@ button:disabled {
   line-height: 1.5;
 }
 
-/* =========================================================
-   PHOTO NAVIGATION — OVERLAID ON THE IMAGE
-========================================================= */
+/* Photo controls */
 
 .photo-controls {
   position: absolute;
-  inset: 0;
   z-index: 3;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -274,14 +333,14 @@ button:disabled {
 .photo-controls button {
   display: grid;
   place-items: center;
-  width: 62px;
-  height: 62px;
+  width: var(--photo-control-size);
+  height: var(--photo-control-size);
   padding: 0 0 5px;
   border: 0;
   border-radius: 50%;
   background: #0009;
-  color: white;
-  font-size: 48px;
+  color: #fff;
+  font-size: var(--photo-control-font);
   line-height: 1;
   pointer-events: auto;
 }
@@ -294,9 +353,7 @@ button:disabled {
   opacity: .3;
 }
 
-/* =========================================================
-   PHOTO METADATA — OVERLAID ON THE IMAGE
-========================================================= */
+/* Photo metadata */
 
 .photo-date,
 .photo-count {
@@ -305,8 +362,8 @@ button:disabled {
   bottom: 20px;
   padding: 10px 15px;
   border-radius: 7px;
-  color: white;
   background: #000b;
+  color: #fff;
   pointer-events: none;
 }
 
@@ -321,9 +378,7 @@ button:disabled {
   font-size: 15px;
 }
 
-/* =========================================================
-   PIT NAVIGATION FOOTER
-========================================================= */
+/* Pit navigation */
 
 .pit-footer {
   flex: 0 0 auto;
@@ -344,7 +399,7 @@ button:disabled {
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: white;
+  color: #fff;
   font-size: 18px;
   font-weight: 600;
   text-align: left;
@@ -371,12 +426,41 @@ button:disabled {
 }
 
 /* =========================================================
-   MOBILE — FULL-SCREEN MODAL
+   MOBILE
 ========================================================= */
 
 @media (max-width: 700px) {
+  :root {
+    --header-height: 64px;
+    --photo-control-size: 44px;
+    --photo-control-font: 34px;
+  }
+
+  .site-header {
+    gap: 10px;
+    padding: 6px 12px;
+  }
+
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-wordmarks {
+    gap: 8px;
+  }
+
+  .brand-wordmark {
+    height: 30px;
+  }
+
+  .brand-divider {
+    height: 26px;
+  }
+
+  /* Full-screen modal */
+
   .modal-overlay {
-    display: none;
     padding: 0;
   }
 
@@ -425,14 +509,10 @@ button:disabled {
     font-size: 14px;
   }
 
+  /* Photo controls and metadata */
+
   .photo-controls {
     padding: 0 10px;
-  }
-
-  .photo-controls button {
-    width: 44px;
-    height: 44px;
-    font-size: 34px;
   }
 
   .photo-date,
@@ -450,6 +530,8 @@ button:disabled {
     right: 10px;
     font-size: 12px;
   }
+
+  /* Pit navigation */
 
   .pit-footer {
     min-height: 64px;
@@ -469,8 +551,9 @@ button:disabled {
     height: 34px;
   }
 
+  /* Map controls */
+
   .north-indicator {
-    top: 12px;
     right: 14px;
   }
 
@@ -483,7 +566,6 @@ button:disabled {
   }
 
   .toolbar {
-    top: 8px;
     left: 8px;
     gap: 5px;
   }
@@ -491,5 +573,24 @@ button:disabled {
   .toolbar button {
     padding: 6px 8px;
     font-size: 13px;
+  }
+}
+
+/* =========================================================
+   LANDSCAPE — COMPACT MAP VIEW
+========================================================= */
+
+@media (orientation: landscape) and (max-width: 1200px) {
+  .site-header,
+  .site-footer {
+    display: none;
+  }
+
+  .toolbar {
+    top: 12px;
+  }
+
+  .north-indicator {
+    top: 20px;
   }
 }
