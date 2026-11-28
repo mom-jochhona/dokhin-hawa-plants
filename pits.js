@@ -2,7 +2,7 @@ export const pits = [
   {'row':'AVENUE','column':1,'x':258,'y':514,'species':'Kanchan','images':['20261123.webp']},
   {'row':'AVENUE','column':2,'x':277,'y':442,'species':'Tabebuia rosea','images':['20261123.webp']},
   {'row':'AVENUE','column':3,'x':296,'y':370,'species':'Kanchan','images':['20261123.webp']},
-  {'row':'AVENUE','column':4,'x':313,'y':300,'species':'Palash','images':['20261123.webp']},
+  {'row':'AVENUE','column':4,'x':313,'y':300,'species':'Palash','images':['20261123.webp', '20261127.webp']},
   {'row':'AVENUE','column':5,'x':332,'y':229,'species':'Golden Shower','images':['20260924.webp','20261123.webp']},
   {'row':'AVENUE','column':6,'x':350,'y':158,'species':'Pink Shower','images':['20260924.webp','20261123.webp']},
   {'row':'AVENUE','column':7,'x':369,'y':87,'species':'Akash Mallige','images':['20260924.webp','20261123.webp']},
