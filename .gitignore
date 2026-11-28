@@ -2,5 +2,5 @@
 .DS_Store
 
 # Plant photographs (to be hosted separately)
-images/
-images-optimized/
+photos/
+photos-optimized/
