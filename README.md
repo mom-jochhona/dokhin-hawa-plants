@@ -23,25 +23,28 @@ A small project to document and explore a plantation through an interactive map.
 index.html
 styles.css
 app.js
+pits.js
+data.js
 js/
   map.js
-  pit-utils.js
-  pits.js
+  utils.js
+  modal.js
   modal/
-    modal.js
     photo-viewer.js
     navigation.js
 ```
 
+- `data.js`: app specific pit and plantation data
+- `pits.js`: adaptor between data.js and the application, mainly a relay
+
 - `app.js`: application entry point and coordination
+
 - `js/map.js`: SVG pit rendering, map zoom, pan and pinch gestures
-- `js/modal/modal.js`: modal lifecycle and pit details
+- `js/modal.js`: modal lifecycle and pit details
+
 - `js/modal/photo-viewer.js`: photograph loading, display, navigation and touch gestures
 - `js/modal/navigation.js`: previous/next pit navigation
-- `js/pit-utils.js`: shared pit and date formatting helpers
-- `js/pits.js`: plantation data, exported as an ES module
-
-The description panel is supported when a pit object contains a `description` property. The current `pits.js` data does not provide descriptions, so the panel remains hidden until descriptions are added.
+- `js/utils.js`: utility and helpers functions like for getting pit Location, date formatting
 
 Photographs are hosted externally using ImageKit and are not stored in this repository.
 
@@ -66,7 +69,7 @@ Photographs are delivered through ImageKit.
 
 ## Photograph optimisation
 
-The project includes a Python script to optimise photographs.
+The project includes a Python script to optimise photographs of `photos-original` dirrectory
 
 The script:
 
@@ -83,7 +86,7 @@ python3 -m pip install Pillow
 python3 optimize_images.py
 ```
 
-Optimised photographs are written to `images-optimized/`.
+Optimised photographs are written to `photos/`.
 
 ## Technology
 
@@ -97,4 +100,4 @@ Optimised photographs are written to `images-optimized/`.
 
 ---
 
-*Dokhin Hawa (দখিন হাওয়া) — Southern Breeze.*
+*Dokhin Hawa (দখিন হাওয়া) | தென்றல் | Southern Breeze.*

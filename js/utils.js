@@ -1,19 +1,9 @@
-export function getPitId(pit) {
-  if (Number.isInteger(pit.row)) {
-    return `R${String(pit.row)}C${String(pit.column)}`;
-  }
-
-  // For AVENUE, WILD1 and WILD2.
-  return `${pit.row}-${String(pit.column)}`;
-}
-
 export function getPitLocation(pit) {
-  const section = Number.isInteger(pit.row) ? `Row ${pit.row}` : pit.row;
-  return `${section} / ${pit.column}`;
+  return `${pit.section} / ${pit.position}`;
 }
 
 export function getDate(dateString) {
-  // Photo filenames begin with YYYYMMDD.
+  // dateString is in YYYYMMDD format.
   const match = dateString.match(/^(\d{4})(\d{2})(\d{2})$/);
   if (!match) return dateString;
 

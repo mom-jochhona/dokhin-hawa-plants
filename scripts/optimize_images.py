@@ -2,8 +2,8 @@
 from pathlib import Path
 from PIL import Image, ImageOps
 
-SOURCE_DIR = Path("images")
-OUTPUT_DIR = Path("images-optimized")
+SOURCE_DIR = Path("../photos-original")
+OUTPUT_DIR = Path("../photos")
 
 MAX_DIMENSION = 1600
 WEBP_QUALITY = 82

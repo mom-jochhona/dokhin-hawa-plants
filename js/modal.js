@@ -1,6 +1,6 @@
-import { createPitNavigation } from './navigation.js';
-import { createPhotoViewer } from './photo-viewer.js';
-import { getPitId, getPitLocation } from '../pit-utils.js';
+import { createPitNavigation } from './modal/navigation.js';
+import { createPhotoViewer } from './modal/photo-viewer.js';
+import { getPitLocation } from './utils.js';
 
 function setVisible(element, visible) {
   element.hidden = !visible;
@@ -37,7 +37,7 @@ export function initPitModal({ pits }) {
   });
 
   function updatePitDetails(pit, index) {
-    elements.title.textContent = `${pit.species} | ${getPitLocation(pit)}`;
+    elements.title.textContent = `${pit.name.common} | ${getPitLocation(pit)}`;
     // elements.position.textContent = `${getPitLocation(pit)} · Pit ${index + 1} of ${pits.length}`;
 
     // Show the action panel only when an action is supplied in pits.js.

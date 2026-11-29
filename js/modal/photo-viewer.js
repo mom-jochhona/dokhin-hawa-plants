@@ -1,7 +1,7 @@
-import { getDate, getPitId } from '../pit-utils.js';
+import { getDate } from '../utils.js';
 
 const IMAGE_BASE_URL =
-  'https://ik.imagekit.io/4zcvbyytp/dokhin-hawa-plants/images';
+  'https://ik.imagekit.io/4zcvbyytp/dokhin-hawa-plants/photos';
 
 function setVisible(element, visible) {
   element.hidden = !visible;
@@ -29,7 +29,7 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
 
   function showPhoto(photoIndex) {
     const pit = getCurrentPit();
-    const photos = pit?.images || [];
+    const photos = pit?.photos || [];
 
     if (!photos.length) {
       currentPhotoIndex = 0;
@@ -41,8 +41,7 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
     currentPhotoIndex = (photoIndex + photos.length) % photos.length;
 
     const filename = photos[currentPhotoIndex];
-    const pitId = getPitId(pit);
-    const photoPath = `${IMAGE_BASE_URL}/${pitId}/${filename}`;
+    const photoPath = `${IMAGE_BASE_URL}/${filename}`;
 
     setVisible(elements.noPhotoMessage, false);
     setVisible(elements.image, false);
@@ -52,8 +51,8 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
     setVisible(elements.photoCount, true);
 
     elements.image.alt =
-      `${pit.species}, ${pitId}, photograph ${currentPhotoIndex + 1} of ${photos.length}`;
-    elements.photoDate.textContent = getDate(filename.split('.')[0]);
+      `${pit.name.common}, ${pit.id}, photograph ${currentPhotoIndex + 1} of ${photos.length}`;
+    elements.photoDate.textContent = getDate(filename.split('.')[0].split('_')[1]);
     elements.photoCount.textContent =
       `Photo ${currentPhotoIndex + 1} of ${photos.length}`;
 
@@ -65,7 +64,7 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
   }
 
   function navigate(direction) {
-    const photos = getCurrentPit()?.images || [];
+    const photos = getCurrentPit()?.photos || [];
     if (photos.length < 2) return;
     showPhoto(currentPhotoIndex + direction);
   }

@@ -1,9 +1,9 @@
-import { pits } from './pits.js';
-import { getPitId } from './pit-utils.js';
+import { pits } from '../pits.js';
 
 const mapSettings = {
   viewBox: '0 0 1886 1064',
   pitRadius: 16,
+  pitColor: '#32b900',
   pitStroke: '#17212b',
   minZoom: 0.5,
   maxZoom: 5
@@ -21,30 +21,30 @@ function renderPitsInSVG() {
     const circle = document.createElementNS(svgNS, 'circle');
     circle.setAttribute('class', 'pit-marker');
     circle.setAttribute('data-index', index);
-    circle.setAttribute('cx', pit.x);
-    circle.setAttribute('cy', pit.y);
+    circle.setAttribute('cx', pit.coordinates.x);
+    circle.setAttribute('cy', pit.coordinates.y);
     circle.setAttribute('r', mapSettings.pitRadius);
-    circle.setAttribute('fill', pit.color || '#32b900');
-    circle.setAttribute('stroke', pit.stroke || mapSettings.pitStroke);
+    circle.setAttribute('fill', pit.overrides?.color || mapSettings.pitColor);
+    circle.setAttribute('stroke', pit.overrides?.stroke || mapSettings.pitStroke);
     circle.setAttribute('tabindex', '0');
     circle.setAttribute('role', 'button');
-    circle.setAttribute('aria-label', `Open ${getPitId(pit)}`);
+    circle.setAttribute('aria-label', `Open ${pit.id}`);
     pitsLayer.appendChild(circle);
 
     const pitId = document.createElementNS(svgNS, 'text');
     pitId.setAttribute('class', 'pit-id');
-    pitId.setAttribute('x', pit.x);
-    pitId.setAttribute('y', pit.y - mapSettings.pitRadius - 16);
+    pitId.setAttribute('x', pit.coordinates.x);
+    pitId.setAttribute('y', pit.coordinates.y - mapSettings.pitRadius - 16);
     pitId.setAttribute('text-anchor', 'middle');
-    pitId.textContent = getPitId(pit);
+    pitId.textContent = pit.id;
     pitsLayer.appendChild(pitId);
 
     const pitName = document.createElementNS(svgNS, 'text');
     pitName.setAttribute('class', 'pit-name');
-    pitName.setAttribute('x', pit.x);
-    pitName.setAttribute('y', pit.y - mapSettings.pitRadius - 4);
+    pitName.setAttribute('x', pit.coordinates.x);
+    pitName.setAttribute('y', pit.coordinates.y - mapSettings.pitRadius - 4);
     pitName.setAttribute('text-anchor', 'middle');
-    pitName.textContent = pit.species;
+    pitName.textContent = pit.name.common;
     pitsLayer.appendChild(pitName);
   });
 }
