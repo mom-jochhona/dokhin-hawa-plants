@@ -32,6 +32,10 @@ js/
   modal/
     photo-viewer.js
     navigation.js
+tests/
+  utils.test.js
+  modal/
+    navigation.test.js
 ```
 
 - `data.js`: app specific pit and plantation data
@@ -46,6 +50,8 @@ js/
 - `js/modal/navigation.js`: previous/next pit navigation
 - `js/utils.js`: utility and helpers functions like for getting pit Location, date formatting
 
+- `tests/`: automated tests, organised to mirror the source modules
+
 Photographs are hosted externally using ImageKit and are not stored in this repository.
 
 ## Run locally
@@ -57,6 +63,16 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000> in your browser.
+
+## Run automated tests
+
+The tests use Node.js's built-in test runner and require Node.js 18 or newer. No test dependencies need to be installed.
+
+Run all tests from the project directory:
+
+```bash
+npm test
+```
 
 ## Hosted application
 
