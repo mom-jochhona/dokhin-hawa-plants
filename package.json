@@ -1,0 +1,11 @@
+{
+  "name": "dokhin-hawa-plants",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
