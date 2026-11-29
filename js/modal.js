@@ -54,7 +54,7 @@ export function initPitModal({ pits }) {
     elements.previousPitButton.disabled = index <= 0;
     elements.nextPitButton.disabled = index >= pits.length - 1;
 
-    photoViewer.showPhoto((pit.images || []).length - 1);
+    photoViewer.showPhoto((pit.photos || []).length - 1);
   }
 
   const navigation = createPitNavigation({
