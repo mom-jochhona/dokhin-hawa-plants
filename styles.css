@@ -5,10 +5,22 @@
 
 :root {
   --header-height: 76px;
-  --photo-control-size: 62px;
-  --photo-control-font: 48px;
+  --photo-control-size: 64px;
+  --photo-control-font: var(--font-xl);
   --page-bg: #f4f4f4;
   --modal-bg: #192725;
+  --font-xs: 12px;
+  --font-sm: 16px;
+  --font-lg: 24px;
+  --font-xl: 32px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
 }
 
 * {
@@ -35,7 +47,7 @@ body {
 }
 
 button {
-  padding: 7px 11px;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid #aaa;
   border-radius: 6px;
   background: #fff;
@@ -48,6 +60,17 @@ button:disabled {
   opacity: .35;
 }
 
+button:focus-visible {
+  outline: 3px solid #1677ff;
+  outline-offset: 2px;
+}
+
+.pit-marker:focus-visible {
+  stroke: #fff;
+  stroke-width: 7;
+  filter: drop-shadow(0 0 2px #000);
+}
+
 /* =========================================================
    BRANDING
 ========================================================= */
@@ -56,8 +79,8 @@ button:disabled {
   flex: 0 0 var(--header-height);
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 24px;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-6);
   background: #fff;
 }
 
@@ -70,7 +93,7 @@ button:disabled {
 .brand-wordmarks {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .brand-wordmark {
@@ -88,10 +111,9 @@ button:disabled {
 
 .site-footer {
   flex: 0 0 auto;
-  padding: 9px 12px;
+  padding: var(--space-2) var(--space-3);
   background: #fff;
   color: #66716e;
-  font-size: 12px;
   text-align: center;
 }
 
@@ -126,16 +148,16 @@ button:disabled {
 
 .toolbar {
   z-index: 10;
-  top: calc(var(--header-height) + 12px);
-  left: 12px;
+  top: calc(var(--header-height) + var(--space-3));
+  left: var(--space-3);
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .north-indicator {
   z-index: 20;
-  top: calc(var(--header-height) + 20px);
-  right: 28px;
+  top: calc(var(--header-height) + var(--space-5));
+  right: var(--space-7);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -146,13 +168,12 @@ button:disabled {
 }
 
 .north-indicator-arrow {
-  font-size: 46px;
+  font-size: var(--font-xl);
   font-weight: 700;
 }
 
 .north-indicator-label {
-  margin-top: 4px;
-  font-size: 22px;
+  margin-top: var(--space-1);
   font-weight: 700;
 }
 
@@ -166,7 +187,7 @@ button:disabled {
   inset: 0;
   display: none;
   place-items: center;
-  padding: 2vh 2vw;
+  padding: var(--space-4);
   background: #000a;
 }
 
@@ -195,8 +216,8 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 20px 28px 16px;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-7) var(--space-4);
 }
 
 .modal-heading {
@@ -205,15 +226,8 @@ button:disabled {
 
 .modal-title {
   margin: 0;
-  font-size: clamp(22px, 2.5vw, 34px);
   font-weight: 700;
   line-height: 1.2;
-}
-
-.pit-position {
-  margin-top: 7px;
-  color: #b8c2c0;
-  font-size: 17px;
 }
 
 .modal-close {
@@ -227,7 +241,7 @@ button:disabled {
   border-radius: 50%;
   background: transparent;
   color: #fff;
-  font-size: 40px;
+  font-size: var(--font-xl);
   line-height: 1;
 }
 
@@ -239,19 +253,19 @@ button:disabled {
 
 .pit-action-panel {
   flex: 0 0 auto;
-  margin: 0 28px;
+  margin: 0 var(--space-7);
 }
 
 .pit-action-panel summary {
-  padding: 12px 0;
+  padding: var(--space-3) 0;
   cursor: pointer;
   color: #f00;
-  font-size: 20px;
+  font-size: var(--font-sm);
   text-transform: uppercase;
 }
 
 .pit-action {
-  padding: 0 0 14px;
+  padding: 0 0 var(--space-4);
   color: #d5ddda;
   line-height: 1.55;
 }
@@ -306,12 +320,12 @@ button:disabled {
 .photo-loader {
   z-index: 2;
   background: var(--modal-bg);
-  font-size: 32px;
+  font-size: var(--font-xl);
 }
 
 .no-photo-message {
   margin: 0;
-  padding: 28px;
+  padding: var(--space-7);
   color: #c5cecc;
   text-align: center;
   line-height: 1.5;
@@ -326,7 +340,7 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 24px;
+  padding: 0 var(--space-6);
   pointer-events: none;
 }
 
@@ -335,7 +349,7 @@ button:disabled {
   place-items: center;
   width: var(--photo-control-size);
   height: var(--photo-control-size);
-  padding: 0 0 5px;
+  padding: 0 0 var(--space-1);
   border: 0;
   border-radius: 50%;
   background: #0009;
@@ -359,8 +373,8 @@ button:disabled {
 .photo-count {
   position: absolute;
   z-index: 4;
-  bottom: 20px;
-  padding: 10px 15px;
+  bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
   border-radius: 7px;
   background: #000b;
   color: #fff;
@@ -368,14 +382,14 @@ button:disabled {
 }
 
 .photo-date {
-  left: 24px;
-  font-size: 16px;
+  left: var(--space-6);
+  font-size: var(--font-sm);
   font-weight: 600;
 }
 
 .photo-count {
-  right: 24px;
-  font-size: 15px;
+  right: var(--space-6);
+  font-size: var(--font-sm);
 }
 
 /* Pit navigation */
@@ -385,7 +399,7 @@ button:disabled {
   display: flex;
   align-items: center;
   min-height: 76px;
-  padding: 0 28px;
+  padding: 0 var(--space-7);
   border-top: 1px solid #ffffff25;
 }
 
@@ -394,13 +408,13 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 13px 10px;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3);
   border: 0;
   border-radius: 6px;
   background: transparent;
   color: #fff;
-  font-size: 18px;
+  font-size: var(--font-sm);
   font-weight: 600;
   text-align: left;
 }
@@ -414,7 +428,7 @@ button:disabled {
 }
 
 .pit-footer button span[aria-hidden="true"] {
-  font-size: 30px;
+  font-size: var(--font-xl);
   line-height: 1;
 }
 
@@ -425,6 +439,12 @@ button:disabled {
   background: #ffffff55;
 }
 
+/* Typography utilities */
+.text-xs { font-size: var(--font-xs); }
+.text-sm { font-size: var(--font-sm); }
+.text-lg { font-size: var(--font-lg); }
+.text-xl { font-size: var(--font-xl); }
+
 /* =========================================================
    MOBILE
 ========================================================= */
@@ -433,11 +453,11 @@ button:disabled {
   :root {
     --header-height: 64px;
     --photo-control-size: 44px;
-    --photo-control-font: 34px;
+    --photo-control-font: var(--font-xl);
   }
 
   .site-header {
-    padding: 6px 12px;
+    padding: var(--space-2) var(--space-3);
   }
 
   .brand-logo {
@@ -472,74 +492,69 @@ button:disabled {
   }
 
   .modal-header {
-    gap: 12px;
-    padding: 14px 16px 12px;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-4) var(--space-3);
   }
 
   .modal-title {
-    font-size: 22px;
-  }
-
-  .pit-position {
-    margin-top: 5px;
-    font-size: 14px;
+    font-size: var(--font-lg);
   }
 
   .modal-close {
     width: 42px;
     height: 42px;
-    font-size: 34px;
+    font-size: var(--font-xl);
   }
 
   .pit-action-panel {
-    margin: 0 16px;
+    margin: 0 var(--space-4);
   }
 
   .pit-action-panel summary {
-    padding: 11px 0;
-    font-size: 15px;
+    padding: var(--space-3) 0;
+    font-size: var(--font-sm);
   }
 
   .pit-action {
-    font-size: 14px;
+    font-size: var(--font-sm);
   }
 
   /* Photo controls and metadata */
 
   .photo-controls {
-    padding: 0 10px;
+    padding: 0 var(--space-3);
   }
 
   .photo-date,
   .photo-count {
-    bottom: 12px;
-    padding: 8px 10px;
+    bottom: var(--space-3);
+    padding: var(--space-2) var(--space-3);
   }
 
   .photo-date {
-    left: 10px;
-    font-size: 13px;
+    left: var(--space-3);
+    font-size: var(--font-xs);
   }
 
   .photo-count {
-    right: 10px;
-    font-size: 12px;
+    right: var(--space-3);
+    font-size: var(--font-xs);
   }
 
   /* Pit navigation */
 
   .pit-footer {
     min-height: 64px;
-    padding: 0 10px;
+    padding: 0 var(--space-3);
   }
 
   .pit-footer button {
-    padding: 10px 6px;
-    font-size: 14px;
+    padding: var(--space-3) var(--space-2);
+    font-size: var(--font-sm);
   }
 
   .pit-footer button span[aria-hidden="true"] {
-    font-size: 25px;
+    font-size: var(--font-lg);
   }
 
   .footer-divider {
@@ -549,25 +564,25 @@ button:disabled {
   /* Map controls */
 
   .north-indicator {
-    right: 14px;
+    right: var(--space-4);
   }
 
   .north-indicator-arrow {
-    font-size: 34px;
+    font-size: var(--font-xl);
   }
 
   .north-indicator-label {
-    font-size: 16px;
+    font-size: var(--font-sm);
   }
 
   .toolbar {
-    left: 8px;
-    gap: 5px;
+    left: var(--space-2);
+    gap: var(--space-2);
   }
 
   .toolbar button {
-    padding: 6px 8px;
-    font-size: 13px;
+    padding: var(--space-2);
+    font-size: var(--font-xs);
   }
 }
 
@@ -582,10 +597,10 @@ button:disabled {
   }
 
   .toolbar {
-    top: 12px;
+    top: var(--space-3);
   }
 
   .north-indicator {
-    top: 20px;
+    top: var(--space-5);
   }
 }
