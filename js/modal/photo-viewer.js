@@ -51,7 +51,7 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
     setVisible(elements.photoDate, true);
     setVisible(elements.photoCount, true);
 
-    elements.image.alt = `${pit.name.common}, ${pit.id}, photograph ${currentPhotoIndex + 1} of ${photos.length}`;
+    elements.image.alt = `Photograph of ${pit.name?.common ?? "plantation pit"}, pit ${pit.id}, image ${currentPhotoIndex + 1} of ${photos.length}.`;
     elements.photoDate.textContent = getDate(
       filename.split(".")[0].split("_")[1],
     );

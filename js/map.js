@@ -279,6 +279,14 @@ export function initMap({ onPitSelect }) {
   map.addEventListener("pointerup", finishPointer);
   map.addEventListener("pointercancel", finishPointer);
 
+  pitsLayer.addEventListener("keydown", (event) => {
+    const marker = event.target.closest(".pit-marker");
+    if (!marker || (event.key !== "Enter" && event.key !== " ")) return;
+
+    event.preventDefault();
+    onPitSelect(Number(marker.getAttribute("data-index")));
+  });
+
   pitsLayer.addEventListener("click", (event) => {
     const marker = event.target.closest(".pit-marker");
     if (marker && !pointerMoved) {

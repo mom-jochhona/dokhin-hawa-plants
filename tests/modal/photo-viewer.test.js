@@ -93,7 +93,7 @@ test("shows the requested photo and updates its metadata", (t) => {
   );
   assert.equal(
     context.elements.image.alt,
-    "Cluster Fig, R1-1, photograph 2 of 2",
+    "Photograph of Cluster Fig, pit R1-1, image 2 of 2.",
   );
   assert.equal(context.elements.photoDate.textContent, "Nov 23, 2026");
   assert.equal(context.elements.photoCount.textContent, "Photo 2 of 2");

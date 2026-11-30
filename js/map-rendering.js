@@ -22,7 +22,12 @@ export function renderPitsInSVG(mapSettings, pits, pitsLayer) {
     circle.setAttribute("stroke", markerStyle.stroke);
     circle.setAttribute("tabindex", "0");
     circle.setAttribute("role", "button");
-    circle.setAttribute("aria-label", `Open ${pit.id}`);
+    const plantName = pit.name?.common;
+    const status = String(pit.status ?? "unknown").replaceAll("-", " ");
+    circle.setAttribute(
+      "aria-label",
+      `Open pit ${pit.id}${plantName ? `, ${plantName}` : ", empty pit"}, status ${status}`,
+    );
     pitsLayer.appendChild(circle);
 
     const pitId = document.createElementNS(svgNS, "text");
