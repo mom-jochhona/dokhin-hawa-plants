@@ -1,4 +1,4 @@
-export function createPitUrlState({ location, history }) {
+export function createUrlState({ location, history }) {
   function updateUrl(pitId, method, state = history.state) {
     const url = new URL(location.href);
 
@@ -27,10 +27,39 @@ export function createPitUrlState({ location, history }) {
     updateUrl(null, "replaceState", state);
   }
 
+  function getFilters() {
+    const params = new URL(location.href).searchParams;
+
+    return {
+      status: params.get("status") ?? "",
+      species: params.get("species") ?? "",
+    };
+  }
+
+  function replaceFilters({ status = "", species = "" } = {}) {
+    const url = new URL(location.href);
+
+    if (status) {
+      url.searchParams.set("status", status);
+    } else {
+      url.searchParams.delete("status");
+    }
+
+    if (species) {
+      url.searchParams.set("species", species);
+    } else {
+      url.searchParams.delete("species");
+    }
+
+    history.replaceState(history.state, "", url);
+  }
+
   return {
     getPitId,
     pushPitId,
     replacePitId,
     clearPitId,
+    getFilters,
+    replaceFilters,
   };
 }
