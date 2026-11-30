@@ -24,8 +24,9 @@ export function initPitModal({ pits }) {
     photoDate: document.getElementById('photo-date'),
     noPhotoMessage: document.getElementById('no-photo-message'),
     // position: document.getElementById('pit-position'),
-    actionPanel: document.getElementById('pit-action-panel'),
-    action: document.getElementById('pit-action')
+    remarkPanel: document.getElementById('pit-remark-panel'),
+    remarkTitle: document.getElementById('pit-remark-title'),
+    remarkText: document.getElementById('pit-remark-text')
   };
 
   let isOpen = false;
@@ -41,14 +42,17 @@ export function initPitModal({ pits }) {
     // elements.position.textContent = `${getPitLocation(pit)} · Pit ${index + 1} of ${pits.length}`;
 
     // Show the action panel only when an action is supplied in pits.js.
-    if (pit.action) {
-      elements.action.textContent = pit.action;
-      elements.actionPanel.open = true;
-      setVisible(elements.actionPanel, true);
+    if (pit.remark) {
+      //ToDo: use pit.remark.titleColor
+      elements.remarkTitle.textContent = pit.remark.title;
+      elements.remarkText.textContent = pit.remark.text;
+      elements.remarkPanel.open = true;
+      setVisible(elements.remarkPanel, true);
     } else {
-      elements.action.textContent = '';
-      elements.actionPanel.open = false;
-      setVisible(elements.actionPanel, false);
+      elements.remarkTitle.textContent = '';
+      elements.remarkText.textContent = '';
+      elements.remarkPanel.open = false;
+      setVisible(elements.remarkPanel, false);
     }
 
     elements.previousPitButton.disabled = index <= 0;
