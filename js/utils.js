@@ -1,5 +1,5 @@
 export function getPitLocation(pit) {
-  return `${pit.section} / ${pit.position}`;
+  return `${pit.location.section} / ${pit.location.position}`;
 }
 
 export function getDate(dateString) {

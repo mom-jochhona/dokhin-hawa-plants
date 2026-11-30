@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { getDate, getPitLocation } from '../js/utils.js';
 
 test('formats a pit location from its section and position', () => {
-  assert.equal(getPitLocation({ section: 'R1', position: 3 }), 'R1 / 3');
+  assert.equal(getPitLocation({ location: { section: 'R1', position: 3 } }), 'R1 / 3');
 });
 
 test('formats a valid YYYYMMDD date', () => {

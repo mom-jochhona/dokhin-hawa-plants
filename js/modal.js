@@ -38,7 +38,7 @@ export function initPitModal({ pits }) {
   });
 
   function updatePitDetails(pit, index) {
-    elements.title.textContent = `${pit.name.common} | ${getPitLocation(pit)}`;
+    elements.title.textContent = `${pit.name?.common ?? 'Empty'} | ${getPitLocation(pit)}`;
     // elements.position.textContent = `${getPitLocation(pit)} · Pit ${index + 1} of ${pits.length}`;
 
     // Show the action panel only when an action is supplied in pits.js.

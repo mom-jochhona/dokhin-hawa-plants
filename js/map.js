@@ -1,53 +1,17 @@
 import { pits } from '../pits.js';
+import { renderPitsInSVG } from './map-rendering.js';
 
 const mapSettings = {
   viewBox: '0 0 1886 1064',
   pitRadius: 16,
-  pitColor: '#32b900',
-  pitStroke: '#17212b',
   minZoom: 0.5,
   maxZoom: 5
 };
 
-const svgNS = 'http://www.w3.org/2000/svg';
 const PAN_START_THRESHOLD = 5;
 const map = document.getElementById('map');
 const pitsLayer = document.getElementById('pits');
 
-function renderPitsInSVG() {
-  pitsLayer.replaceChildren();
-
-  pits.forEach((pit, index) => {
-    const circle = document.createElementNS(svgNS, 'circle');
-    circle.setAttribute('class', 'pit-marker');
-    circle.setAttribute('data-index', index);
-    circle.setAttribute('cx', pit.coordinates.x);
-    circle.setAttribute('cy', pit.coordinates.y);
-    circle.setAttribute('r', mapSettings.pitRadius);
-    circle.setAttribute('fill', pit.overrides?.color || mapSettings.pitColor);
-    circle.setAttribute('stroke', pit.overrides?.stroke || mapSettings.pitStroke);
-    circle.setAttribute('tabindex', '0');
-    circle.setAttribute('role', 'button');
-    circle.setAttribute('aria-label', `Open ${pit.id}`);
-    pitsLayer.appendChild(circle);
-
-    const pitId = document.createElementNS(svgNS, 'text');
-    pitId.setAttribute('class', 'pit-id');
-    pitId.setAttribute('x', pit.coordinates.x);
-    pitId.setAttribute('y', pit.coordinates.y - mapSettings.pitRadius - 16);
-    pitId.setAttribute('text-anchor', 'middle');
-    pitId.textContent = pit.id;
-    pitsLayer.appendChild(pitId);
-
-    const pitName = document.createElementNS(svgNS, 'text');
-    pitName.setAttribute('class', 'pit-name');
-    pitName.setAttribute('x', pit.coordinates.x);
-    pitName.setAttribute('y', pit.coordinates.y - mapSettings.pitRadius - 4);
-    pitName.setAttribute('text-anchor', 'middle');
-    pitName.textContent = pit.name.common;
-    pitsLayer.appendChild(pitName);
-  });
-}
 
 export function initMap({ onPitSelect }) {
   // Map zoom and pan state.
@@ -310,5 +274,5 @@ export function initMap({ onPitSelect }) {
     }
   });
 
-  renderPitsInSVG();
+  renderPitsInSVG(mapSettings, pits, pitsLayer);
 }
