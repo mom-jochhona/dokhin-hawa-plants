@@ -73,3 +73,153 @@ test("handles an empty pit list", () => {
   assert.equal(navigation.getIndex(), -1);
   assert.equal(navigation.getCurrentPit(), null);
 });
+
+test("next skips pits hidden by filters", () => {
+  const filteredPits = [
+    { id: "R1-1" },
+    { id: "R1-2", isVisibleOnMap: false },
+    { id: "R1-3" },
+  ];
+
+  const navigation = createPitNavigation({
+    pits: filteredPits,
+    onChange() {},
+  });
+
+  navigation.setIndex(0);
+
+  assert.equal(navigation.next(), true);
+  assert.equal(navigation.getIndex(), 2);
+  assert.equal(navigation.getCurrentPit(), filteredPits[2]);
+});
+
+test("previous skips pits hidden by filters", () => {
+  const filteredPits = [
+    { id: "R1-1" },
+    { id: "R1-2", isVisibleOnMap: false },
+    { id: "R1-3" },
+  ];
+
+  const navigation = createPitNavigation({
+    pits: filteredPits,
+    onChange() {},
+  });
+
+  navigation.setIndex(2);
+
+  assert.equal(navigation.previous(), true);
+  assert.equal(navigation.getIndex(), 0);
+  assert.equal(navigation.getCurrentPit(), filteredPits[0]);
+});
+
+test("uses the current visibility when navigating", () => {
+  const filteredPits = [{ id: "R1-1" }, { id: "R1-2" }, { id: "R1-3" }];
+
+  const navigation = createPitNavigation({
+    pits: filteredPits,
+    onChange() {},
+  });
+
+  navigation.setIndex(0);
+
+  filteredPits[1].isVisibleOnMap = false;
+
+  assert.equal(navigation.next(), true);
+  assert.equal(navigation.getIndex(), 2);
+});
+
+test("does not navigate when the current pit is hidden", () => {
+  const filteredPits = [{ id: "R1-1" }, { id: "R1-2" }];
+
+  const navigation = createPitNavigation({
+    pits: filteredPits,
+    onChange() {},
+  });
+
+  navigation.setIndex(0);
+  filteredPits[0].isVisibleOnMap = false;
+
+  assert.equal(navigation.next(), false);
+  assert.equal(navigation.previous(), false);
+  assert.equal(navigation.getIndex(), 0);
+});
+
+test("canGoPrevious and canGoNext reflect navigation boundaries", () => {
+  const navigation = createPitNavigation({ pits, onChange() {} });
+
+  assert.equal(navigation.canGoPrevious(), false);
+  assert.equal(navigation.canGoNext(), false);
+
+  navigation.setIndex(0);
+
+  assert.equal(navigation.canGoPrevious(), false);
+  assert.equal(navigation.canGoNext(), true);
+
+  navigation.setIndex(1);
+
+  assert.equal(navigation.canGoPrevious(), true);
+  assert.equal(navigation.canGoNext(), true);
+
+  navigation.setIndex(2);
+
+  assert.equal(navigation.canGoPrevious(), true);
+  assert.equal(navigation.canGoNext(), false);
+});
+
+test("canGoPrevious and canGoNext respect filtered pits", () => {
+  const filteredPits = [
+    { id: "R1-1" },
+    { id: "R1-2", isVisibleOnMap: false },
+    { id: "R1-3" },
+  ];
+
+  const navigation = createPitNavigation({
+    pits: filteredPits,
+    onChange() {},
+  });
+
+  navigation.setIndex(0);
+
+  assert.equal(navigation.canGoPrevious(), false);
+  assert.equal(navigation.canGoNext(), true);
+
+  navigation.setIndex(2);
+
+  assert.equal(navigation.canGoPrevious(), true);
+  assert.equal(navigation.canGoNext(), false);
+});
+
+test("canGoPrevious and canGoNext reflect visibility changes dynamically", () => {
+  const filteredPits = [{ id: "R1-1" }, { id: "R1-2" }, { id: "R1-3" }];
+
+  const navigation = createPitNavigation({
+    pits: filteredPits,
+    onChange() {},
+  });
+
+  navigation.setIndex(1);
+
+  assert.equal(navigation.canGoPrevious(), true);
+  assert.equal(navigation.canGoNext(), true);
+
+  filteredPits[0].isVisibleOnMap = false;
+  filteredPits[2].isVisibleOnMap = false;
+
+  assert.equal(navigation.canGoPrevious(), false);
+  assert.equal(navigation.canGoNext(), false);
+});
+
+test("canGoPrevious and canGoNext return false when current pit is hidden", () => {
+  const filteredPits = [{ id: "R1-1" }, { id: "R1-2" }];
+
+  const navigation = createPitNavigation({
+    pits: filteredPits,
+    onChange() {},
+  });
+
+  navigation.setIndex(0);
+  filteredPits[0].isVisibleOnMap = false;
+
+  assert.equal(navigation.canGoPrevious(), false);
+  assert.equal(navigation.canGoNext(), false);
+});

@@ -37,7 +37,7 @@ export function initPitModal({ pits, onPitNavigate, onClose }) {
     navigatePit: (direction) => navigatePit(direction),
   });
 
-  function updatePitDetails(pit, index) {
+  function updatePitDetails(pit) {
     elements.title.textContent = `${pit.name?.common ?? "Empty"} | ${getPitLocation(pit)}`;
     // elements.position.textContent = `${getPitLocation(pit)} · Pit ${index + 1} of ${pits.length}`;
 
@@ -55,8 +55,8 @@ export function initPitModal({ pits, onPitNavigate, onClose }) {
       setVisible(elements.remarkPanel, false);
     }
 
-    elements.previousPitButton.disabled = index <= 0;
-    elements.nextPitButton.disabled = index >= pits.length - 1;
+    elements.previousPitButton.disabled = !navigation.canGoPrevious();
+    elements.nextPitButton.disabled = !navigation.canGoNext();
 
     photoViewer.showPhoto((pit.photos || []).length - 1);
   }
