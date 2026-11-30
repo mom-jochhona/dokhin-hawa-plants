@@ -1,24 +1,37 @@
-// If needed, make the necessary changes to the data from the data.js file 
-// to match the following schema before exporting it as pits.js. 
-// The schema is as follows:  
+// Plant data schema:
+//
 // pits: [
 //   {
-//     id: 'pit-1',
-//     section: 'R1',
-//     position: '1',
+//     id: 'R1-1',
+//     status: STATUS.HEALTHY,
+//     location: {
+//       section: 'R1',
+//       position: 1
+//     },
 //     name: {
-//       common: 'Common Name 1',
-//       scientific: 'Scientific Name 1'
+//       common: 'Common Name',
+//       scientific: 'Scientific Name'
 //     },
 //     coordinates: { x: 100, y: 200 },
 //     photos: ['photo1.jpg', 'photo2.jpg'],
-//     overrides: { color: '#ff0000', stroke: '#000000' },
+//     overrides: {
+//       fill: '#ffb000',
+//       stroke: '#ff0000'
+//     },
 //     remark: {
 //       title: 'Remark Title',
 //       titleColor: '#ff0000',
 //       text: 'This is a remark about the pit.'
+//     },
+//     observation: {
+//       '20261123': 'New shoots appeared.'
 //     }
-//   },
-//   ...
+//   }
 // ]
+//
+// Notes:
+// - status is one of STATUS.HEALTHY, STATUS.WEAK, or STATUS.EMPTY.
+// - Empty pits do not have a name.
+// - overrides is optional and can contain fill, stroke, or both.
+// - remark and observation are optional.
 export * from './data.js';
