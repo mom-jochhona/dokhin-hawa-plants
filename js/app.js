@@ -1,7 +1,7 @@
 import { pits } from "./pits.js";
 import { initMap } from "./map.js";
 import { initPitModal } from "./modal.js";
-import { createPitUrlState } from "./modal/url-state.js";
+import { createUrlState } from "./url-state.js";
 import { initializePitFilters } from "./pit-filters.js";
 
 const { species, applyFilters } = initializePitFilters(pits);
@@ -9,7 +9,7 @@ const { species, applyFilters } = initializePitFilters(pits);
 const statusFilter = document.getElementById("status-filter");
 const speciesFilter = document.getElementById("species-filter");
 
-const urlState = createPitUrlState({
+const urlState = createUrlState({
   location: window.location,
   history: window.history,
 });
@@ -34,7 +34,7 @@ const pitModal = initPitModal({
 
 function openPitFromUrl() {
   const pitId = urlState.getPitId();
-  const index = pits.findIndex((pit) => pit.id === pitId);
+  const index = pits.findIndex((pit) => pit.id === pitId && pit.isVisibleOnMap);
 
   if (index !== -1) {
     pitModal.open(index);
@@ -60,6 +60,13 @@ populateFilter(
 
 populateFilter(speciesFilter, species);
 
+const filters = getValidFilters(urlState.getFilters());
+
+statusFilter.value = filters.status;
+speciesFilter.value = filters.species;
+
+applyFilters(filters);
+
 const { render } = initMap({
   onPitSelect: (index) => {
     const pit = pits[index];
@@ -76,18 +83,37 @@ const { render } = initMap({
 });
 
 function updatePitFilters() {
-  applyFilters({
+  const filters = {
     status: statusFilter.value,
     species: speciesFilter.value,
-  });
+  };
+
+  applyFilters(filters);
+
+  urlState.replaceFilters(filters);
 
   render();
+}
+
+function getValidFilters(filters) {
+  return {
+    status: statuses.includes(filters.status) ? filters.status : "",
+    species: species.includes(filters.species) ? filters.species : "",
+  };
 }
 
 statusFilter.addEventListener("change", updatePitFilters);
 speciesFilter.addEventListener("change", updatePitFilters);
 
 window.addEventListener("popstate", () => {
+  const filters = getValidFilters(urlState.getFilters());
+
+  statusFilter.value = filters.status;
+  speciesFilter.value = filters.species;
+
+  applyFilters(filters);
+  render();
+
   const pitId = urlState.getPitId();
 
   if (!pitId) {
@@ -95,7 +121,7 @@ window.addEventListener("popstate", () => {
     return;
   }
 
-  const index = pits.findIndex((pit) => pit.id === pitId);
+  const index = pits.findIndex((pit) => pit.id === pitId && pit.isVisibleOnMap);
 
   if (index !== -1) {
     pitModal.open(index);
