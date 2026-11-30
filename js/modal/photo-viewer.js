@@ -1,15 +1,16 @@
-import { getDate } from '../utils.js';
+import { getDate } from "../utils.js";
 
 const IMAGE_BASE_URL =
-  'https://ik.imagekit.io/4zcvbyytp/dokhin-hawa-plants/photos';
+  "https://ik.imagekit.io/4zcvbyytp/dokhin-hawa-plants/photos";
 
 function setVisible(element, visible) {
   element.hidden = !visible;
 }
 
+// eslint-disable-next-line no-unused-vars -- Reserved for future swipe navigation.
 export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
   let currentPhotoIndex = 0;
-  let activePhotoSrc = '';
+  let activePhotoSrc = "";
 
   function hidePhotoPresentation() {
     setVisible(elements.image, false);
@@ -21,8 +22,8 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
 
   function showMessage(message) {
     hidePhotoPresentation();
-    elements.image.removeAttribute('src');
-    elements.image.alt = '';
+    elements.image.removeAttribute("src");
+    elements.image.alt = "";
     elements.noPhotoMessage.textContent = message;
     setVisible(elements.noPhotoMessage, true);
   }
@@ -33,8 +34,8 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
 
     if (!photos.length) {
       currentPhotoIndex = 0;
-      activePhotoSrc = '';
-      showMessage('No photographs are linked to this pit yet.');
+      activePhotoSrc = "";
+      showMessage("No photographs are linked to this pit yet.");
       return;
     }
 
@@ -50,11 +51,11 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
     setVisible(elements.photoDate, true);
     setVisible(elements.photoCount, true);
 
-    elements.image.alt =
-      `${pit.name.common}, ${pit.id}, photograph ${currentPhotoIndex + 1} of ${photos.length}`;
-    elements.photoDate.textContent = getDate(filename.split('.')[0].split('_')[1]);
-    elements.photoCount.textContent =
-      `Photo ${currentPhotoIndex + 1} of ${photos.length}`;
+    elements.image.alt = `${pit.name.common}, ${pit.id}, photograph ${currentPhotoIndex + 1} of ${photos.length}`;
+    elements.photoDate.textContent = getDate(
+      filename.split(".")[0].split("_")[1],
+    );
+    elements.photoCount.textContent = `Photo ${currentPhotoIndex + 1} of ${photos.length}`;
 
     elements.previousPhotoButton.disabled = photos.length < 2;
     elements.nextPhotoButton.disabled = photos.length < 2;
@@ -70,10 +71,10 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
   }
 
   function initialize() {
-    elements.previousPhotoButton.addEventListener('click', () => navigate(-1));
-    elements.nextPhotoButton.addEventListener('click', () => navigate(1));
+    elements.previousPhotoButton.addEventListener("click", () => navigate(-1));
+    elements.nextPhotoButton.addEventListener("click", () => navigate(1));
 
-    elements.image.addEventListener('load', () => {
+    elements.image.addEventListener("load", () => {
       if (elements.image.src !== activePhotoSrc) return;
 
       setVisible(elements.loader, false);
@@ -81,7 +82,7 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
       setVisible(elements.noPhotoMessage, false);
     });
 
-    elements.image.addEventListener('error', () => {
+    elements.image.addEventListener("error", () => {
       if (elements.image.src !== activePhotoSrc) return;
 
       setVisible(elements.loader, false);
@@ -90,7 +91,7 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
       setVisible(elements.photoDate, false);
       setVisible(elements.photoCount, false);
       elements.noPhotoMessage.textContent =
-        'This photograph could not be loaded. Check your connection and try again.';
+        "This photograph could not be loaded. Check your connection and try again.";
       setVisible(elements.noPhotoMessage, true);
     });
 
@@ -154,6 +155,6 @@ export function createPhotoViewer({ elements, getCurrentPit, navigatePit }) {
     initialize,
     showPhoto,
     navigate,
-    getCurrentPhotoIndex: () => currentPhotoIndex
+    getCurrentPhotoIndex: () => currentPhotoIndex,
   };
 }
