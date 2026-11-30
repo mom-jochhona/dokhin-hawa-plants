@@ -59,7 +59,7 @@ function render(pitsToRender) {
   }
 }
 
-function createPit(overrides = {}) {
+function createPit(overrides = {}, isVisibleOnMap = true) {
   return {
     id: "R1-1",
     status: STATUS.HEALTHY,
@@ -69,6 +69,7 @@ function createPit(overrides = {}) {
       scientific: "Mangifera indica",
     },
     ...overrides,
+    isVisibleOnMap,
   };
 }
 
@@ -182,4 +183,36 @@ test("assigns the correct data index to each marker", () => {
 
   assert.equal(markers[0].getAttribute("data-index"), "0");
   assert.equal(markers[1].getAttribute("data-index"), "1");
+});
+
+test("renders a pit when it is visible on the map", () => {
+  const children = render([createPit({}, true)]);
+
+  const marker = children.find(
+    (element) => element.attributes.class === "pit-marker",
+  );
+
+  assert.ok(marker);
+});
+
+test("does not render a pit when it is hidden from the map", () => {
+  const children = render([createPit({}, false)]);
+
+  assert.equal(children.length, 0);
+});
+
+test("preserves original data indexes when some pits are hidden", () => {
+  const children = render([
+    createPit({ id: "R1-1" }),
+    createPit({ id: "R1-2" }, false),
+    createPit({ id: "R1-3" }),
+  ]);
+
+  const markers = children.filter(
+    (element) => element.attributes.class === "pit-marker",
+  );
+
+  assert.equal(markers.length, 2);
+  assert.equal(markers[0].getAttribute("data-index"), "0");
+  assert.equal(markers[1].getAttribute("data-index"), "2");
 });

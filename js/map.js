@@ -286,5 +286,11 @@ export function initMap({ onPitSelect }) {
     }
   });
 
-  renderPitsInSVG(mapSettings, pits, pitsLayer);
+  function render() {
+    renderPitsInSVG(mapSettings, pits, pitsLayer);
+  }
+
+  render();
+
+  return { render };
 }

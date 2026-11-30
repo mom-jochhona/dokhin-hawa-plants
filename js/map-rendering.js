@@ -6,6 +6,8 @@ export function renderPitsInSVG(mapSettings, pits, pitsLayer) {
   pitsLayer.replaceChildren();
 
   pits.forEach((pit, index) => {
+    if (pit.isVisibleOnMap === false) return;
+
     const circle = document.createElementNS(svgNS, "circle");
     const markerStyle = {
       ...STATUS_STYLES[pit.status],
