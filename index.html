@@ -33,17 +33,30 @@
     </header>
     <!-- Map zoom controls stay fixed; trackpad pinch zoom is handled within the SVG map. -->
     <div id="toolbar" class="toolbar">
-      <button id="zoom-in" type="button">+</button>
-      <button id="zoom-out" type="button">−</button>
+      <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+      <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
       <button id="reset" type="button">Reset view</button>
 
-      <select id="status-filter" aria-label="Filter pits by status">
-        <option value="">All statuses</option>
-      </select>
+      <label class="filter-control" for="status-filter">
+        Status
+        <select id="status-filter">
+          <option value="">All statuses</option>
+        </select>
+      </label>
 
-      <select id="species-filter" aria-label="Filter pits by species">
-        <option value="">All species</option>
-      </select>
+      <label class="filter-control" for="species-filter">
+        Species
+        <select id="species-filter">
+          <option value="">All species</option>
+        </select>
+      </label>
+      <p
+        id="filter-results"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></p>
     </div>
     <!-- Fixed north indicator: independent of SVG zoom and pan. -->
     <div class="north-indicator" aria-label="North">
@@ -58,6 +71,7 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="pit-title"
+        tabindex="-1"
       >
         <!-- Header -->
         <header class="modal-header">
@@ -92,9 +106,11 @@
                 id="photo-loader"
                 class="photo-loader"
                 hidden
+                role="status"
                 aria-live="polite"
+                aria-atomic="true"
               >
-                ⏳
+                Loading photograph…
               </div>
 
               <!-- Previous/next photograph -->
@@ -118,7 +134,14 @@
 
               <!-- Photograph metadata -->
               <div id="photo-date" class="photo-date" hidden></div>
-              <span id="photo-count" class="photo-count" hidden></span>
+              <span
+                id="photo-count"
+                class="photo-count"
+                hidden
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              ></span>
 
               <p
                 id="no-photo-message"
@@ -156,7 +179,15 @@
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 1886 1064"
         preserveAspectRatio="xMidYMid meet"
+        role="group"
+        aria-labelledby="map-title map-description"
       >
+        <title id="map-title">Dokhin Hawa plantation map</title>
+        <desc id="map-description">
+          An interactive map of plantation rows and individual planting pits.
+          Use the pit list or focus a circular marker and press Enter or Space
+          to open its details.
+        </desc>
         <!--
           Important!
           These style could be externalize

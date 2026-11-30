@@ -30,6 +30,23 @@ export function initPitModal({ pits, onPitNavigate, onClose }) {
   };
 
   let isOpen = false;
+  let previouslyFocusedElement = null;
+  const backgroundElements = [
+    ...document.querySelectorAll(
+      ".site-header, #toolbar, #pit-directory, .north-indicator, #map-wrap, .site-footer",
+    ),
+  ];
+
+  const focusableSelector = [
+    "a[href]",
+    "area[href]",
+    "button:not([disabled])",
+    "input:not([disabled])",
+    "select:not([disabled])",
+    "textarea:not([disabled])",
+    '[tabindex]:not([tabindex="-1"])',
+    "summary",
+  ].join(",");
 
   const photoViewer = createPhotoViewer({
     elements,
@@ -85,10 +102,35 @@ export function initPitModal({ pits, onPitNavigate, onClose }) {
   function open(index) {
     if (!navigation.setIndex(index)) return;
 
+    previouslyFocusedElement = document.activeElement;
+    backgroundElements.forEach((element) => {
+      element.inert = true;
+    });
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     isOpen = true;
     elements.closeButton.focus();
+  }
+
+  let pendingFocusReturn = null;
+
+  function restoreFocus() {
+    if (!pendingFocusReturn || isOpen) return;
+
+    const { element, pitIndex } = pendingFocusReturn;
+    pendingFocusReturn = null;
+
+    if (
+      element &&
+      element !== document.body &&
+      element.isConnected &&
+      !element.closest("[inert]")
+    ) {
+      element.focus();
+      return;
+    }
+
+    document.querySelector(`.pit-marker[data-index="${pitIndex}"]`)?.focus();
   }
 
   function close({ notify = true } = {}) {
@@ -97,13 +139,23 @@ export function initPitModal({ pits, onPitNavigate, onClose }) {
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     isOpen = false;
+    backgroundElements.forEach((element) => {
+      element.inert = false;
+    });
 
-    const marker = document.querySelector(
-      `.pit-marker[data-index="${navigation.getIndex()}"]`,
-    );
-    marker?.focus();
+    pendingFocusReturn = {
+      element: previouslyFocusedElement,
+      pitIndex: navigation.getIndex(),
+    };
+    previouslyFocusedElement = null;
 
-    if (notify) onClose?.();
+    // The app returns true when it starts history.back(). In that case,
+    // wait for popstate to rerender the map before restoring marker focus.
+    const waitingForHistory = notify && onClose?.() === true;
+
+    if (!waitingForHistory) {
+      window.requestAnimationFrame(restoreFocus);
+    }
   }
 
   function initialize() {
@@ -120,7 +172,33 @@ export function initPitModal({ pits, onPitNavigate, onClose }) {
     document.addEventListener("keydown", (event) => {
       if (!isOpen) return;
 
-      if (event.key === "Escape") {
+      if (event.key === "Tab") {
+        const focusable = [...modal.querySelectorAll(focusableSelector)].filter(
+          (element) => !element.hidden && element.getClientRects().length > 0,
+        );
+        if (!focusable.length) {
+          event.preventDefault();
+          elements.closeButton.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (
+          event.shiftKey &&
+          (document.activeElement === first ||
+            !modal.contains(document.activeElement))
+        ) {
+          event.preventDefault();
+          last.focus();
+        } else if (
+          !event.shiftKey &&
+          (document.activeElement === last ||
+            !modal.contains(document.activeElement))
+        ) {
+          event.preventDefault();
+          first.focus();
+        }
+      } else if (event.key === "Escape") {
         close();
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
@@ -134,5 +212,5 @@ export function initPitModal({ pits, onPitNavigate, onClose }) {
 
   initialize();
 
-  return { open, close };
+  return { open, close, restoreFocus };
 }

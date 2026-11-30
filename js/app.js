@@ -8,6 +8,7 @@ const { species, applyFilters } = initializePitFilters(pits);
 
 const statusFilter = document.getElementById("status-filter");
 const speciesFilter = document.getElementById("species-filter");
+const filterResults = document.getElementById("filter-results");
 
 const urlState = createUrlState({
   location: window.location,
@@ -26,9 +27,11 @@ const pitModal = initPitModal({
   onClose: () => {
     if (window.history.state?.[MODAL_HISTORY_KEY]) {
       window.history.back();
-    } else {
-      urlState.clearPitId();
+      return true;
     }
+
+    urlState.clearPitId();
+    return false;
   },
 });
 
@@ -66,6 +69,7 @@ statusFilter.value = filters.status;
 speciesFilter.value = filters.species;
 
 applyFilters(filters);
+updateFilterResults();
 
 const { render } = initMap({
   onPitSelect: (index) => {
@@ -82,6 +86,11 @@ const { render } = initMap({
   },
 });
 
+function updateFilterResults() {
+  const count = pits.filter((pit) => pit.isVisibleOnMap).length;
+  filterResults.textContent = `${count} ${count === 1 ? "pit" : "pits"} shown.`;
+}
+
 function updatePitFilters() {
   const filters = {
     status: statusFilter.value,
@@ -89,6 +98,7 @@ function updatePitFilters() {
   };
 
   applyFilters(filters);
+  updateFilterResults();
 
   urlState.replaceFilters(filters);
 
@@ -112,12 +122,14 @@ window.addEventListener("popstate", () => {
   speciesFilter.value = filters.species;
 
   applyFilters(filters);
+  updateFilterResults();
   render();
 
   const pitId = urlState.getPitId();
 
   if (!pitId) {
     pitModal.close({ notify: false });
+    pitModal.restoreFocus();
     return;
   }
 
@@ -127,6 +139,7 @@ window.addEventListener("popstate", () => {
     pitModal.open(index);
   } else {
     pitModal.close({ notify: false });
+    pitModal.restoreFocus();
   }
 });
 
