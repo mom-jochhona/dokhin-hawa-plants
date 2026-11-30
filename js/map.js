@@ -1,4 +1,4 @@
-import { pits } from "../pits.js";
+import { pits } from "./pits.js";
 import { renderPitsInSVG } from "./map-rendering.js";
 
 const mapSettings = {

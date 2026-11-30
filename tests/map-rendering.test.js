@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { STATUS, STATUS_STYLES } from "../status.js";
+import { STATUS, STATUS_STYLES } from "../js/status.js";
 import { renderPitsInSVG } from "../js/map-rendering.js";
 
 const mapSettings = {
