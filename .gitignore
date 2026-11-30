@@ -4,3 +4,6 @@
 # Plant photographs (to be hosted separately)
 photos/
 photos-original/
+
+# JS coverage reports
+coverage/

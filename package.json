@@ -6,13 +6,15 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{js,mjs,json,css,html,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{js,mjs,json,css,html,yml,yaml}\"",
-    "test": "npm run lint && npm run format:check && node --test"
+    "test": "npm run lint && npm run format:check && node --test",
+    "test:coverage": "c8 --all --include=\"js/**/*.js\" --exclude=\"js/data.js\" --exclude=\"js/pits.js\" --reporter=text --reporter=html node --test"
   },
   "engines": {
     "node": ">=26"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "c8": "^12.0.0",
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
     "prettier": "^3.10.1"
