@@ -6,7 +6,7 @@ function setVisible(element, visible) {
   element.hidden = !visible;
 }
 
-export function initPitModal({ pits }) {
+export function initPitModal({ pits, onPitNavigate, onClose }) {
   const modal = document.getElementById("pit-modal");
 
   const elements = {
@@ -34,8 +34,7 @@ export function initPitModal({ pits }) {
   const photoViewer = createPhotoViewer({
     elements,
     getCurrentPit: () => navigation.getCurrentPit(),
-    navigatePit: (direction) =>
-      direction < 0 ? navigation.previous() : navigation.next(),
+    navigatePit: (direction) => navigatePit(direction),
   });
 
   function updatePitDetails(pit, index) {
@@ -67,6 +66,22 @@ export function initPitModal({ pits }) {
     onChange: updatePitDetails,
   });
 
+  function navigatePit(direction) {
+    const changed = direction < 0 ? navigation.previous() : navigation.next();
+
+    if (changed) {
+      onPitNavigate?.(navigation.getCurrentPit(), navigation.getIndex());
+    }
+  }
+
+  function previousPit() {
+    navigatePit(-1);
+  }
+
+  function nextPit() {
+    navigatePit(1);
+  }
+
   function open(index) {
     if (!navigation.setIndex(index)) return;
 
@@ -76,7 +91,7 @@ export function initPitModal({ pits }) {
     elements.closeButton.focus();
   }
 
-  function close() {
+  function close({ notify = true } = {}) {
     if (!isOpen) return;
 
     modal.classList.remove("is-open");
@@ -87,14 +102,16 @@ export function initPitModal({ pits }) {
       `.pit-marker[data-index="${navigation.getIndex()}"]`,
     );
     marker?.focus();
+
+    if (notify) onClose?.();
   }
 
   function initialize() {
     photoViewer.initialize();
 
     elements.closeButton.addEventListener("click", close);
-    elements.previousPitButton.addEventListener("click", navigation.previous);
-    elements.nextPitButton.addEventListener("click", navigation.next);
+    elements.previousPitButton.addEventListener("click", previousPit);
+    elements.nextPitButton.addEventListener("click", nextPit);
 
     modal.addEventListener("click", (event) => {
       if (event.target === modal) close();
@@ -107,10 +124,10 @@ export function initPitModal({ pits }) {
         close();
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
-        event.shiftKey ? photoViewer.navigate(-1) : navigation.previous();
+        event.shiftKey ? photoViewer.navigate(-1) : previousPit();
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
-        event.shiftKey ? photoViewer.navigate(1) : navigation.next();
+        event.shiftKey ? photoViewer.navigate(1) : nextPit();
       }
     });
   }
