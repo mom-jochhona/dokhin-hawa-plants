@@ -1,4 +1,3 @@
-
 /* =========================================================
    BASE AND PAGE LAYOUT
 ========================================================= */
@@ -57,7 +56,7 @@ button {
 
 button:disabled {
   cursor: not-allowed;
-  opacity: .35;
+  opacity: 0.35;
 }
 
 button:focus-visible {
@@ -364,7 +363,7 @@ button:focus-visible {
 }
 
 .photo-controls button:disabled {
-  opacity: .3;
+  opacity: 0.3;
 }
 
 /* Photo metadata */
@@ -440,10 +439,18 @@ button:focus-visible {
 }
 
 /* Typography utilities */
-.text-xs { font-size: var(--font-xs); }
-.text-sm { font-size: var(--font-sm); }
-.text-lg { font-size: var(--font-lg); }
-.text-xl { font-size: var(--font-xl); }
+.text-xs {
+  font-size: var(--font-xs);
+}
+.text-sm {
+  font-size: var(--font-sm);
+}
+.text-lg {
+  font-size: var(--font-lg);
+}
+.text-xl {
+  font-size: var(--font-xl);
+}
 
 /* =========================================================
    MOBILE

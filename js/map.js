@@ -1,17 +1,16 @@
-import { pits } from '../pits.js';
-import { renderPitsInSVG } from './map-rendering.js';
+import { pits } from "../pits.js";
+import { renderPitsInSVG } from "./map-rendering.js";
 
 const mapSettings = {
-  viewBox: '0 0 1886 1064',
+  viewBox: "0 0 1886 1064",
   pitRadius: 16,
   minZoom: 0.5,
-  maxZoom: 5
+  maxZoom: 5,
 };
 
 const PAN_START_THRESHOLD = 5;
-const map = document.getElementById('map');
-const pitsLayer = document.getElementById('pits');
-
+const map = document.getElementById("map");
+const pitsLayer = document.getElementById("pits");
 
 export function initMap({ onPitSelect }) {
   // Map zoom and pan state.
@@ -33,8 +32,9 @@ export function initMap({ onPitSelect }) {
   let lastPinchMidpoint = null;
 
   function getViewBox() {
-    const [baseX, baseY, baseWidth, baseHeight] =
-      mapSettings.viewBox.split(' ').map(Number);
+    const [baseX, baseY, baseWidth, baseHeight] = mapSettings.viewBox
+      .split(" ")
+      .map(Number);
 
     // Zoom reduces the visible SVG coordinate range. The subtraction of
     // half the size difference keeps the zoom centred before panning.
@@ -48,7 +48,10 @@ export function initMap({ onPitSelect }) {
 
   function applyView() {
     const view = getViewBox();
-    map.setAttribute('viewBox', `${view.x} ${view.y} ${view.width} ${view.height}`);
+    map.setAttribute(
+      "viewBox",
+      `${view.x} ${view.y} ${view.width} ${view.height}`,
+    );
   }
 
   // Convert a screen position to SVG coordinates, accounting for the current viewBox.
@@ -64,13 +67,16 @@ export function initMap({ onPitSelect }) {
   // pointer's position as a fraction of the current viewBox; then calculate
   // the new viewBox origin so that the same SVG point stays under the pointer.
   function zoomAtPoint(nextZoom, clientX, clientY) {
-    const boundedZoom = Math.max(mapSettings.minZoom, Math.min(mapSettings.maxZoom, nextZoom));
+    const boundedZoom = Math.max(
+      mapSettings.minZoom,
+      Math.min(mapSettings.maxZoom, nextZoom),
+    );
 
     if (boundedZoom === zoom) return;
 
     const anchor = getSvgPoint(clientX, clientY);
     const oldView = getViewBox();
-    const [vx, vy, vw, vh] = mapSettings.viewBox.split(' ').map(Number);
+    const [vx, vy, vw, vh] = mapSettings.viewBox.split(" ").map(Number);
 
     const nextWidth = vw / boundedZoom;
     const nextHeight = vh / boundedZoom;
@@ -89,17 +95,17 @@ export function initMap({ onPitSelect }) {
     applyView();
   }
 
-  document.getElementById('zoom-in').addEventListener('click', () => {
+  document.getElementById("zoom-in").addEventListener("click", () => {
     zoom = Math.min(mapSettings.maxZoom, zoom * 1.25);
     applyView();
   });
 
-  document.getElementById('zoom-out').addEventListener('click', () => {
+  document.getElementById("zoom-out").addEventListener("click", () => {
     zoom = Math.max(mapSettings.minZoom, zoom / 1.25);
     applyView();
   });
 
-  document.getElementById('reset').addEventListener('click', () => {
+  document.getElementById("reset").addEventListener("click", () => {
     zoom = 1;
     panX = 0;
     panY = 0;
@@ -108,14 +114,18 @@ export function initMap({ onPitSelect }) {
 
   // Trackpad pinch gestures commonly arrive as wheel events with ctrlKey=true.
   // Intercept only those gestures over the map; ordinary mouse-wheel scrolling is untouched.
-  map.addEventListener('wheel', event => {
-    if (!event.ctrlKey) return;
+  map.addEventListener(
+    "wheel",
+    (event) => {
+      if (!event.ctrlKey) return;
 
-    event.preventDefault();
+      event.preventDefault();
 
-    const zoomFactor = Math.exp(-event.deltaY * 0.002);
-    zoomAtPoint(zoom * zoomFactor, event.clientX, event.clientY);
-  }, { passive: false });
+      const zoomFactor = Math.exp(-event.deltaY * 0.002);
+      zoomAtPoint(zoom * zoomFactor, event.clientX, event.clientY);
+    },
+    { passive: false },
+  );
 
   // Calculate the distance and midpoint between the first two active pointers.
   function getPinchState() {
@@ -127,8 +137,8 @@ export function initMap({ onPitSelect }) {
       distance: Math.hypot(b.x - a.x, b.y - a.y),
       midpoint: {
         x: (a.x + b.x) / 2,
-        y: (a.y + b.y) / 2
-      }
+        y: (a.y + b.y) / 2,
+      },
     };
   }
 
@@ -143,12 +153,12 @@ export function initMap({ onPitSelect }) {
     lastPinchMidpoint = state.midpoint;
   }
 
-  map.addEventListener('pointerdown', event => {
+  map.addEventListener("pointerdown", (event) => {
     const wasEmpty = activePointers.size === 0;
 
     activePointers.set(event.pointerId, {
       x: event.clientX,
-      y: event.clientY
+      y: event.clientY,
     });
 
     if (wasEmpty) {
@@ -173,12 +183,12 @@ export function initMap({ onPitSelect }) {
     }
   });
 
-  map.addEventListener('pointermove', event => {
+  map.addEventListener("pointermove", (event) => {
     if (!activePointers.has(event.pointerId)) return;
 
     activePointers.set(event.pointerId, {
       x: event.clientX,
-      y: event.clientY
+      y: event.clientY,
     });
 
     if (activePointers.size >= 2) {
@@ -218,11 +228,13 @@ export function initMap({ onPitSelect }) {
     if (pointerMoved) {
       // Convert screen-pixel movement into SVG coordinate units.
       // SVG uses one common scale for both axes to preserve its aspect ratio.
-      const [, , viewBoxWidth, viewBoxHeight] = mapSettings.viewBox.split(' ').map(Number);
+      const [, , viewBoxWidth, viewBoxHeight] = mapSettings.viewBox
+        .split(" ")
+        .map(Number);
       const rect = map.getBoundingClientRect();
       const svgScale = Math.min(
         rect.width / viewBoxWidth,
-        rect.height / viewBoxHeight
+        rect.height / viewBoxHeight,
       );
 
       panX = startPanX + dx / svgScale;
@@ -234,7 +246,7 @@ export function initMap({ onPitSelect }) {
   function finishPointer(event) {
     if (!activePointers.has(event.pointerId)) return;
 
-    if (event.type === 'pointercancel') {
+    if (event.type === "pointercancel") {
       pointerMoved = true;
     }
 
@@ -264,13 +276,13 @@ export function initMap({ onPitSelect }) {
     }
   }
 
-  map.addEventListener('pointerup', finishPointer);
-  map.addEventListener('pointercancel', finishPointer);
+  map.addEventListener("pointerup", finishPointer);
+  map.addEventListener("pointercancel", finishPointer);
 
-  pitsLayer.addEventListener('click', event => {
-    const marker = event.target.closest('.pit-marker');
+  pitsLayer.addEventListener("click", (event) => {
+    const marker = event.target.closest(".pit-marker");
     if (marker && !pointerMoved) {
-      onPitSelect(Number(marker.getAttribute('data-index')));
+      onPitSelect(Number(marker.getAttribute("data-index")));
     }
   });
 

@@ -2,7 +2,8 @@ export function createPitNavigation({ pits, onChange }) {
   let currentIndex = -1;
 
   function setIndex(index) {
-    if (!Number.isInteger(index) || index < 0 || index >= pits.length) return false;
+    if (!Number.isInteger(index) || index < 0 || index >= pits.length)
+      return false;
 
     currentIndex = index;
     onChange(pits[currentIndex], currentIndex);
@@ -22,6 +23,6 @@ export function createPitNavigation({ pits, onChange }) {
     previous,
     next,
     getIndex: () => currentIndex,
-    getCurrentPit: () => currentIndex >= 0 ? pits[currentIndex] : null
+    getCurrentPit: () => (currentIndex >= 0 ? pits[currentIndex] : null),
   };
 }

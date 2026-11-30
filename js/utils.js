@@ -19,9 +19,9 @@ export function getDate(dateString) {
     return dateString;
   }
 
-  return new Intl.DateTimeFormat('en', {
-    month: 'short',
-    day: '2-digit',
-    year: 'numeric'
+  return new Intl.DateTimeFormat("en", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
   }).format(date);
 }

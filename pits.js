@@ -34,4 +34,4 @@
 // - Empty pits do not have a name.
 // - overrides is optional and can contain fill, stroke, or both.
 // - remark and observation are optional.
-export * from './data.js';
+export * from "./data.js";

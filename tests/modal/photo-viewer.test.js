@@ -1,10 +1,10 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
+import test from "node:test";
+import assert from "node:assert/strict";
 
-import { createPhotoViewer } from '../../js/modal/photo-viewer.js';
+import { createPhotoViewer } from "../../js/modal/photo-viewer.js";
 
 const IMAGE_BASE_URL =
-  'https://ik.imagekit.io/4zcvbyytp/dokhin-hawa-plants/photos';
+  "https://ik.imagekit.io/4zcvbyytp/dokhin-hawa-plants/photos";
 
 function createElement() {
   const listeners = new Map();
@@ -12,9 +12,9 @@ function createElement() {
   return {
     hidden: false,
     disabled: false,
-    textContent: '',
-    alt: '',
-    _src: '',
+    textContent: "",
+    alt: "",
+    _src: "",
     addEventListener(type, callback) {
       const callbacks = listeners.get(type) || [];
       callbacks.push(callback);
@@ -26,18 +26,18 @@ function createElement() {
       }
     },
     removeAttribute(attribute) {
-      if (attribute === 'src') this._src = '';
+      if (attribute === "src") this._src = "";
     },
     set src(value) {
       this._src = new URL(value, globalThis.document.baseURI).href;
     },
     get src() {
       return this._src;
-    }
+    },
   };
 }
 
-function createViewer(photos = ['R1-1_20261101.webp', 'R1-1_20261123.webp']) {
+function createViewer(photos = ["R1-1_20261101.webp", "R1-1_20261123.webp"]) {
   const elements = {
     image: createElement(),
     loader: createElement(),
@@ -46,22 +46,22 @@ function createViewer(photos = ['R1-1_20261101.webp', 'R1-1_20261123.webp']) {
     photoCount: createElement(),
     noPhotoMessage: createElement(),
     previousPhotoButton: createElement(),
-    nextPhotoButton: createElement()
+    nextPhotoButton: createElement(),
   };
 
   const pit = {
-    id: 'R1-1',
-    name: { common: 'Cluster Fig' },
-    photos
+    id: "R1-1",
+    name: { common: "Cluster Fig" },
+    photos,
   };
 
   const previousDocument = globalThis.document;
-  globalThis.document = { baseURI: 'https://example.test/' };
+  globalThis.document = { baseURI: "https://example.test/" };
 
   const viewer = createPhotoViewer({
     elements,
     getCurrentPit: () => pit,
-    navigatePit() {}
+    navigatePit() {},
   });
 
   viewer.initialize();
@@ -76,11 +76,11 @@ function createViewer(photos = ['R1-1_20261101.webp', 'R1-1_20261123.webp']) {
       } else {
         globalThis.document = previousDocument;
       }
-    }
+    },
   };
 }
 
-test('shows the requested photo and updates its metadata', t => {
+test("shows the requested photo and updates its metadata", (t) => {
   const context = createViewer();
   t.after(context.restoreDocument);
 
@@ -89,20 +89,20 @@ test('shows the requested photo and updates its metadata', t => {
   assert.equal(context.viewer.getCurrentPhotoIndex(), 1);
   assert.equal(
     context.elements.image.src,
-    `${IMAGE_BASE_URL}/R1-1_20261123.webp`
+    `${IMAGE_BASE_URL}/R1-1_20261123.webp`,
   );
   assert.equal(
     context.elements.image.alt,
-    'Cluster Fig, R1-1, photograph 2 of 2'
+    "Cluster Fig, R1-1, photograph 2 of 2",
   );
-  assert.equal(context.elements.photoDate.textContent, 'Nov 23, 2026');
-  assert.equal(context.elements.photoCount.textContent, 'Photo 2 of 2');
+  assert.equal(context.elements.photoDate.textContent, "Nov 23, 2026");
+  assert.equal(context.elements.photoCount.textContent, "Photo 2 of 2");
   assert.equal(context.elements.loader.hidden, false);
   assert.equal(context.elements.image.hidden, true);
   assert.equal(context.elements.photoControls.hidden, false);
 });
 
-test('wraps to the first photo when navigating forward from the last photo', t => {
+test("wraps to the first photo when navigating forward from the last photo", (t) => {
   const context = createViewer();
   t.after(context.restoreDocument);
 
@@ -110,10 +110,10 @@ test('wraps to the first photo when navigating forward from the last photo', t =
   context.viewer.navigate(1);
 
   assert.equal(context.viewer.getCurrentPhotoIndex(), 0);
-  assert.equal(context.elements.photoCount.textContent, 'Photo 1 of 2');
+  assert.equal(context.elements.photoCount.textContent, "Photo 1 of 2");
 });
 
-test('wraps to the last photo when navigating backward from the first photo', t => {
+test("wraps to the last photo when navigating backward from the first photo", (t) => {
   const context = createViewer();
   t.after(context.restoreDocument);
 
@@ -121,11 +121,11 @@ test('wraps to the last photo when navigating backward from the first photo', t 
   context.viewer.navigate(-1);
 
   assert.equal(context.viewer.getCurrentPhotoIndex(), 1);
-  assert.equal(context.elements.photoCount.textContent, 'Photo 2 of 2');
+  assert.equal(context.elements.photoCount.textContent, "Photo 2 of 2");
 });
 
-test('does not navigate when the pit has only one photo', t => {
-  const context = createViewer(['R1-1_20261123.webp']);
+test("does not navigate when the pit has only one photo", (t) => {
+  const context = createViewer(["R1-1_20261123.webp"]);
   t.after(context.restoreDocument);
 
   context.viewer.showPhoto(0);
@@ -137,7 +137,7 @@ test('does not navigate when the pit has only one photo', t => {
   assert.equal(context.elements.nextPhotoButton.disabled, true);
 });
 
-test('shows an informative message when the pit has no photos', t => {
+test("shows an informative message when the pit has no photos", (t) => {
   const context = createViewer([]);
   t.after(context.restoreDocument);
 
@@ -147,34 +147,34 @@ test('shows an informative message when the pit has no photos', t => {
   assert.equal(context.elements.noPhotoMessage.hidden, false);
   assert.equal(
     context.elements.noPhotoMessage.textContent,
-    'No photographs are linked to this pit yet.'
+    "No photographs are linked to this pit yet.",
   );
-  assert.equal(context.elements.image.src, '');
-  assert.equal(context.elements.image.alt, '');
+  assert.equal(context.elements.image.src, "");
+  assert.equal(context.elements.image.alt, "");
   assert.equal(context.elements.loader.hidden, true);
   assert.equal(context.elements.photoControls.hidden, true);
   assert.equal(context.elements.photoDate.hidden, true);
   assert.equal(context.elements.photoCount.hidden, true);
 });
 
-test('reveals the image after it loads', t => {
+test("reveals the image after it loads", (t) => {
   const context = createViewer();
   t.after(context.restoreDocument);
 
   context.viewer.showPhoto(0);
-  context.elements.image.dispatch('load');
+  context.elements.image.dispatch("load");
 
   assert.equal(context.elements.loader.hidden, true);
   assert.equal(context.elements.image.hidden, false);
   assert.equal(context.elements.noPhotoMessage.hidden, true);
 });
 
-test('shows an error message when the image fails to load', t => {
+test("shows an error message when the image fails to load", (t) => {
   const context = createViewer();
   t.after(context.restoreDocument);
 
   context.viewer.showPhoto(0);
-  context.elements.image.dispatch('error');
+  context.elements.image.dispatch("error");
 
   assert.equal(context.elements.loader.hidden, true);
   assert.equal(context.elements.image.hidden, true);
@@ -184,11 +184,11 @@ test('shows an error message when the image fails to load', t => {
   assert.equal(context.elements.noPhotoMessage.hidden, false);
   assert.equal(
     context.elements.noPhotoMessage.textContent,
-    'This photograph could not be loaded. Check your connection and try again.'
+    "This photograph could not be loaded. Check your connection and try again.",
   );
 });
 
-test('ignores a load event for a photo that is no longer active', t => {
+test("ignores a load event for a photo that is no longer active", (t) => {
   const context = createViewer();
   t.after(context.restoreDocument);
 
@@ -197,9 +197,9 @@ test('ignores a load event for a photo that is no longer active', t => {
 
   // Simulate a load event associated with the previous photo.
   context.elements.image.src =
-    'https://ik.imagekit.io/4zcvbyytp/dokhin-hawa-plants/photos/R1-1_20261101.webp';
+    "https://ik.imagekit.io/4zcvbyytp/dokhin-hawa-plants/photos/R1-1_20261101.webp";
 
-  context.elements.image.dispatch('load');
+  context.elements.image.dispatch("load");
 
   assert.equal(context.elements.loader.hidden, false);
   assert.equal(context.elements.image.hidden, true);
