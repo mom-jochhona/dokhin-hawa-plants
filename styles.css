@@ -116,6 +116,11 @@ button:focus-visible {
   text-align: center;
 }
 
+.site-footer-link {
+  color: #1677ff;
+  text-decoration: none;
+}
+
 /* =========================================================
    MAP
 ========================================================= */
