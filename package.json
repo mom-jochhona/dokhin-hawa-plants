@@ -7,7 +7,7 @@
     "format": "prettier --write \"**/*.{js,mjs,json,css,html,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{js,mjs,json,css,html,yml,yaml}\"",
     "test": "npm run lint && npm run format && node --test",
-    "test:coverage": "c8 --all --include=\"js/**/*.js\" --exclude=\"js/data.js\" --exclude=\"js/pits.js\" --reporter=text --reporter=html node --test"
+    "test:coverage": "c8 --all --include=\"lib/**/*.js\" --reporter=text --reporter=html node --test"
   },
   "engines": {
     "node": ">=26"

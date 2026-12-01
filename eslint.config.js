@@ -16,7 +16,7 @@ export default [
     },
   },
   {
-    files: ["js/**/*.js"],
+    files: ["js/**/*.js", "lib/**/*.js"],
     languageOptions: {
       globals: {
         ...globals.browser,

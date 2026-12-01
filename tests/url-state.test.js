@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { createUrlState } from "../js/url-state.js";
+import { createUrlState } from "../lib/state/url-state.js";
 
 function createBrowserMocks(initialUrl) {
   const location = { href: initialUrl };

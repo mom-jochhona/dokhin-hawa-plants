@@ -1,8 +1,8 @@
-import { pits } from "./pits.js";
-import { initMap } from "./map.js";
-import { initPitModal } from "./modal.js";
-import { createUrlState } from "./url-state.js";
-import { initializePitFilters } from "./pit-filters.js";
+import { pits } from "./data.js";
+import { initMap } from "../lib/map/map.js";
+import { initPitModal } from "../lib/modal/modal.js";
+import { createUrlState } from "../lib/state/url-state.js";
+import { initializePitFilters } from "../lib/filters/pit-filters.js";
 
 const { species, applyFilters } = initializePitFilters(pits);
 
@@ -72,6 +72,7 @@ applyFilters(filters);
 updateFilterResults();
 
 const { render } = initMap({
+  pits,
   onPitSelect: (index) => {
     const pit = pits[index];
 

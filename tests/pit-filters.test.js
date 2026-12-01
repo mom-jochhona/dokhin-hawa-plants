@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { initializePitFilters } from "../js/pit-filters.js";
-import { STATUS } from "../js/status.js";
+import { initializePitFilters } from "../lib/filters/pit-filters.js";
+import { STATUS } from "../lib/domain/status.js";
 
 function createPits() {
   return [
