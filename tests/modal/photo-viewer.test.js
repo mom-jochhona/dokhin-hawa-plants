@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { createPhotoViewer } from "../../js/modal/photo-viewer.js";
+import { createPhotoViewer } from "../../lib/modal/photo-viewer.js";
 
 const IMAGE_BASE_URL =
   "https://ik.imagekit.io/4zcvbyytp/dokhin-hawa-plants/photos";

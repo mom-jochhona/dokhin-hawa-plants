@@ -21,35 +21,44 @@ A small project to document and explore a plantation through an interactive map.
 
 ```text
 index.html
-styles.css
-app.js
-pits.js
-data.js
+css/
+  styles.css
 js/
-  map.js
-  utils.js
-  modal.js
+  app.js
+  data.js
+lib/
+  domain/
+    status.js
+  filters/
+    pit-filters.js
+  map/
+    map.js
+    rendering.js
   modal/
+    modal.js
     photo-viewer.js
     navigation.js
+  state/
+    url-state.js
+  utils/
+    utils.js
 tests/
   utils.test.js
   modal/
     navigation.test.js
 ```
 
-- `data.js`: app specific pit and plantation data
-- `pits.js`: adaptor between data.js and the application, mainly a relay
-
-- `app.js`: application entry point and coordination
-
-- `js/map.js`: SVG pit rendering, map zoom, pan and pinch gestures
-- `js/modal.js`: modal lifecycle and pit details
-
-- `js/modal/photo-viewer.js`: photograph loading, display, navigation and touch gestures
-- `js/modal/navigation.js`: previous/next pit navigation
-- `js/utils.js`: utility and helpers functions like for getting pit Location, date formatting
-
+- `js/data.js`: source of truth for pit and plantation data
+- `js/app.js`: application entry point and coordination
+- `lib/domain/status.js`: plant status values and SVG marker styles
+- `lib/filters/pit-filters.js`: status and species filtering
+- `lib/map/map.js`: map interaction, zoom, pan and pinch gestures
+- `lib/map/rendering.js`: SVG pit marker rendering
+- `lib/modal/modal.js`: modal lifecycle, pit details and focus management
+- `lib/modal/photo-viewer.js`: photograph loading, display and navigation
+- `lib/modal/navigation.js`: previous/next pit navigation
+- `lib/state/url-state.js`: URL and browser history state
+- `lib/utils/utils.js`: shared location and date-formatting helpers
 - `tests/`: automated tests, organised to mirror the source modules
 
 Photographs are hosted externally using ImageKit and are not stored in this repository.
