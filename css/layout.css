@@ -1,0 +1,111 @@
+/* Site branding and map layout. */
+
+/* =========================================================
+   BRANDING
+========================================================= */
+
+.site-header {
+  flex: 0 0 var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: var(--size-2);
+  padding: var(--size-3) var(--size-3) var(--size-4);
+  background: #fff;
+}
+
+.brand-logo {
+  position: relative;
+  top: 3px;
+  width: var(--size-10);
+  height: var(--size-10);
+  object-fit: contain;
+}
+
+.brand-wordmarks {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2);
+}
+
+.brand-wordmark {
+  display: block;
+  width: auto;
+  height: var(--size-10);
+  object-fit: contain;
+}
+
+.brand-divider {
+  width: var(--size-0);
+  height: var(--size-12);
+  background: #ccc;
+}
+
+.site-footer {
+  flex: 0 0 auto;
+  padding: var(--size-2) var(--size-3);
+  background: #fff;
+  color: #66716e;
+  text-align: center;
+}
+
+.site-footer-link {
+  color: var(--focus-color);
+  text-decoration: none;
+}
+
+/* =========================================================
+   MAP
+========================================================= */
+
+#map-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.map-wrap {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+
+.map-canvas {
+  width: min(100%, 1772px);
+  height: min(100%, 1000px);
+  background: #fff;
+  box-shadow: var(--shadow-map);
+  touch-action: none;
+}
+
+.toolbar,
+.north-indicator {
+  position: fixed;
+}
+
+.toolbar {
+  z-index: 10;
+  top: calc(var(--header-height) + var(--size-3));
+  left: var(--size-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-2);
+}
+
+.north-indicator {
+  z-index: 20;
+  top: calc(var(--header-height) + var(--size-5));
+  right: var(--size-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-main);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.north-indicator-label {
+  margin-top: var(--size-1);
+  font-weight: 700;
+}

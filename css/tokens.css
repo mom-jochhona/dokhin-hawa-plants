@@ -1,0 +1,43 @@
+/* Design tokens: keep shared values here. */
+
+:root {
+  /* Layout */
+  --header-height: 68px;
+  --photo-control-size: 64px;
+  --photo-control-font: var(--font-xl);
+
+  /* Colors */
+  --page-bg: #f4f4f4;
+  --modal-bg: #192725;
+  --text-main: #263238;
+  --focus-color: #1677ff;
+  --border-color: #aaa;
+
+  /* Typography */
+  --font-xs: 12px;
+  --font-sm: 16px;
+  --font-lg: 24px;
+  --font-xl: 32px;
+
+  /* Spacing and dimensions */
+  --size-0: 2px;
+  --size-1: 4px;
+  --size-2: 8px;
+  --size-3: 12px;
+  --size-4: 16px;
+  --size-5: 20px;
+  --size-6: 24px;
+  --size-7: 28px;
+  --size-8: 32px;
+  --size-9: 36px;
+  --size-10: 40px;
+  --size-11: 44px;
+  --size-12: 48px;
+
+  /* Borders and shadows */
+  --radius-sm: var(--size-1);
+  --radius-md: 6px;
+  --radius-lg: 18px;
+  --shadow-map: 0 var(--size-0) var(--size-2) #0002;
+  --shadow-modal: 0 12px 50px #0006;
+}
