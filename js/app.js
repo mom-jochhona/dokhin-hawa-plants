@@ -1,4 +1,5 @@
 import { pits } from "./data.js";
+import { IMAGE_BASE_URL } from "./config.js";
 import { initMap } from "../lib/map/map.js";
 import { initPitModal } from "../lib/modal/modal.js";
 import { createUrlState } from "../lib/state/url-state.js";
@@ -19,6 +20,7 @@ const MODAL_HISTORY_KEY = "pitModal";
 
 const pitModal = initPitModal({
   pits,
+  imageBaseUrl: IMAGE_BASE_URL,
 
   onPitNavigate: (pit) => {
     urlState.replacePitId(pit.id);
