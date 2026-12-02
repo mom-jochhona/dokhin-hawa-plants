@@ -129,6 +129,9 @@ function createMap(pits = [{ id: "R1-1", coordinates: { x: 100, y: 200 } }]) {
     },
   });
 
+  // Initialize the SVG viewBox before assertions inspect it.
+  reset.dispatch("click");
+
   return {
     map,
     pitsLayer,
