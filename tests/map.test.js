@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
+import { STATUS } from "../js/plant-status.js";
 import { initMap } from "../lib/map/map.js";
 
 class MockElement {
@@ -95,7 +96,18 @@ function createMarker(index) {
   return marker;
 }
 
-function createMap(pits = [{ id: "R1-1", coordinates: { x: 100, y: 200 } }]) {
+function createMap(
+  pits = [
+    {
+      id: "R1-1",
+      status: STATUS.HEALTHY,
+      coordinates: { x: 100, y: 200 },
+    },
+  ],
+) {
+  const statusStyles = {
+    [STATUS.HEALTHY]: { fill: "#123456", stroke: "#654321" },
+  };
   const map = new MockElement();
   const pitsLayer = new MockElement();
   const zoomIn = new MockElement();
@@ -126,6 +138,7 @@ function createMap(pits = [{ id: "R1-1", coordinates: { x: 100, y: 200 } }]) {
   const selected = [];
   const controller = initMap({
     pits,
+    statusStyles,
     onPitSelect(index) {
       selected.push(index);
     },
@@ -153,16 +166,16 @@ function viewBox(map) {
   return map.getAttribute("viewBox").split(" ").map(Number);
 }
 
-test("renders the map markers during initialization and when render is called", (t) => {
+test("renders the map markers using injected status styles", (t) => {
   const context = createMap();
   t.after(context.restoreDocument);
 
-  assert.equal(
-    context.pitsLayer.children.filter(
-      (element) => element.getAttribute("class") === "pit-marker",
-    ).length,
-    1,
+  const marker = context.pitsLayer.children.find(
+    (element) => element.getAttribute("class") === "pit-marker",
   );
+  assert.ok(marker);
+  assert.equal(marker.getAttribute("fill"), "#123456");
+  assert.equal(marker.getAttribute("stroke"), "#654321");
 
   context.controller.render();
   assert.equal(
