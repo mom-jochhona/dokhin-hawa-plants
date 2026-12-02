@@ -1,0 +1,374 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { initMap } from "../lib/map/map.js";
+
+class MockElement {
+  constructor() {
+    this.attributes = {};
+    this.children = [];
+    this.listeners = new Map();
+    this.textContent = "";
+  }
+
+  addEventListener(type, callback, options) {
+    const listeners = this.listeners.get(type) || [];
+    listeners.push({ callback, options });
+    this.listeners.set(type, listeners);
+  }
+
+  dispatch(type, properties = {}) {
+    const event = {
+      type,
+      target: this,
+      defaultPrevented: false,
+      preventDefault() {
+        this.defaultPrevented = true;
+      },
+      ...properties,
+    };
+
+    for (const { callback } of this.listeners.get(type) || []) {
+      callback(event);
+    }
+
+    return event;
+  }
+
+  querySelector(selector) {
+    return this.selectors?.[selector] || null;
+  }
+
+  setAttribute(name, value) {
+    this.attributes[name] = String(value);
+  }
+
+  getAttribute(name) {
+    return this.attributes[name] ?? null;
+  }
+
+  replaceChildren() {
+    this.children = [];
+  }
+
+  appendChild(element) {
+    this.children.push(element);
+    return element;
+  }
+
+  closest(selector) {
+    return selector === ".pit-marker" && this.marker ? this : null;
+  }
+
+  setPointerCapture(pointerId) {
+    this.capturedPointerId = pointerId;
+  }
+
+  createSVGPoint() {
+    return {
+      x: 0,
+      y: 0,
+      matrixTransform() {
+        return { x: this.x, y: this.y };
+      },
+    };
+  }
+
+  getScreenCTM() {
+    return {
+      inverse() {
+        return {};
+      },
+    };
+  }
+
+  getBoundingClientRect() {
+    return { width: 1886, height: 1064 };
+  }
+}
+
+function createMarker(index) {
+  const marker = new MockElement();
+  marker.marker = true;
+  marker.setAttribute("class", "pit-marker");
+  marker.setAttribute("data-index", index);
+  return marker;
+}
+
+function createMap(pits = [{ id: "R1-1", coordinates: { x: 100, y: 200 } }]) {
+  const map = new MockElement();
+  const pitsLayer = new MockElement();
+  const zoomIn = new MockElement();
+  const zoomOut = new MockElement();
+  const reset = new MockElement();
+
+  map.selectors = { "#pits": pitsLayer };
+
+  const elements = {
+    "#map": map,
+    "#zoom-in": zoomIn,
+    "#zoom-out": zoomOut,
+    "#reset": reset,
+  };
+
+  const originalDocument = globalThis.document;
+  globalThis.document = {
+    querySelector(selector) {
+      return elements[selector] || null;
+    },
+    createElementNS(namespace, tagName) {
+      return new MockElement(tagName);
+    },
+  };
+
+  const selected = [];
+  const controller = initMap({
+    pits,
+    onPitSelect(index) {
+      selected.push(index);
+    },
+  });
+
+  return {
+    map,
+    pitsLayer,
+    zoomIn,
+    zoomOut,
+    reset,
+    selected,
+    controller,
+    restoreDocument() {
+      if (originalDocument === undefined) {
+        delete globalThis.document;
+      } else {
+        globalThis.document = originalDocument;
+      }
+    },
+  };
+}
+
+function viewBox(map) {
+  return map.getAttribute("viewBox").split(" ").map(Number);
+}
+
+test("renders the map markers during initialization and when render is called", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+
+  assert.equal(
+    context.pitsLayer.children.filter(
+      (element) => element.getAttribute("class") === "pit-marker",
+    ).length,
+    1,
+  );
+
+  context.controller.render();
+  assert.equal(
+    context.pitsLayer.children.filter(
+      (element) => element.getAttribute("class") === "pit-marker",
+    ).length,
+    1,
+  );
+});
+
+test("selects a marker with Enter or Space from the keyboard", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+  const marker = createMarker(3);
+
+  const enter = context.pitsLayer.dispatch("keydown", {
+    target: marker,
+    key: "Enter",
+  });
+  const space = context.pitsLayer.dispatch("keydown", {
+    target: marker,
+    key: " ",
+  });
+
+  assert.deepEqual(context.selected, [3, 3]);
+  assert.equal(enter.defaultPrevented, true);
+  assert.equal(space.defaultPrevented, true);
+});
+
+test("ignores unsupported keys and keyboard events outside a pit marker", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+
+  context.pitsLayer.dispatch("keydown", {
+    target: createMarker(1),
+    key: "Escape",
+  });
+  context.pitsLayer.dispatch("keydown", {
+    target: new MockElement(),
+    key: "Enter",
+  });
+
+  assert.deepEqual(context.selected, []);
+});
+
+test("selects a marker on click when the pointer has not dragged", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+
+  context.pitsLayer.dispatch("click", { target: createMarker(2) });
+  context.pitsLayer.dispatch("click", { target: new MockElement() });
+
+  assert.deepEqual(context.selected, [2]);
+});
+
+test("does not select a marker after a drag gesture", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+
+  context.map.dispatch("pointerdown", {
+    pointerId: 1,
+    clientX: 10,
+    clientY: 10,
+  });
+  context.map.dispatch("pointermove", {
+    pointerId: 1,
+    clientX: 30,
+    clientY: 10,
+  });
+  context.map.dispatch("pointerup", {
+    pointerId: 1,
+    clientX: 30,
+    clientY: 10,
+  });
+  context.pitsLayer.dispatch("click", { target: createMarker(0) });
+
+  assert.deepEqual(context.selected, []);
+  assert.notDeepEqual(viewBox(context.map), [0, 0, 1886, 1064]);
+});
+
+test("zoom controls change the view and reset restores the initial view", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+
+  context.zoomIn.dispatch("click");
+  assert.ok(viewBox(context.map)[2] < 1886);
+
+  for (let index = 0; index < 20; index += 1) {
+    context.zoomIn.dispatch("click");
+  }
+  assert.equal(viewBox(context.map)[2], 1886 / 5);
+
+  for (let index = 0; index < 30; index += 1) {
+    context.zoomOut.dispatch("click");
+  }
+  assert.equal(viewBox(context.map)[2], 1886 / 0.5);
+
+  context.reset.dispatch("click");
+  assert.deepEqual(viewBox(context.map), [0, 0, 1886, 1064]);
+});
+
+test("only intercepts ctrl-wheel events and zooms around the pointer", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+
+  const ordinaryWheel = context.map.dispatch("wheel", {
+    ctrlKey: false,
+    deltaY: -100,
+    clientX: 500,
+    clientY: 300,
+  });
+  assert.equal(ordinaryWheel.defaultPrevented, false);
+  assert.deepEqual(viewBox(context.map), [0, 0, 1886, 1064]);
+
+  const pinchWheel = context.map.dispatch("wheel", {
+    ctrlKey: true,
+    deltaY: -100,
+    clientX: 500,
+    clientY: 300,
+  });
+  assert.equal(pinchWheel.defaultPrevented, true);
+  assert.ok(viewBox(context.map)[2] < 1886);
+});
+
+test("supports pointer capture and two-pointer pinch zoom with midpoint panning", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+
+  context.map.dispatch("pointerdown", {
+    pointerId: 1,
+    clientX: 100,
+    clientY: 100,
+  });
+  context.map.dispatch("pointerdown", {
+    pointerId: 2,
+    clientX: 200,
+    clientY: 100,
+  });
+
+  assert.equal(context.map.capturedPointerId, 2);
+
+  context.map.dispatch("pointermove", {
+    pointerId: 2,
+    clientX: 300,
+    clientY: 100,
+  });
+
+  assert.ok(viewBox(context.map)[2] < 1886);
+});
+
+test("resumes dragging with one pointer after the other pointer is released", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+
+  context.map.dispatch("pointerdown", {
+    pointerId: 1,
+    clientX: 100,
+    clientY: 100,
+  });
+  context.map.dispatch("pointerdown", {
+    pointerId: 2,
+    clientX: 200,
+    clientY: 100,
+  });
+  context.map.dispatch("pointerup", {
+    pointerId: 2,
+    clientX: 200,
+    clientY: 100,
+  });
+
+  const beforeMove = viewBox(context.map);
+  context.map.dispatch("pointermove", {
+    pointerId: 1,
+    clientX: 120,
+    clientY: 100,
+  });
+
+  assert.notDeepEqual(viewBox(context.map), beforeMove);
+});
+
+test("ignores pointer moves for pointers that are not active", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+
+  context.map.dispatch("pointermove", {
+    pointerId: 99,
+    clientX: 200,
+    clientY: 200,
+  });
+
+  assert.deepEqual(viewBox(context.map), [0, 0, 1886, 1064]);
+});
+
+test("pointer cancellation ends the active gesture without selecting a pit", (t) => {
+  const context = createMap();
+  t.after(context.restoreDocument);
+
+  context.map.dispatch("pointerdown", {
+    pointerId: 1,
+    clientX: 10,
+    clientY: 10,
+  });
+  context.map.dispatch("pointercancel", {
+    pointerId: 1,
+    clientX: 10,
+    clientY: 10,
+  });
+  context.pitsLayer.dispatch("click", { target: createMarker(0) });
+
+  assert.deepEqual(context.selected, []);
+});
