@@ -1,10 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
+import { IMAGE_BASE_URL } from "../../js/config.js";
 import { createPhotoViewer } from "../../lib/modal/photo-viewer.js";
-
-const IMAGE_BASE_URL =
-  "https://ik.imagekit.io/4zcvbyytp/dokhin-hawa-plants/photos";
 
 function createElement() {
   const listeners = new Map();
@@ -37,7 +35,10 @@ function createElement() {
   };
 }
 
-function createViewer(photos = ["R1-1_20261101.webp", "R1-1_20261123.webp"]) {
+function createViewer(
+  photos = ["R1-1_20261101.webp", "R1-1_20261123.webp"],
+  imageBaseUrl = IMAGE_BASE_URL,
+) {
   const elements = {
     image: createElement(),
     loader: createElement(),
@@ -62,6 +63,7 @@ function createViewer(photos = ["R1-1_20261101.webp", "R1-1_20261123.webp"]) {
     elements,
     getCurrentPit: () => pit,
     navigatePit() {},
+    imageBaseUrl,
   });
 
   viewer.initialize();
@@ -100,6 +102,19 @@ test("shows the requested photo and updates its metadata", (t) => {
   assert.equal(context.elements.loader.hidden, false);
   assert.equal(context.elements.image.hidden, true);
   assert.equal(context.elements.photoControls.hidden, false);
+});
+
+test("uses the injected image base URL", (t) => {
+  const imageBaseUrl = "https://cdn.example.test/plantation";
+  const context = createViewer(undefined, imageBaseUrl);
+  t.after(context.restoreDocument);
+
+  context.viewer.showPhoto(0);
+
+  assert.equal(
+    context.elements.image.src,
+    `${imageBaseUrl}/R1-1_20261101.webp`,
+  );
 });
 
 test("wraps to the first photo when navigating forward from the last photo", (t) => {
