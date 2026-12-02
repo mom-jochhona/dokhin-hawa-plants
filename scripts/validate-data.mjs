@@ -1,5 +1,5 @@
-import { pits } from "../data.js";
-import { STATUS } from "../status.js";
+import { pits } from "../js/data.js";
+import { STATUS } from "../js/plant-status.js";
 
 const validStatuses = Object.values(STATUS);
 const errors = [];

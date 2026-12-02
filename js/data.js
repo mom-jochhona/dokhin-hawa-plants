@@ -1,8 +1,11 @@
+import { STATUS } from "./plant-status.js";
+
 // Plant data schema:
 //
 // pits: [
 //   {
 //     id: 'R1-1',
+//     plantationDate: '20261123',
 //     status: STATUS.HEALTHY,
 //     location: {
 //       section: 'R1',
@@ -35,8 +38,6 @@
 // - overrides is optional and can contain fill, stroke, or both.
 // - remark and observation are optional.
 
-import { STATUS } from "../lib/domain/status.js";
-
 export const pits = [
   {
     id: "AVENUE-1",
@@ -54,6 +55,8 @@ export const pits = [
       common: "Kanchan",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "AVENUE-2",
@@ -71,6 +74,8 @@ export const pits = [
       common: "Tabebuia rosea",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "AVENUE-3",
@@ -88,6 +93,8 @@ export const pits = [
       common: "Kanchan",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "AVENUE-4",
@@ -105,6 +112,8 @@ export const pits = [
       common: "Palash",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "AVENUE-5",
@@ -122,6 +131,8 @@ export const pits = [
       common: "Golden Shower",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "AVENUE-6",
@@ -139,6 +150,8 @@ export const pits = [
       common: "Pink Shower",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "AVENUE-7",
@@ -156,6 +169,8 @@ export const pits = [
       common: "Akash Mallige",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R1-1",
@@ -173,6 +188,8 @@ export const pits = [
       common: "Cluster Fig",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R1-2",
@@ -190,6 +207,8 @@ export const pits = [
       common: "Jamun",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R1-3",
@@ -207,6 +226,8 @@ export const pits = [
       common: "Guava",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R1-4",
@@ -224,6 +245,8 @@ export const pits = [
       common: "Curry Leaves",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R1-5",
@@ -241,6 +264,8 @@ export const pits = [
       common: "Tabebuia pallida",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R1-6",
@@ -258,6 +283,8 @@ export const pits = [
       common: "Avocado",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R2-1",
@@ -275,6 +302,8 @@ export const pits = [
       common: "Sampige",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R2-2",
@@ -292,6 +321,8 @@ export const pits = [
       common: "Rudraksh",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R2-3",
@@ -309,6 +340,8 @@ export const pits = [
       common: "Akash Mallige",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R2-4",
@@ -326,6 +359,8 @@ export const pits = [
       common: "Wild Amla",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R2-5",
@@ -346,6 +381,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R2-6",
@@ -363,6 +400,8 @@ export const pits = [
       common: "Soap Nut",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R2-7",
@@ -380,6 +419,8 @@ export const pits = [
       common: "Wood Apple",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R2-8",
@@ -397,6 +438,8 @@ export const pits = [
       common: "Unknown",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R3-1",
@@ -414,6 +457,8 @@ export const pits = [
       common: "Mango",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R3-2",
@@ -431,6 +476,8 @@ export const pits = [
       common: "Mango Mallika",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R3-3",
@@ -448,6 +495,8 @@ export const pits = [
       common: "Ramphal",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R3-4",
@@ -468,6 +517,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R3-5",
@@ -485,6 +536,8 @@ export const pits = [
       common: "Rose Apple",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R3-6",
@@ -502,6 +555,8 @@ export const pits = [
       common: "Cinnamon",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R3-7",
@@ -519,6 +574,8 @@ export const pits = [
       common: "Teak",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R3-8",
@@ -539,6 +596,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R3-9",
@@ -556,6 +615,8 @@ export const pits = [
       common: "Spanish Cherry",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R3-10",
@@ -573,6 +634,8 @@ export const pits = [
       common: "Kadam",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-1",
@@ -590,6 +653,8 @@ export const pits = [
       common: "Sapota",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-2",
@@ -603,6 +668,8 @@ export const pits = [
       section: "R4",
       position: 2,
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-3",
@@ -620,6 +687,8 @@ export const pits = [
       common: "Soap Nut",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-4",
@@ -633,6 +702,8 @@ export const pits = [
       section: "R4",
       position: 4,
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-5",
@@ -650,6 +721,8 @@ export const pits = [
       common: "Drum Stick",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-6",
@@ -670,6 +743,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-7",
@@ -687,6 +762,8 @@ export const pits = [
       common: "Unknown",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-8",
@@ -704,6 +781,8 @@ export const pits = [
       common: "Wild Pomegranate",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-9",
@@ -721,6 +800,8 @@ export const pits = [
       common: "Mango Badami",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-10",
@@ -738,6 +819,8 @@ export const pits = [
       common: "Pterospermum suberifolium",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-11",
@@ -759,6 +842,8 @@ export const pits = [
       common: "Bottle Brush",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R4-12",
@@ -776,6 +861,8 @@ export const pits = [
       common: "Sisham",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-1",
@@ -793,6 +880,8 @@ export const pits = [
       common: "Pink Shower",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-2",
@@ -813,6 +902,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-3",
@@ -830,6 +921,8 @@ export const pits = [
       common: "Teak",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-4",
@@ -846,6 +939,8 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-5",
@@ -866,6 +961,8 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-6",
@@ -882,6 +979,8 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-7",
@@ -902,6 +1001,8 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-8",
@@ -922,6 +1023,8 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-9",
@@ -942,6 +1045,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-10",
@@ -959,6 +1064,8 @@ export const pits = [
       common: "Water Apple",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-11",
@@ -976,6 +1083,8 @@ export const pits = [
       common: "Mango Alphanso",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-12",
@@ -993,6 +1102,8 @@ export const pits = [
       common: "Sandal Wood",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-13",
@@ -1010,6 +1121,8 @@ export const pits = [
       common: "Litchi",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R5-14",
@@ -1027,6 +1140,8 @@ export const pits = [
       common: "Mango Banganapalli",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-1",
@@ -1044,6 +1159,8 @@ export const pits = [
       common: "Cannonball",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-2",
@@ -1066,6 +1183,8 @@ export const pits = [
       titleColor: "#ff0000",
       text: "This plant is suffering, take an immediate look",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-3",
@@ -1086,6 +1205,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-4",
@@ -1106,6 +1227,8 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-5",
@@ -1122,6 +1245,8 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-6",
@@ -1142,6 +1267,8 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-7",
@@ -1162,6 +1289,8 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-8",
@@ -1178,6 +1307,8 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-9",
@@ -1198,6 +1329,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-10",
@@ -1215,6 +1348,8 @@ export const pits = [
       common: "Citrus Lemon",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-11",
@@ -1232,6 +1367,8 @@ export const pits = [
       common: "Wild Amla",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-12",
@@ -1254,6 +1391,8 @@ export const pits = [
       titleColor: "#ff0000",
       text: "This plant is suffering, take an immediate look",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-13",
@@ -1271,6 +1410,8 @@ export const pits = [
       common: "Pterospermum suberifolium",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-14",
@@ -1292,6 +1433,8 @@ export const pits = [
       common: "Cannonball",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-15",
@@ -1312,6 +1455,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R6-16",
@@ -1329,6 +1474,8 @@ export const pits = [
       common: "Pomelo",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-1",
@@ -1346,6 +1493,8 @@ export const pits = [
       common: "Sampige",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-2",
@@ -1363,6 +1512,8 @@ export const pits = [
       common: "Mango",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-3",
@@ -1380,6 +1531,8 @@ export const pits = [
       common: "Bilva Patra",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-4",
@@ -1397,6 +1550,8 @@ export const pits = [
       common: "Wood Apple",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-5",
@@ -1414,6 +1569,8 @@ export const pits = [
       common: "Mulberry",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-6",
@@ -1431,6 +1588,8 @@ export const pits = [
       common: "Sandal Wood",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-7",
@@ -1448,6 +1607,8 @@ export const pits = [
       common: "Mango Raspuri",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-8",
@@ -1465,6 +1626,8 @@ export const pits = [
       common: "Red Sandal Wood",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-9",
@@ -1485,6 +1648,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-10",
@@ -1502,6 +1667,8 @@ export const pits = [
       common: "Custard Apple",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-11",
@@ -1522,6 +1689,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-12",
@@ -1542,6 +1711,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-13",
@@ -1559,6 +1730,8 @@ export const pits = [
       common: "Cluster Fig",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-14",
@@ -1576,6 +1749,8 @@ export const pits = [
       common: "Spanish Cherry",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-15",
@@ -1596,6 +1771,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-16",
@@ -1613,6 +1790,8 @@ export const pits = [
       common: "Mango Badami",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-17",
@@ -1630,6 +1809,8 @@ export const pits = [
       common: "Unknown",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-18",
@@ -1647,6 +1828,8 @@ export const pits = [
       common: "Cashew",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R7-19",
@@ -1664,6 +1847,8 @@ export const pits = [
       common: "Rubber",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-1",
@@ -1681,6 +1866,8 @@ export const pits = [
       common: "Sisham",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-2",
@@ -1694,6 +1881,8 @@ export const pits = [
       section: "R8",
       position: 2,
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-3",
@@ -1714,6 +1903,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-4",
@@ -1731,6 +1922,8 @@ export const pits = [
       common: "Bay Leaves",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-5",
@@ -1748,6 +1941,8 @@ export const pits = [
       common: "Ramphal",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-6",
@@ -1768,6 +1963,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-7",
@@ -1785,6 +1982,8 @@ export const pits = [
       common: "Mango Alphanso",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-8",
@@ -1805,6 +2004,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-9",
@@ -1822,6 +2023,8 @@ export const pits = [
       common: "Pomelo",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-10",
@@ -1839,6 +2042,8 @@ export const pits = [
       common: "Sandal Wood",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-11",
@@ -1856,6 +2061,8 @@ export const pits = [
       common: "Star Fruit",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-12",
@@ -1873,6 +2080,8 @@ export const pits = [
       common: "Black Currant",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R8-13",
@@ -1890,6 +2099,8 @@ export const pits = [
       common: "Mahaneem",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-1",
@@ -1907,6 +2118,8 @@ export const pits = [
       common: "Mahua",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-2",
@@ -1924,6 +2137,8 @@ export const pits = [
       common: "Sandal Wood",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-3",
@@ -1941,6 +2156,8 @@ export const pits = [
       common: "Strawberry Guava",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-4",
@@ -1963,6 +2180,8 @@ export const pits = [
       titleColor: "#ff0000",
       text: "This plant is drying, take an immediate look",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-5",
@@ -1980,6 +2199,8 @@ export const pits = [
       common: "Mango Totapuri",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-6",
@@ -1997,6 +2218,8 @@ export const pits = [
       common: "Custard Apple",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-7",
@@ -2014,6 +2237,8 @@ export const pits = [
       common: "Water Apple",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-8",
@@ -2031,6 +2256,8 @@ export const pits = [
       common: "Phalsa",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-9",
@@ -2048,6 +2275,8 @@ export const pits = [
       common: "Unknown",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-10",
@@ -2065,6 +2294,8 @@ export const pits = [
       common: "Teak",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-11",
@@ -2082,6 +2313,8 @@ export const pits = [
       common: "Sultan Chanpa",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R9-12",
@@ -2099,6 +2332,8 @@ export const pits = [
       common: "Guava",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R10-1",
@@ -2116,6 +2351,8 @@ export const pits = [
       common: "Star Fruit",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R10-2",
@@ -2137,6 +2374,8 @@ export const pits = [
       common: "Coconut",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R10-3",
@@ -2154,6 +2393,8 @@ export const pits = [
       common: "Cashew",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R10-4",
@@ -2171,6 +2412,8 @@ export const pits = [
       common: "Elephant Fig",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R10-5",
@@ -2188,6 +2431,8 @@ export const pits = [
       common: "Mango",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R10-6",
@@ -2210,6 +2455,8 @@ export const pits = [
       titleColor: "#ff0000",
       text: "This plant is suffering, take an immediate look",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R10-7",
@@ -2227,6 +2474,8 @@ export const pits = [
       common: "Mango Raspuri",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R10-8",
@@ -2244,6 +2493,8 @@ export const pits = [
       common: "Sisham",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R10-9",
@@ -2261,6 +2512,8 @@ export const pits = [
       common: "Rose Apple",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R10-10",
@@ -2278,6 +2531,8 @@ export const pits = [
       common: "Date Palm",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R11-1",
@@ -2295,6 +2550,8 @@ export const pits = [
       common: "Red Sandal Wood",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R11-2",
@@ -2316,6 +2573,8 @@ export const pits = [
       common: "Coconut",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R11-3",
@@ -2333,6 +2592,8 @@ export const pits = [
       common: "Mango Banganapalli",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R11-4",
@@ -2350,6 +2611,8 @@ export const pits = [
       common: "Star Gooseberry",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R11-5",
@@ -2370,6 +2633,8 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R11-6",
@@ -2387,6 +2652,8 @@ export const pits = [
       common: "Strawberry Guava",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R12-1",
@@ -2404,6 +2671,8 @@ export const pits = [
       common: "Coconut",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R12-2",
@@ -2421,6 +2690,8 @@ export const pits = [
       common: "Camphor Laurel",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R12-3",
@@ -2438,6 +2709,8 @@ export const pits = [
       common: "Coconut",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "R13-1",
@@ -2455,6 +2728,8 @@ export const pits = [
       common: "Mango Mallika",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD1-1",
@@ -2472,6 +2747,8 @@ export const pits = [
       common: "Red Sandal Wood",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD1-2",
@@ -2489,6 +2766,8 @@ export const pits = [
       common: "Buddha Bamboo",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD1-3",
@@ -2506,6 +2785,8 @@ export const pits = [
       common: "Pink Tabebuia",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD1-4",
@@ -2523,6 +2804,8 @@ export const pits = [
       common: "Red Sandal Wood",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD1-5",
@@ -2540,6 +2823,8 @@ export const pits = [
       common: "Unknown",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD1-6",
@@ -2553,6 +2838,8 @@ export const pits = [
       section: "WILD1",
       position: 6,
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD1-7",
@@ -2570,6 +2857,8 @@ export const pits = [
       common: "Sisham",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD1-8",
@@ -2587,6 +2876,8 @@ export const pits = [
       common: "Silver Oak",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD2-1",
@@ -2604,6 +2895,8 @@ export const pits = [
       common: "Drooping Ashoka",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD2-2",
@@ -2621,6 +2914,8 @@ export const pits = [
       common: "Jamun",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD2-3",
@@ -2643,6 +2938,8 @@ export const pits = [
       titleColor: "#ff0000",
       text: "Surrounding needs to be cleaned or else the plant will suffocate to death",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD2-4",
@@ -2665,6 +2962,8 @@ export const pits = [
       titleColor: "#ff0000",
       text: "Surrounding needs to be cleaned or else the plant will suffocate to death",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD2-5",
@@ -2682,6 +2981,8 @@ export const pits = [
       common: "Arjuna",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD2-6",
@@ -2699,6 +3000,8 @@ export const pits = [
       common: "Teak",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
   {
     id: "WILD2-7",
@@ -2716,5 +3019,7 @@ export const pits = [
       common: "Mahgony",
       scientific: "",
     },
+    plantationDate: "",
+    observation: {},
   },
 ];
