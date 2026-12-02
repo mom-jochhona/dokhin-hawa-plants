@@ -104,7 +104,9 @@ function createModal(pits = createPits(), options = {}) {
     querySelector(selector) {
       if (selector === "#pit-modal") return modal;
       if (selector.startsWith(".pit-marker")) {
-        return markers.get(Number(selector.match(/data-index="(\d+)"/)?.[1])) || null;
+        return (
+          markers.get(Number(selector.match(/data-index="(\d+)"/)?.[1])) || null
+        );
       }
       return null;
     },
@@ -275,10 +277,16 @@ test("opens a valid pit, updates its details, and makes the background inert", (
   assert.equal(context.modal.getAttribute("aria-hidden"), "false");
   assert.equal(context.elements.title.textContent, "Cluster Fig | R1 / 1");
   assert.equal(context.elements.remarkTitle.textContent, "New growth");
-  assert.equal(context.elements.remarkText.textContent, "Several new buds are showing.");
+  assert.equal(
+    context.elements.remarkText.textContent,
+    "Several new buds are showing.",
+  );
   assert.equal(context.elements.remarkPanel.open, true);
   assert.equal(context.elements.remarkPanel.hidden, false);
-  assert.equal(context.elements.closeButton === context.documentRef.activeElement, true);
+  assert.equal(
+    context.elements.closeButton === context.documentRef.activeElement,
+    true,
+  );
   assert.ok(context.backgroundElements.every((element) => element.inert));
   assert.equal(context.elements.previousPitButton.disabled, true);
   assert.equal(context.elements.nextPitButton.disabled, false);
