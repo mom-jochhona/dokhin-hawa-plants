@@ -1,5 +1,5 @@
 import { pits } from "./data.js";
-import { STATUS_STYLES } from "./plant-status.js";
+import { STATUS, STATUS_STYLES } from "./plant-status.js";
 import { IMAGE_BASE_URL } from "./config.js";
 import { initMap } from "../lib/map/map.js";
 import { initPitModal } from "../lib/modal/modal.js";
@@ -15,7 +15,7 @@ const urlState = createUrlState({
 });
 
 const MODAL_HISTORY_KEY = "pitModal";
-const statuses = [...new Set(pits.map((pit) => pit.status))].sort();
+const statuses = Object.values(STATUS).sort();
 
 const filterControls = initializeFilterControls({
   root: document.querySelector("#toolbar"),
