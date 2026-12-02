@@ -1,4 +1,5 @@
 import { pits } from "./data.js";
+import { STATUS_STYLES } from "./plant-status.js";
 import { IMAGE_BASE_URL } from "./config.js";
 import { initMap } from "../lib/map/map.js";
 import { initPitModal } from "../lib/modal/modal.js";
@@ -71,6 +72,7 @@ function openPitFromUrl() {
 
 const { render } = initMap({
   pits,
+  statusStyles: STATUS_STYLES,
   onPitSelect: (index) => {
     const pit = pits[index];
 
