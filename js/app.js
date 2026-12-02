@@ -4,12 +4,9 @@ import { initMap } from "../lib/map/map.js";
 import { initPitModal } from "../lib/modal/modal.js";
 import { createUrlState } from "../lib/state/url-state.js";
 import { initializePitFilters } from "../lib/filters/pit-filters.js";
+import { initializeFilterControls } from "../lib/filters/filter-controls.js";
 
 const { species, applyFilters } = initializePitFilters(pits);
-
-const statusFilter = document.getElementById("status-filter");
-const speciesFilter = document.getElementById("species-filter");
-const filterResults = document.getElementById("filter-results");
 
 const urlState = createUrlState({
   location: window.location,
@@ -17,6 +14,32 @@ const urlState = createUrlState({
 });
 
 const MODAL_HISTORY_KEY = "pitModal";
+const statuses = [...new Set(pits.map((pit) => pit.status))].sort();
+
+const filterControls = initializeFilterControls({
+  root: document.querySelector("#toolbar"),
+  statuses,
+  species,
+  onChange: updatePitFilters,
+});
+
+function getValidFilters(filters) {
+  return {
+    status: statuses.includes(filters.status) ? filters.status : "",
+    species: species.includes(filters.species) ? filters.species : "",
+  };
+}
+
+function updateVisiblePitCount() {
+  const count = pits.filter((pit) => pit.isVisibleOnMap).length;
+  filterControls.updateResultCount(count);
+}
+
+const filters = getValidFilters(urlState.getFilters());
+
+filterControls.setValues(filters);
+applyFilters(filters);
+updateVisiblePitCount();
 
 const pitModal = initPitModal({
   pits,
@@ -46,33 +69,6 @@ function openPitFromUrl() {
   }
 }
 
-function populateFilter(select, values, formatLabel = (value) => value) {
-  values.forEach((value) => {
-    const option = document.createElement("option");
-    option.value = value;
-    option.textContent = formatLabel(value);
-    select.appendChild(option);
-  });
-}
-
-const statuses = [...new Set(pits.map((pit) => pit.status))].sort();
-
-populateFilter(
-  statusFilter,
-  statuses,
-  (status) => status.charAt(0).toUpperCase() + status.slice(1),
-);
-
-populateFilter(speciesFilter, species);
-
-const filters = getValidFilters(urlState.getFilters());
-
-statusFilter.value = filters.status;
-speciesFilter.value = filters.species;
-
-applyFilters(filters);
-updateFilterResults();
-
 const { render } = initMap({
   pits,
   onPitSelect: (index) => {
@@ -89,43 +85,21 @@ const { render } = initMap({
   },
 });
 
-function updateFilterResults() {
-  const count = pits.filter((pit) => pit.isVisibleOnMap).length;
-  filterResults.textContent = `${count} ${count === 1 ? "pit" : "pits"} shown.`;
-}
-
-function updatePitFilters() {
-  const filters = {
-    status: statusFilter.value,
-    species: speciesFilter.value,
-  };
-
+function updatePitFilters(filters = filterControls.getValues()) {
   applyFilters(filters);
-  updateFilterResults();
+  updateVisiblePitCount();
 
   urlState.replaceFilters(filters);
 
   render();
 }
 
-function getValidFilters(filters) {
-  return {
-    status: statuses.includes(filters.status) ? filters.status : "",
-    species: species.includes(filters.species) ? filters.species : "",
-  };
-}
-
-statusFilter.addEventListener("change", updatePitFilters);
-speciesFilter.addEventListener("change", updatePitFilters);
-
 window.addEventListener("popstate", () => {
   const filters = getValidFilters(urlState.getFilters());
 
-  statusFilter.value = filters.status;
-  speciesFilter.value = filters.species;
-
+  filterControls.setValues(filters);
   applyFilters(filters);
-  updateFilterResults();
+  updateVisiblePitCount();
   render();
 
   const pitId = urlState.getPitId();
