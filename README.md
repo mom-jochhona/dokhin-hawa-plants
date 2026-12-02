@@ -15,57 +15,99 @@ A small project to document and explore a plantation through an interactive map.
 - Pit details and associated photographs in a modal viewer.
 - Photograph navigation within a pit.
 - Navigation between pits.
+- Filter pits by plant status and species.
+- Shareable URLs that preserve selected filters and the currently open pit.
 - Image loading indicator for externally hosted photographs.
 
 ## Project structure
 
 ```text
 index.html
+
 css/
+  tokens.css
+  base.css
+  layout.css
+  modal.css
+  responsive.css
   styles.css
+
 js/
   app.js
   data.js
+  plant-status.js
+  config.js
+
 lib/
-  domain/
-    status.js
   filters/
+    filter-controls.js
     pit-filters.js
   map/
     map.js
     rendering.js
   modal/
     modal.js
-    photo-viewer.js
     navigation.js
+    photo-viewer.js
   state/
     url-state.js
   utils/
     utils.js
+
+scripts/
+  optimize_images.py
+  update-schema.js
+  validate-data.mjs
+
 tests/
+  filter-controls.test.js
+  map-rendering.test.js
+  map.test.js
+  pit-filters.test.js
+  url-state.test.js
   utils.test.js
   modal/
+    modal.test.js
     navigation.test.js
+    photo-viewer.test.js
 ```
 
-- `js/data.js`: source of truth for pit and plantation data
-- `js/app.js`: application entry point and coordination
-- `lib/domain/status.js`: plant status values and SVG marker styles
-- `lib/filters/pit-filters.js`: status and species filtering
-- `lib/map/map.js`: map interaction, zoom, pan and pinch gestures
-- `lib/map/rendering.js`: SVG pit marker rendering
-- `lib/modal/modal.js`: modal lifecycle, pit details and focus management
-- `lib/modal/photo-viewer.js`: photograph loading, display and navigation
-- `lib/modal/navigation.js`: previous/next pit navigation
-- `lib/state/url-state.js`: URL and browser history state
-- `lib/utils/utils.js`: shared location and date-formatting helpers
-- `tests/`: automated tests, organised to mirror the source modules
+### Application code
 
-Photographs are hosted externally using ImageKit and are not stored in this repository.
+- `index.html`: Application page structure and entry point.
+- `css/styles.css`: Main stylesheet entry point. It imports the individual CSS files in the required order.
+- `css/tokens.css`: Shared design tokens.
+- `css/base.css`: Base styles.
+- `css/layout.css`: Application layout styles.
+- `css/modal.css`: Modal and photograph viewer styles.
+- `css/responsive.css`: Responsive styles.
+- `js/app.js`: Application entry point and coordination between modules.
+- `js/data.js`: Source of truth for plantation pit data.
+- `js/plant-status.js`: Plant status definitions and corresponding SVG marker styles.
+- `js/config.js`: Application configuration, including the photograph base URL.
+- `lib/filters/`: Pit filtering and filter control logic.
+- `lib/map/`: SVG map interactions and pit rendering.
+- `lib/modal/`: Modal lifecycle, photograph viewer and pit navigation.
+- `lib/state/`: URL and browser history state management.
+- `lib/utils/`: Shared utility functions.
+
+Feature modules are responsible for the DOM they own. `app.js` coordinates the application and connects the modules.
+
+### Scripts
+
+- `scripts/update-schema.js`: Updates the plant data schema. The script loads the existing data, applies the required changes and writes the updated data back to `js/data.js`.
+- `scripts/validate-data.mjs`: Validates plant data structure, field values and expected dataset counts.
+- `scripts/optimize_images.py`: Optimizes original JPEG photographs into WebP images.
+
+### Tests
+
+Automated tests use Node.js's built-in test runner. The test directory is organized around the application modules.
 
 ## Run locally
 
-From this project directory, run:
+The application uses native browser ES modules and can be served using a local HTTP server.
+
+From the project directory, run:
 
 ```bash
 python3 -m http.server 8000
@@ -73,15 +115,100 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000> in your browser.
 
-## Run automated tests
+## Development
 
-The tests use Node.js's built-in test runner and require Node.js 18 or newer. No test dependencies need to be installed.
+The project requires Node.js 26 or newer.
 
-Run all tests from the project directory:
+Install development dependencies:
+
+```bash
+npm ci
+```
+
+### Run tests
 
 ```bash
 npm test
 ```
+
+This runs ESLint, formats the source files with Prettier, and then runs the automated tests.
+
+To check formatting without modifying files:
+
+```bash
+npm run format:check
+```
+
+To run linting separately:
+
+```bash
+npm run lint
+```
+
+### Test coverage
+
+```bash
+npm run test:coverage
+```
+
+Coverage reports are generated in the `coverage/` directory.
+
+### Validate plant data
+
+```bash
+node scripts/validate-data.mjs
+```
+
+### Update the data schema
+
+Make the required schema changes in `scripts/update-schema.js`, then run:
+
+```bash
+node scripts/update-schema.js
+```
+
+Review the resulting changes to `js/data.js` before committing.
+
+## Photograph optimisation
+
+Photographs are hosted externally using ImageKit and are not stored in this repository.
+
+The project includes a Python script to optimize JPEG photographs from `photos-original/`.
+
+The script:
+
+- Processes JPEG photographs recursively.
+- Preserves the original folder structure.
+- Applies EXIF orientation before resizing.
+- Resizes images to a maximum dimension of 1600 pixels.
+- Converts photographs to WebP format.
+- Leaves the original photographs untouched.
+- Writes optimized images to `photos/`.
+
+The script requires Python and Pillow.
+
+Install Pillow:
+
+```bash
+python3 -m pip install Pillow
+```
+
+Run the script from the `scripts/` directory:
+
+```bash
+cd scripts
+python3 optimize_images.py
+```
+
+## Continuous integration
+
+GitHub Actions runs the automated test workflow for pull requests targeting `main`.
+
+The workflow:
+
+- Sets up Node.js 26.
+- Installs dependencies using `npm ci`.
+- Runs `npm test`.
 
 ## Hosted application
 
@@ -92,37 +219,18 @@ The application is hosted using GitHub Pages.
 
 Photographs are delivered through ImageKit.
 
-## Photograph optimisation
-
-The project includes a Python script to optimise photographs of `photos-original` dirrectory
-
-The script:
-
-- Processes JPEG photographs recursively.
-- Preserves the original folder structure.
-- Resizes images to a maximum dimension of 1600 pixels.
-- Converts photographs to WebP format.
-- Leaves the original photographs untouched.
-
-The script requires Python and Pillow.
-
-```bash
-python3 -m pip install Pillow
-python3 optimize_images.py
-```
-
-Optimised photographs are written to `photos/`.
-
 ## Technology
 
 - HTML
 - CSS
-- JavaScript
+- JavaScript (ES modules)
 - SVG
-- Python (photograph optimisation)
+- Node.js
+- Python (photograph optimization)
+- GitHub Actions
 - GitHub Pages
 - ImageKit
 
 ---
 
-*Dokhin Hawa (দখিন হাওয়া) | தென்றல் | Southern Breeze.*
+*দখিন হাওয়া | தென்றல் | Southern Breeze.*
