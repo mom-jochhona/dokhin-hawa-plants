@@ -48,7 +48,7 @@ function render(pitsToRender) {
 
   try {
     const pitsLayer = createPitsLayer();
-    renderPitsInSVG(mapSettings, pitsToRender, pitsLayer);
+    renderPitsInSVG(mapSettings, pitsToRender, pitsLayer, STATUS_STYLES);
     return pitsLayer.children;
   } finally {
     if (originalDocument === undefined) {
@@ -158,7 +158,7 @@ test("clears existing layer content before rendering", () => {
     const pitsLayer = createPitsLayer();
     pitsLayer.appendChild(createElement("text"));
 
-    renderPitsInSVG(mapSettings, [createPit()], pitsLayer);
+    renderPitsInSVG(mapSettings, [createPit()], pitsLayer, STATUS_STYLES);
 
     assert.equal(pitsLayer.children.length, 3);
     assert.equal(pitsLayer.children[0].tagName, "circle");
