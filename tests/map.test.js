@@ -102,6 +102,8 @@ function createMap(pits = [{ id: "R1-1", coordinates: { x: 100, y: 200 } }]) {
   const zoomOut = new MockElement();
   const reset = new MockElement();
 
+  // Match the initial viewBox declared on the real SVG in index.html.
+  map.setAttribute("viewBox", "0 0 1886 1064");
   map.selectors = { "#pits": pitsLayer };
 
   const elements = {
@@ -128,9 +130,6 @@ function createMap(pits = [{ id: "R1-1", coordinates: { x: 100, y: 200 } }]) {
       selected.push(index);
     },
   });
-
-  // Initialize the SVG viewBox before assertions inspect it.
-  reset.dispatch("click");
 
   return {
     map,
