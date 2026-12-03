@@ -77,19 +77,8 @@
   touch-action: none;
 }
 
-.toolbar,
 .north-indicator {
   position: fixed;
-}
-
-.toolbar {
-  z-index: 10;
-  top: calc(var(--header-height) + var(--size-3));
-  left: var(--size-3);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--size-2);
 }
 
 .north-indicator {

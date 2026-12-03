@@ -129,17 +129,6 @@
   .north-indicator-label {
     font-size: var(--font-sm);
   }
-
-  .toolbar {
-    left: var(--size-2);
-    gap: var(--size-2);
-  }
-
-  .toolbar button,
-  .toolbar select {
-    padding: var(--size-2);
-    font-size: var(--font-xs);
-  }
 }
 
 /* =========================================================
@@ -152,7 +141,7 @@
     display: none;
   }
 
-  .toolbar {
+  .filters {
     top: var(--size-3);
   }
 

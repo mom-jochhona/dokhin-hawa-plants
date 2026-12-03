@@ -113,6 +113,12 @@ function createMap(
   const zoomIn = new MockElement();
   const zoomOut = new MockElement();
   const reset = new MockElement();
+  const zoomControl = new MockElement();
+  zoomControl.selectors = {
+    "#zoom-in": zoomIn,
+    "#zoom-out": zoomOut,
+    "#reset": reset,
+  };
 
   // Match the initial viewBox declared on the real SVG in index.html.
   map.setAttribute("viewBox", "0 0 1886 1064");
@@ -120,9 +126,7 @@ function createMap(
 
   const elements = {
     "#map": map,
-    "#zoom-in": zoomIn,
-    "#zoom-out": zoomOut,
-    "#reset": reset,
+    "#zoom-control": zoomControl,
   };
 
   const originalDocument = globalThis.document;
