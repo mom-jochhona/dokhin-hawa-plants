@@ -4,8 +4,10 @@ import { IMAGE_BASE_URL } from "./config.js";
 import { initMap } from "../lib/map/map.js";
 import { initPitModal } from "../lib/modal/modal.js";
 import { createUrlState } from "../lib/state/url-state.js";
-import { initializePitFilters } from "../lib/filters/pit-filters.js";
-import { initializeFilterControls } from "../lib/filters/filter-controls.js";
+import {
+  initializePitFilters,
+  initializeFilterControls,
+} from "../components/filters/filters.js";
 
 const { species, applyFilters } = initializePitFilters(pits);
 
@@ -18,7 +20,7 @@ const MODAL_HISTORY_KEY = "pitModal";
 const statuses = Object.values(STATUS).sort();
 
 const filterControls = initializeFilterControls({
-  root: document.querySelector("#toolbar"),
+  root: document.querySelector("#filters"),
   statuses,
   species,
   onChange: updatePitFilters,

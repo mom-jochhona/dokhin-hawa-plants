@@ -24,6 +24,12 @@ A small project to document and explore a plantation through an interactive map.
 ```text
 index.html
 
+components/
+  filters/
+    filters.html
+    filters.css
+    filters.js
+
 css/
   tokens.css
   base.css
@@ -39,9 +45,6 @@ js/
   config.js
 
 lib/
-  filters/
-    filter-controls.js
-    pit-filters.js
   map/
     map.js
     rendering.js
@@ -54,7 +57,16 @@ lib/
   utils/
     utils.js
 
+partials/
+  header.html
+  controls.html
+  north-indicator.html
+  modal.html
+  map.html
+  footer.html
+
 scripts/
+  assemble-html.mjs
   optimize_images.py
   update-schema.js
   validate-data.mjs
@@ -74,7 +86,9 @@ tests/
 
 ### Application code
 
-- `index.html`: Application page structure and entry point.
+- `index.html`: Generated application page and entry point.
+- `index.template.html`: Page template assembled from HTML fragments.
+- `partials/`: Shared page fragments used by the HTML assembly script.
 - `css/styles.css`: Main stylesheet entry point. It imports the individual CSS files in the required order.
 - `css/tokens.css`: Shared design tokens.
 - `css/base.css`: Base styles.
@@ -85,7 +99,7 @@ tests/
 - `js/data.js`: Source of truth for plantation pit data.
 - `js/plant-status.js`: Plant status definitions and corresponding SVG marker styles.
 - `js/config.js`: Application configuration, including the photograph base URL.
-- `lib/filters/`: Pit filtering and filter control logic.
+- `components/filters/`: Filter markup, styles, filter controls and pit filtering logic.
 - `lib/map/`: SVG map interactions and pit rendering.
 - `lib/modal/`: Modal lifecycle, photograph viewer and pit navigation.
 - `lib/state/`: URL and browser history state management.
@@ -95,13 +109,14 @@ Feature modules are responsible for the DOM they own. `app.js` coordinates the a
 
 ### Scripts
 
+- `scripts/assemble-html.mjs`: Assembles the page template and HTML fragments into `index.html`.
 - `scripts/update-schema.js`: Updates the plant data schema. The script loads the existing data, applies the required changes and writes the updated data back to `js/data.js`.
 - `scripts/validate-data.mjs`: Validates plant data structure, field values and expected dataset counts.
 - `scripts/optimize_images.py`: Optimizes original JPEG photographs into WebP images.
 
 ### Tests
 
-Automated tests use Node.js's built-in test runner. The test directory is organized around the application modules.
+Automated tests use Node.js's built-in test runner. The test directory is organized around the application modules, including the HTML assembly script.
 
 ## Run locally
 
@@ -123,6 +138,14 @@ Install development dependencies:
 
 ```bash
 npm ci
+```
+
+### Assemble the HTML
+
+After changing the page template or HTML fragments, run:
+
+```bash
+npm run assemble:html
 ```
 
 ### Run tests
