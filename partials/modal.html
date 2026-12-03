@@ -1,0 +1,103 @@
+<div id="pit-modal" class="modal-overlay" aria-hidden="true">
+  <section
+    id="pit-dialog"
+    class="modal-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pit-title"
+    tabindex="-1"
+  >
+    <!-- Header -->
+    <header class="modal-header">
+      <div class="modal-heading">
+        <h2 id="pit-title" class="modal-title text-xl">Pit details</h2>
+        <!-- <div id="pit-position" class="pit-position"></div> -->
+      </div>
+
+      <button
+        id="close-modal"
+        class="modal-close"
+        type="button"
+        aria-label="Close"
+      >
+        ×
+      </button>
+    </header>
+
+    <!-- Optional description -->
+    <details id="pit-remark-panel" class="pit-action-panel" hidden>
+      <summary id="pit-remark-title"></summary>
+      <div id="pit-remark-text" class="pit-action"></div>
+    </details>
+
+    <!-- Main photograph -->
+    <main id="pit-carousel" class="photo-stage">
+      <div id="pit-photo-area" class="photo-area">
+        <div id="pit-photo-frame" class="photo-frame">
+          <img id="pit-photo" class="photo-image" alt="" hidden />
+
+          <div
+            id="photo-loader"
+            class="photo-loader"
+            hidden
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            Loading photograph…
+          </div>
+
+          <!-- Previous/next photograph -->
+          <div id="photo-controls" class="photo-controls" hidden>
+            <button
+              id="previous-photo"
+              type="button"
+              aria-label="Previous photograph"
+            >
+              ‹
+            </button>
+
+            <button id="next-photo" type="button" aria-label="Next photograph">
+              ›
+            </button>
+          </div>
+
+          <!-- Photograph metadata -->
+          <div id="photo-date" class="photo-date" hidden></div>
+          <span
+            id="photo-count"
+            class="photo-count"
+            hidden
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          ></span>
+
+          <p
+            id="no-photo-message"
+            class="no-photo-message"
+            hidden
+            aria-live="polite"
+          >
+            No photographs are linked to this pit yet.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Previous/next pit -->
+    <footer class="pit-footer">
+      <button id="previous-pit-button" type="button">
+        <span aria-hidden="true">‹</span>
+        <span>Previous pit</span>
+      </button>
+
+      <div class="footer-divider"></div>
+
+      <button id="next-pit-button" type="button">
+        <span>Next pit</span>
+        <span aria-hidden="true">›</span>
+      </button>
+    </footer>
+  </section>
+</div>
