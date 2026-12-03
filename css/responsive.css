@@ -140,10 +140,6 @@
     padding: var(--size-2);
     font-size: var(--font-xs);
   }
-
-  .filter-control {
-    font-size: var(--font-xs);
-  }
 }
 
 /* =========================================================

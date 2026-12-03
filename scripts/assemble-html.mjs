@@ -8,23 +8,43 @@ const templatePath = join(root, "index.template.html");
 const outputPath = join(root, "index.html");
 
 export async function assembleHtml(template, rootDirectory = root) {
-  const partialsRoot = resolve(rootDirectory, "partials");
+  const allowedRoots = ["partials", "components"].map((directory) =>
+    resolve(rootDirectory, directory),
+  );
   const includePattern = /<!--\s*@include\s+([\w./-]+)\s*-->/g;
-  const includes = [...template.matchAll(includePattern)];
-  let html = template;
 
-  for (const [placeholder, relativePath] of includes) {
-    const partialPath = resolve(rootDirectory, relativePath);
-    if (!partialPath.startsWith(partialsRoot + sep)) {
-      throw new Error("Invalid HTML partial path: " + relativePath);
+  async function expandFragments(html, includedPaths = []) {
+    const includes = [...html.matchAll(includePattern)];
+
+    for (const [placeholder, relativePath] of includes) {
+      const fragmentPath = resolve(rootDirectory, relativePath);
+      const isAllowed = allowedRoots.some((allowedRoot) =>
+        fragmentPath.startsWith(allowedRoot + sep),
+      );
+
+      if (!isAllowed) {
+        throw new Error("Invalid HTML fragment path: " + relativePath);
+      }
+
+      if (includedPaths.includes(fragmentPath)) {
+        throw new Error("Circular HTML fragment include: " + relativePath);
+      }
+
+      const fragment = await readFile(fragmentPath, "utf-8");
+      const expandedFragment = await expandFragments(fragment, [
+        ...includedPaths,
+        fragmentPath,
+      ]);
+      html = html.replace(placeholder, expandedFragment.trimEnd());
     }
 
-    const partial = await readFile(partialPath, "utf-8");
-    html = html.replace(placeholder, partial.trimEnd());
+    return html;
   }
 
+  const html = await expandFragments(template);
+
   if (/<!--\s*@include\b/.test(html)) {
-    throw new Error("Unresolved HTML partial include found.");
+    throw new Error("Unresolved HTML fragment include found.");
   }
 
   return format(html, { filepath: join(rootDirectory, "index.html") });
@@ -39,6 +59,6 @@ if (
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, html, "utf-8");
   process.stdout.write(
-    "Assembled and formatted index.html from HTML partials.\n",
+    "Assembled and formatted index.html from HTML fragments.\n",
   );
 }

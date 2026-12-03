@@ -44,6 +44,8 @@ select:focus-visible {
   outline-offset: var(--size-0);
 }
 
+/* Pit marker keyboard focus. */
+
 .pit-marker:focus-visible {
   stroke: #fff;
   stroke-width: 7px;
@@ -51,7 +53,7 @@ select:focus-visible {
 }
 
 /* =========================================================
-   ACCESSIBILITY AND FILTER CONTROLS
+   ACCESSIBILITY UTILITIES
 ========================================================= */
 
 .sr-only {
@@ -64,19 +66,4 @@ select:focus-visible {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-.filter-control {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--size-1);
-  padding: var(--size-0);
-  border-radius: var(--radius-md);
-  background: #fff;
-  color: var(--text-main);
-  font-size: var(--font-sm);
-}
-
-.filter-control select {
-  color: #172321;
 }

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { initializeFilterControls } from "../lib/filters/filter-controls.js";
+import { initializeFilterControls } from "../components/filters/filters.js";
 
 function createSelect(initialValue = "") {
   return {
