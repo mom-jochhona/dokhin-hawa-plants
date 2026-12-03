@@ -29,6 +29,10 @@ components/
     filters.html
     filters.css
     filters.js
+  zoom-control/
+    zoom-control.html
+    zoom-control.css
+    zoom-control.js
 
 css/
   tokens.css
@@ -59,7 +63,6 @@ lib/
 
 partials/
   header.html
-  controls.html
   north-indicator.html
   modal.html
   map.html
@@ -100,6 +103,7 @@ tests/
 - `js/plant-status.js`: Plant status definitions and corresponding SVG marker styles.
 - `js/config.js`: Application configuration, including the photograph base URL.
 - `components/filters/`: Filter markup, styles, filter controls and pit filtering logic.
+- `components/zoom-control/`: Map zoom control markup, styles and event bindings.
 - `lib/map/`: SVG map interactions and pit rendering.
 - `lib/modal/`: Modal lifecycle, photograph viewer and pit navigation.
 - `lib/state/`: URL and browser history state management.
