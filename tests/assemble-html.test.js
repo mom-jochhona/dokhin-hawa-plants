@@ -6,15 +6,16 @@ import test from "node:test";
 import { format } from "prettier";
 import { assembleHtml } from "../scripts/assemble-html.mjs";
 
-test("assembles HTML partials into the template", async () => {
+test("assembles component HTML fragments into the template", async () => {
   const directory = await mkdtemp(join(tmpdir(), "html-assembly-"));
-  const partials = join(directory, "partials");
+  const component = join(directory, "components", "header");
 
   try {
-    await mkdir(partials);
-    await writeFile(join(partials, "header.html"), "<header>Header</header>");
+    await mkdir(component, { recursive: true });
+    await writeFile(join(component, "header.html"), "<header>Header</header>");
+
     const html = await assembleHtml(
-      "<!doctype html>\n<!-- @include partials/header.html -->",
+      "<!doctype html>\n<!-- @include components/header/header.html -->",
       directory,
     );
 
@@ -28,9 +29,9 @@ test("assembles HTML partials into the template", async () => {
   }
 });
 
-test("assembles component HTML fragments into the template", async () => {
+test("assembles reusable component HTML fragments from lib/components", async () => {
   const directory = await mkdtemp(join(tmpdir(), "html-assembly-"));
-  const component = join(directory, "components", "filters");
+  const component = join(directory, "lib", "components", "filters");
 
   try {
     await mkdir(component, { recursive: true });
@@ -38,13 +39,9 @@ test("assembles component HTML fragments into the template", async () => {
       join(component, "filters.html"),
       '<div class="filters">Filters</div>',
     );
-    await mkdir(join(directory, "partials"));
-    await writeFile(
-      join(directory, "partials", "controls.html"),
-      "<!-- @include components/filters/filters.html -->",
-    );
+
     const html = await assembleHtml(
-      "<!doctype html>\n<!-- @include partials/controls.html -->",
+      "<!doctype html>\n<!-- @include lib/components/filters/filters.html -->",
       directory,
     );
 
@@ -58,18 +55,18 @@ test("rejects circular fragment includes", async () => {
   const directory = await mkdtemp(join(tmpdir(), "html-assembly-"));
 
   try {
-    await mkdir(join(directory, "partials"));
+    await mkdir(join(directory, "components", "header"), { recursive: true });
     await writeFile(
-      join(directory, "partials", "first.html"),
-      "<!-- @include partials/second.html -->",
+      join(directory, "components", "header", "first.html"),
+      "<!-- @include components/header/second.html -->",
     );
     await writeFile(
-      join(directory, "partials", "second.html"),
-      "<!-- @include partials/first.html -->",
+      join(directory, "components", "header", "second.html"),
+      "<!-- @include components/header/first.html -->",
     );
 
     await assert.rejects(
-      assembleHtml("<!-- @include partials/first.html -->", directory),
+      assembleHtml("<!-- @include components/header/first.html -->", directory),
       /Circular HTML fragment include/,
     );
   } finally {
@@ -79,10 +76,15 @@ test("rejects circular fragment includes", async () => {
 
 test("rejects unresolved fragments", async () => {
   const directory = await mkdtemp(join(tmpdir(), "html-assembly-"));
+
   try {
-    await mkdir(join(directory, "partials"));
+    await mkdir(join(directory, "components", "header"), { recursive: true });
+
     await assert.rejects(
-      assembleHtml("<!-- @include partials/missing.html -->", directory),
+      assembleHtml(
+        "<!-- @include components/header/missing.html -->",
+        directory,
+      ),
       /ENOENT/,
     );
   } finally {
@@ -90,11 +92,13 @@ test("rejects unresolved fragments", async () => {
   }
 });
 
-test("rejects fragment paths outside partials and components directories", async () => {
+test("rejects fragment paths outside components and lib/components", async () => {
   const directory = await mkdtemp(join(tmpdir(), "html-assembly-"));
+
   try {
-    await mkdir(join(directory, "partials"));
-    await mkdir(join(directory, "components"));
+    await mkdir(join(directory, "components"), { recursive: true });
+    await mkdir(join(directory, "lib", "components"), { recursive: true });
+
     await assert.rejects(
       assembleHtml("<!-- @include ../index.html -->", directory),
       /Invalid HTML fragment path/,

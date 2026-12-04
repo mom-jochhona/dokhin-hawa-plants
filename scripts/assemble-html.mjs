@@ -8,7 +8,7 @@ const templatePath = join(root, "index.template.html");
 const outputPath = join(root, "index.html");
 
 export async function assembleHtml(template, rootDirectory = root) {
-  const allowedRoots = ["partials", "components"].map((directory) =>
+  const allowedRoots = ["components", "lib/components"].map((directory) =>
     resolve(rootDirectory, directory),
   );
   const includePattern = /<!--\s*@include\s+([\w./-]+)\s*-->/g;

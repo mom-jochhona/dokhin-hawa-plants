@@ -1,13 +1,13 @@
 import { pits } from "./data.js";
 import { STATUS, STATUS_STYLES } from "./plant-status.js";
 import { IMAGE_BASE_URL } from "./config.js";
-import { initMap } from "../components/map/map.js";
-import { initPitModal } from "../components/modal/modal.js";
+import { initMap } from "../lib/components/map/map.js";
+import { initPitModal } from "../lib/components/modal/modal.js";
 import { createUrlState } from "../lib/state/url-state.js";
 import {
   initializePitFilters,
   initializeFilterControls,
-} from "../components/filters/filters.js";
+} from "../lib/components/filters/filters.js";
 
 const { species, applyFilters } = initializePitFilters(pits);
 

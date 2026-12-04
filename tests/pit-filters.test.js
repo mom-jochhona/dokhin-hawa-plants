@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { initializePitFilters } from "../components/filters/filters.js";
+import { initializePitFilters } from "../lib/components/filters/filters.js";
 import { STATUS } from "../js/plant-status.js";
 
 function createPits() {

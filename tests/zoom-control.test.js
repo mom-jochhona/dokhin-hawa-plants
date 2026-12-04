@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { initializeZoomControl } from "../components/zoom-control/zoom-control.js";
+import { initializeZoomControl } from "../lib/components/zoom-control/zoom-control.js";
 
 class MockButton {
   listeners = new Map();
