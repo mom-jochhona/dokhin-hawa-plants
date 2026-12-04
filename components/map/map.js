@@ -1,5 +1,5 @@
 import { renderPitsInSVG } from "./rendering.js";
-import { initializeZoomControl } from "../../components/zoom-control/zoom-control.js";
+import { initializeZoomControl } from "../zoom-control/zoom-control.js";
 
 const mapSettings = {
   viewBox: "0 0 1886 1064",
@@ -10,8 +10,8 @@ const mapSettings = {
 
 const PAN_START_THRESHOLD = 5;
 
-export function initMap({ pits, onPitSelect, statusStyles }) {
-  const map = document.querySelector("#map");
+export function initMap({ root, pits, onPitSelect, statusStyles }) {
+  const map = root.querySelector("#map");
   const pitsLayer = map.querySelector("#pits");
 
   // Map zoom and pan state.
@@ -114,7 +114,7 @@ export function initMap({ pits, onPitSelect, statusStyles }) {
   }
 
   initializeZoomControl({
-    root: document.querySelector("#zoom-control"),
+    root: root.querySelector("#zoom-control"),
     onZoomIn: zoomIn,
     onZoomOut: zoomOut,
     onReset: resetView,
@@ -303,7 +303,7 @@ export function initMap({ pits, onPitSelect, statusStyles }) {
   });
 
   function render() {
-    renderPitsInSVG(mapSettings, pits, pitsLayer, statusStyles);
+    renderPitsInSVG(mapSettings, pits, pitsLayer, statusStyles, root);
   }
 
   render();

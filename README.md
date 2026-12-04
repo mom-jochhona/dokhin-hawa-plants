@@ -39,6 +39,11 @@ components/
     modal.js
     navigation.js
     photo-viewer.js
+  map/
+    map.html
+    map.css
+    map.js
+    rendering.js
 
 css/
   tokens.css
@@ -54,9 +59,6 @@ js/
   config.js
 
 lib/
-  map/
-    map.js
-    rendering.js
   state/
     url-state.js
   utils/
@@ -65,7 +67,6 @@ lib/
 partials/
   header.html
   north-indicator.html
-  map.html
   footer.html
 
 scripts/
@@ -104,7 +105,7 @@ tests/
 - `components/filters/`: Filter markup, styles, filter controls and pit filtering logic.
 - `components/zoom-control/`: Map zoom control markup, styles and event bindings.
 - `components/modal/`: Modal markup, styles, lifecycle, photograph viewer and pit navigation.
-- `lib/map/`: SVG map interactions and pit rendering.
+- `components/map/`: SVG map markup, styles, interactions and pit rendering.
 - `lib/state/`: URL and browser history state management.
 - `lib/utils/`: Shared utility functions.
 

@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { STATUS } from "../js/plant-status.js";
-import { initMap } from "../lib/map/map.js";
+import { initMap } from "../components/map/map.js";
 
 class MockElement {
   constructor() {
@@ -141,6 +141,7 @@ function createMap(
 
   const selected = [];
   const controller = initMap({
+    root: globalThis.document,
     pits,
     statusStyles,
     onPitSelect(index) {

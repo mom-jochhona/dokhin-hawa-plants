@@ -1,12 +1,18 @@
 const svgNS = "http://www.w3.org/2000/svg";
 
-export function renderPitsInSVG(mapSettings, pits, pitsLayer, statusStyles) {
+export function renderPitsInSVG(
+  mapSettings,
+  pits,
+  pitsLayer,
+  statusStyles,
+  documentRef,
+) {
   pitsLayer.replaceChildren();
 
   pits.forEach((pit, index) => {
     if (pit.isVisibleOnMap === false) return;
 
-    const circle = document.createElementNS(svgNS, "circle");
+    const circle = documentRef.createElementNS(svgNS, "circle");
     const markerStyle = {
       ...statusStyles[pit.status],
       ...pit.overrides,
@@ -28,7 +34,7 @@ export function renderPitsInSVG(mapSettings, pits, pitsLayer, statusStyles) {
     );
     pitsLayer.appendChild(circle);
 
-    const pitId = document.createElementNS(svgNS, "text");
+    const pitId = documentRef.createElementNS(svgNS, "text");
     pitId.setAttribute("class", "pit-id");
     pitId.setAttribute("x", pit.coordinates.x);
     pitId.setAttribute("y", pit.coordinates.y - mapSettings.pitRadius - 16);
@@ -37,7 +43,7 @@ export function renderPitsInSVG(mapSettings, pits, pitsLayer, statusStyles) {
     pitsLayer.appendChild(pitId);
 
     if (pit.name) {
-      const pitName = document.createElementNS(svgNS, "text");
+      const pitName = documentRef.createElementNS(svgNS, "text");
       pitName.setAttribute("class", "pit-name");
       pitName.setAttribute("x", pit.coordinates.x);
       pitName.setAttribute("y", pit.coordinates.y - mapSettings.pitRadius - 4);
