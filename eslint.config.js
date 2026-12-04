@@ -16,7 +16,7 @@ export default [
     },
   },
   {
-    files: ["js/**/*.js", "lib/**/*.js"],
+    files: ["demo/js/**/*.js", "lib/**/*.js"],
     languageOptions: {
       globals: {
         ...globals.browser,
@@ -24,7 +24,7 @@ export default [
     },
   },
   {
-    files: ["tests/**/*.js", "scripts/**/*.mjs"],
+    files: ["**/*.test.js", "scripts/**/*.js", "scripts/**/*.mjs"],
     languageOptions: {
       globals: {
         ...globals.node,

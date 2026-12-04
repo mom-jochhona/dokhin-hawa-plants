@@ -1,6 +1,20 @@
 import { URL } from "node:url";
 import { writeFile } from "node:fs/promises";
-import { pits } from "../js/data.js";
+import { pits } from "../demo/js/data.js";
+
+const statusDefinitions = `export const STATUS = {
+  HEALTHY: "healthy",
+  WEAK: "weak",
+  EMPTY: "empty",
+};
+
+export const STATUS_STYLES = {
+  [STATUS.HEALTHY]: { fill: "#32b900", stroke: "#17212b" },
+  [STATUS.WEAK]: { fill: "#ff0000", stroke: "#17212b" },
+  [STATUS.EMPTY]: { fill: "#ffffff", stroke: "#17212b" },
+};
+
+`;
 
 const comment = `
 // Plant data schema:
@@ -47,9 +61,7 @@ pits.forEach((pit) => {
   pit.observation ??= {};
 });
 
-const data = `import { STATUS } from "./plant-status.js";
-
-${comment}
+const data = `${statusDefinitions}${comment}
 
 export const pits = ${JSON.stringify(pits, null, 2)
   .replaceAll('"status": "healthy"', '"status": STATUS.HEALTHY')
@@ -57,4 +69,4 @@ export const pits = ${JSON.stringify(pits, null, 2)
   .replaceAll('"status": "empty"', '"status": STATUS.EMPTY')};
 `;
 
-await writeFile(new URL("../js/data.js", import.meta.url), data, "utf-8");
+await writeFile(new URL("../demo/js/data.js", import.meta.url), data, "utf-8");
