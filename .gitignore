@@ -7,3 +7,6 @@ photos-original/
 
 # JS coverage reports
 coverage/
+
+# Generated demo build
+/dist/

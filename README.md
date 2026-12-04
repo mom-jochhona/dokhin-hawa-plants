@@ -22,130 +22,107 @@ A small project to document and explore a plantation through an interactive map.
 ## Project structure
 
 ```text
-index.html
-index.template.html
-
-components/
-  header/
-    header.html
-    header.css
-  footer/
-    footer.html
-    footer.css
-
-css/
-  tokens.css
-  base.css
-  responsive.css
-  styles.css
-
-js/
-  app.js
-  data.js
-  plant-status.js
-  config.js
+demo/
+  components/
+    header/
+    footer/
+  css/
+    tokens.css
+    base.css
+    responsive.css
+    styles.css
+  images/
+  js/
+    app.js
+    data.js
+    config.js
+  index.template.html
 
 lib/
   components/
     filters/
-      filters.html
-      filters.css
-      filters.js
-      filters.test.js
     map/
-      map.html
-      map.css
-      map.js
-      map.test.js
-      rendering.js
-      rendering.test.js
     modal/
-      modal.html
-      modal.css
-      modal.js
-      modal.test.js
-      navigation.js
-      navigation.test.js
-      photo-viewer.js
-      photo-viewer.test.js
     zoom-control/
-      zoom-control.html
-      zoom-control.css
-      zoom-control.js
-      zoom-control.test.js
   state/
-    url-state.js
-    url-state.test.js
   utils/
-    utils.js
-    utils.test.js
 
 scripts/
   assemble-html.mjs
   assemble-html.test.js
+  build-demo.mjs
   optimize_images.py
   update-schema.js
   validate-data.mjs
+
+.github/
+  workflows/
+    build-deploy.yml
+
+dist/                 # Generated demo build output
 ```
 
-### Application code
+## Architecture
 
-- `index.template.html`: Page template. HTML fragments from `components/` and `lib/components/` are included at build time.
-- `index.html`: Generated application page served by the browser.
-- `css/styles.css`: Main stylesheet entry point. It imports the shared tokens, base styles and responsive styles.
-- `css/tokens.css`: Shared design tokens.
-- `css/base.css`: Base styles.
-- `css/responsive.css`: Application-level responsive styles.
-- `js/app.js`: Application entry point and coordination between modules.
-- `js/data.js`: Source of truth for plantation pit data.
-- `js/plant-status.js`: Plant status definitions and corresponding SVG marker styles.
-- `js/config.js`: Application configuration, including the photograph base URL.
-- `components/header/` and `components/footer/`: App-specific header and footer markup and styles.
+The repository contains two distinct parts: a reusable library and a demo application.
+
+### Library
+
+The `lib/` directory contains reusable application components and utilities.
+
 - `lib/components/`: Reusable UI components. Each component keeps its markup, styles, implementation and tests together.
 - `lib/state/`: URL and browser history state management.
 - `lib/utils/`: Shared utility functions.
 
-Feature modules are responsible for the DOM they own. `app.js` coordinates the application and connects the modules.
+The library uses native JavaScript modules, CSS and HTML. It does not have a separate build process.
 
-### Scripts
+Tests are co-located with the implementation they cover.
 
-- `scripts/assemble-html.mjs`: Expands HTML fragment includes in the page template and writes the formatted `index.html`.
-- `scripts/update-schema.js`: Updates the plant data schema. The script loads the existing data, applies the required changes and writes the updated data back to `js/data.js`.
-- `scripts/validate-data.mjs`: Validates plant data structure, field values and expected dataset counts.
-- `scripts/optimize_images.py`: Optimizes original JPEG photographs into WebP images.
+### Demo application
 
-### Tests
+The `demo/` directory contains the application used to demonstrate and validate the library.
 
-Tests are co-located with the implementation they cover. They use Node.js's built-in test runner; the HTML assembly script has its test alongside it in `scripts/`.
+- `demo/index.template.html`: Page template. HTML fragments from `demo/components/` and `lib/components/` are included during the build.
+- `demo/js/app.js`: Application entry point and coordination between modules.
+- `demo/js/data.js`: Source of truth for plantation pit data and plant status definitions.
+- `demo/js/config.js`: Application configuration, including the photograph base URL.
+- `demo/css/`: Application styles and design tokens.
+- `demo/components/`: Application-specific header and footer.
+- `demo/images/`: Images and favicon assets used by the demo.
 
-## Run locally
+The demo imports reusable functionality directly from `lib/`.
 
-The application uses native browser ES modules and can be served using a local HTTP server.
+### Build output
 
-From the project directory, run:
+The demo build generates the `dist/` directory:
 
-```bash
-python3 -m http.server 8000
+```text
+dist/
+  index.html
+  style.css
+  app.js
+  data.js
+  images/
 ```
 
-Then open <http://localhost:8000> in your browser.
+The build:
+
+- Assembles the HTML template and its fragments.
+- Bundles the demo and required library JavaScript into `app.js`.
+- Bundles the CSS into `style.css`.
+- Copies `demo/js/data.js` unchanged.
+- Copies the demo images.
+
+The generated `dist/` directory is not committed to the repository. It is the deployment artifact used by GitHub Pages.
 
 ## Development
 
 The project requires Node.js 26 or newer.
 
-Install development dependencies:
+Install dependencies:
 
 ```bash
 npm ci
-```
-
-### Assemble the HTML
-
-After changing the page template or HTML fragments, regenerate `index.html`:
-
-```bash
-npm run assemble:html
 ```
 
 ### Run tests
@@ -154,7 +131,17 @@ npm run assemble:html
 npm test
 ```
 
-This runs ESLint, formats the source files with Prettier, and then runs the automated tests.
+This runs:
+
+- ESLint.
+- Prettier formatting checks.
+- Node.js built-in tests.
+
+To run linting separately:
+
+```bash
+npm run lint
+```
 
 To check formatting without modifying files:
 
@@ -162,10 +149,10 @@ To check formatting without modifying files:
 npm run format:check
 ```
 
-To run linting separately:
+To format files:
 
 ```bash
-npm run lint
+npm run format
 ```
 
 ### Test coverage
@@ -176,10 +163,10 @@ npm run test:coverage
 
 Coverage reports are generated in the `coverage/` directory.
 
-### Validate plant data
+### Validate plantation data
 
 ```bash
-node scripts/validate-data.mjs
+npm run validate:data
 ```
 
 ### Update the data schema
@@ -190,7 +177,24 @@ Make the required schema changes in `scripts/update-schema.js`, then run:
 node scripts/update-schema.js
 ```
 
-Review the resulting changes to `js/data.js` before committing.
+Review the resulting changes to `demo/js/data.js` before committing.
+
+### Build the demo
+
+```bash
+npm run build:demo
+```
+
+This generates the deployable application in `dist/`.
+
+To run the built demo locally:
+
+```bash
+cd dist
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000> in your browser.
 
 ## Photograph optimisation
 
@@ -223,19 +227,33 @@ cd scripts
 python3 optimize_images.py
 ```
 
-## Continuous integration
+## Continuous integration and deployment
 
-GitHub Actions runs the automated test workflow for pull requests targeting `main`.
+GitHub Actions handles validation, demo integration checks, and deployment.
+
+### Pull requests to `main`
 
 The workflow:
 
-- Sets up Node.js 26.
-- Installs dependencies using `npm ci`.
-- Runs `npm test`.
+1. Sets up Node.js 26.
+2. Installs dependencies using `npm ci`.
+3. Runs `npm test`.
+4. Validates plantation data.
+5. Builds the demo application.
+
+Pull requests are validated but do not trigger deployment.
+
+### Pushes to `main`
+
+When changes are merged into `main`, the workflow runs the same validation and build steps, then deploys the generated `dist/` directory to GitHub Pages.
+
+The demo's source data is not modified by the deployment pipeline.
+
+The workflow can also be triggered manually.
 
 ## Hosted application
 
-The application is hosted using GitHub Pages.
+The demo application is hosted using GitHub Pages.
 
 **Live application:**  
 [https://mom-jochhona.github.io/dokhin-hawa-plants/](https://mom-jochhona.github.io/dokhin-hawa-plants/)

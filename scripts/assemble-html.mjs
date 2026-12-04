@@ -1,16 +1,27 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { dirname, join, resolve, sep } from "node:path";
+import { readFile } from "node:fs/promises";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { format } from "prettier";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const templatePath = join(root, "index.template.html");
-const outputPath = join(root, "index.html");
+const demoRoot = join(root, "demo");
 
-export async function assembleHtml(template, rootDirectory = root) {
-  const allowedRoots = ["components", "lib/components"].map((directory) =>
-    resolve(rootDirectory, directory),
+function isWithin(directory, filePath) {
+  const path = relative(directory, filePath);
+
+  return (
+    path !== "" &&
+    path !== ".." &&
+    !path.startsWith(`..${sep}`) &&
+    !isAbsolute(path)
   );
+}
+
+export async function assembleHtml(template, rootDirectory = demoRoot) {
+  const allowedRoots = [
+    resolve(rootDirectory, "components"),
+    resolve(rootDirectory, "../lib/components"),
+  ];
   const includePattern = /<!--\s*@include\s+([\w./-]+)\s*-->/g;
 
   async function expandFragments(html, includedPaths = []) {
@@ -19,7 +30,7 @@ export async function assembleHtml(template, rootDirectory = root) {
     for (const [placeholder, relativePath] of includes) {
       const fragmentPath = resolve(rootDirectory, relativePath);
       const isAllowed = allowedRoots.some((allowedRoot) =>
-        fragmentPath.startsWith(allowedRoot + sep),
+        isWithin(allowedRoot, fragmentPath),
       );
 
       if (!isAllowed) {
@@ -48,17 +59,4 @@ export async function assembleHtml(template, rootDirectory = root) {
   }
 
   return format(html, { filepath: join(rootDirectory, "index.html") });
-}
-
-if (
-  process.argv[1] &&
-  resolve(process.argv[1]) === fileURLToPath(import.meta.url)
-) {
-  const template = await readFile(templatePath, "utf-8");
-  const html = await assembleHtml(template);
-  await mkdir(dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, html, "utf-8");
-  process.stdout.write(
-    "Assembled and formatted index.html from HTML fragments.\n",
-  );
 }
