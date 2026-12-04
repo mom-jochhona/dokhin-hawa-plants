@@ -23,6 +23,7 @@ A small project to document and explore a plantation through an interactive map.
 
 ```text
 index.html
+index.template.html
 
 components/
   header/
@@ -31,25 +32,6 @@ components/
   footer/
     footer.html
     footer.css
-  filters/
-    filters.html
-    filters.css
-    filters.js
-  zoom-control/
-    zoom-control.html
-    zoom-control.css
-    zoom-control.js
-  modal/
-    modal.html
-    modal.css
-    modal.js
-    navigation.js
-    photo-viewer.js
-  map/
-    map.html
-    map.css
-    map.js
-    rendering.js
 
 css/
   tokens.css
@@ -64,48 +46,62 @@ js/
   config.js
 
 lib/
+  components/
+    filters/
+      filters.html
+      filters.css
+      filters.js
+      filters.test.js
+    map/
+      map.html
+      map.css
+      map.js
+      map.test.js
+      rendering.js
+      rendering.test.js
+    modal/
+      modal.html
+      modal.css
+      modal.js
+      modal.test.js
+      navigation.js
+      navigation.test.js
+      photo-viewer.js
+      photo-viewer.test.js
+    zoom-control/
+      zoom-control.html
+      zoom-control.css
+      zoom-control.js
+      zoom-control.test.js
   state/
     url-state.js
+    url-state.test.js
   utils/
     utils.js
+    utils.test.js
 
 scripts/
   assemble-html.mjs
+  assemble-html.test.js
   optimize_images.py
   update-schema.js
   validate-data.mjs
-
-tests/
-  filter-controls.test.js
-  map-rendering.test.js
-  map.test.js
-  pit-filters.test.js
-  url-state.test.js
-  utils.test.js
-  modal/
-    modal.test.js
-    navigation.test.js
-    photo-viewer.test.js
 ```
 
 ### Application code
 
-- `index.html`: Generated application page and entry point.
-- `index.template.html`: Page template assembled from HTML fragments.
-- `css/styles.css`: Main stylesheet entry point. It imports the individual CSS files in the required order.
+- `index.template.html`: Page template. HTML fragments from `components/` and `lib/components/` are included at build time.
+- `index.html`: Generated application page served by the browser.
+- `css/styles.css`: Main stylesheet entry point. It imports the shared tokens, base styles and responsive styles.
 - `css/tokens.css`: Shared design tokens.
 - `css/base.css`: Base styles.
-- `css/responsive.css`: Responsive styles.
+- `css/responsive.css`: Application-level responsive styles.
 - `js/app.js`: Application entry point and coordination between modules.
 - `js/data.js`: Source of truth for plantation pit data.
 - `js/plant-status.js`: Plant status definitions and corresponding SVG marker styles.
 - `js/config.js`: Application configuration, including the photograph base URL.
-- `components/header/`: Site header markup and styles.
-- `components/footer/`: Site footer markup and styles.
-- `components/filters/`: Filter markup, styles, filter controls and pit filtering logic.
-- `components/zoom-control/`: Map zoom control markup, styles and event bindings.
-- `components/modal/`: Modal markup, styles, lifecycle, photograph viewer and pit navigation.
-- `components/map/`: SVG map markup, styles, interactions and pit rendering.
+- `components/header/` and `components/footer/`: App-specific header and footer markup and styles.
+- `lib/components/`: Reusable UI components. Each component keeps its markup, styles, implementation and tests together.
 - `lib/state/`: URL and browser history state management.
 - `lib/utils/`: Shared utility functions.
 
@@ -113,14 +109,14 @@ Feature modules are responsible for the DOM they own. `app.js` coordinates the a
 
 ### Scripts
 
-- `scripts/assemble-html.mjs`: Assembles the page template and HTML fragments into `index.html`.
+- `scripts/assemble-html.mjs`: Expands HTML fragment includes in the page template and writes the formatted `index.html`.
 - `scripts/update-schema.js`: Updates the plant data schema. The script loads the existing data, applies the required changes and writes the updated data back to `js/data.js`.
 - `scripts/validate-data.mjs`: Validates plant data structure, field values and expected dataset counts.
 - `scripts/optimize_images.py`: Optimizes original JPEG photographs into WebP images.
 
 ### Tests
 
-Automated tests use Node.js's built-in test runner. The test directory is organized around the application modules, including the HTML assembly script.
+Tests are co-located with the implementation they cover. They use Node.js's built-in test runner; the HTML assembly script has its test alongside it in `scripts/`.
 
 ## Run locally
 
@@ -146,7 +142,7 @@ npm ci
 
 ### Assemble the HTML
 
-After changing the page template or HTML fragments, run:
+After changing the page template or HTML fragments, regenerate `index.html`:
 
 ```bash
 npm run assemble:html
