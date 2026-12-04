@@ -7,8 +7,6 @@
 @media (max-width: 700px) {
   :root {
     --header-height: 64px;
-    --photo-control-size: var(--size-11);
-    --photo-control-font: var(--font-xl);
   }
 
   .site-header {
@@ -26,94 +24,6 @@
 
   .brand-divider {
     height: 26px;
-  }
-
-  /* Full-screen modal */
-
-  .modal-overlay {
-    padding: 0;
-  }
-
-  .modal-overlay.is-open {
-    display: block;
-  }
-
-  .modal-dialog {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    max-height: 100%;
-    border-radius: 0;
-  }
-
-  .modal-header {
-    gap: var(--size-3);
-    padding: var(--size-4) var(--size-4) var(--size-3);
-  }
-
-  .modal-title {
-    font-size: var(--font-lg);
-  }
-
-  .modal-close {
-    width: var(--size-11);
-    height: var(--size-11);
-    font-size: var(--font-xl);
-  }
-
-  .pit-action-panel {
-    margin: 0 var(--size-4);
-  }
-
-  .pit-action-panel summary {
-    padding: var(--size-3) 0;
-    font-size: var(--font-sm);
-  }
-
-  .pit-action {
-    font-size: var(--font-sm);
-  }
-
-  /* Photo controls and metadata */
-
-  .photo-controls {
-    padding: 0 var(--size-3);
-  }
-
-  .photo-date,
-  .photo-count {
-    bottom: var(--size-3);
-    padding: var(--size-2) var(--size-3);
-  }
-
-  .photo-date {
-    left: var(--size-3);
-    font-size: var(--font-xs);
-  }
-
-  .photo-count {
-    right: var(--size-3);
-    font-size: var(--font-xs);
-  }
-
-  /* Pit navigation */
-
-  .pit-footer {
-    min-height: 64px;
-    padding: 0 var(--size-3);
-  }
-
-  .pit-footer button {
-    padding: var(--size-3) var(--size-2);
-    font-size: var(--font-sm);
-  }
-
-  .pit-footer button span[aria-hidden="true"] {
-    font-size: var(--font-lg);
-  }
-
-  .footer-divider {
-    height: 34px;
   }
 
   /* Map controls */

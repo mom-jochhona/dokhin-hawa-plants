@@ -2,7 +2,7 @@ import { pits } from "./data.js";
 import { STATUS, STATUS_STYLES } from "./plant-status.js";
 import { IMAGE_BASE_URL } from "./config.js";
 import { initMap } from "../lib/map/map.js";
-import { initPitModal } from "../lib/modal/modal.js";
+import { initPitModal } from "../components/modal/modal.js";
 import { createUrlState } from "../lib/state/url-state.js";
 import {
   initializePitFilters,
@@ -45,6 +45,7 @@ applyFilters(filters);
 updateVisiblePitCount();
 
 const pitModal = initPitModal({
+  root: document,
   pits,
   imageBaseUrl: IMAGE_BASE_URL,
 

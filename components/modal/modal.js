@@ -1,13 +1,21 @@
 import { createPitNavigation } from "./navigation.js";
 import { createPhotoViewer } from "./photo-viewer.js";
-import { getPitLocation } from "../utils/utils.js";
+import { getPitLocation } from "../../lib/utils/utils.js";
 
 function setVisible(element, visible) {
   element.hidden = !visible;
 }
 
-export function initPitModal({ pits, onPitNavigate, onClose, imageBaseUrl }) {
-  const modal = document.querySelector("#pit-modal");
+export function initPitModal({
+  root,
+  pits,
+  onPitNavigate,
+  onClose,
+  imageBaseUrl,
+}) {
+  const documentRef = root;
+  const windowRef = documentRef.defaultView;
+  const modal = root.querySelector("#pit-modal");
 
   const elements = {
     title: modal.querySelector("#pit-title"),
@@ -32,8 +40,8 @@ export function initPitModal({ pits, onPitNavigate, onClose, imageBaseUrl }) {
   let isOpen = false;
   let previouslyFocusedElement = null;
   const backgroundElements = [
-    ...document.querySelectorAll(
-      ".site-header, #toolbar, #pit-directory, .north-indicator, #map-wrap, .site-footer",
+    ...root.querySelectorAll(
+      ".site-header, #filters, #zoom-control, #pit-directory, .north-indicator, #map-wrap, .site-footer",
     ),
   ];
 
@@ -49,6 +57,7 @@ export function initPitModal({ pits, onPitNavigate, onClose, imageBaseUrl }) {
   ].join(",");
 
   const photoViewer = createPhotoViewer({
+    documentRef,
     elements,
     getCurrentPit: () => navigation.getCurrentPit(),
     imageBaseUrl,
@@ -102,7 +111,7 @@ export function initPitModal({ pits, onPitNavigate, onClose, imageBaseUrl }) {
   function open(index) {
     if (!navigation.setIndex(index)) return;
 
-    previouslyFocusedElement = document.activeElement;
+    previouslyFocusedElement = documentRef.activeElement;
     backgroundElements.forEach((element) => {
       element.inert = true;
     });
@@ -122,7 +131,7 @@ export function initPitModal({ pits, onPitNavigate, onClose, imageBaseUrl }) {
 
     if (
       element &&
-      element !== document.body &&
+      element !== documentRef.body &&
       element.isConnected &&
       !element.closest("[inert]")
     ) {
@@ -130,7 +139,7 @@ export function initPitModal({ pits, onPitNavigate, onClose, imageBaseUrl }) {
       return;
     }
 
-    document.querySelector(`.pit-marker[data-index="${pitIndex}"]`)?.focus();
+    root.querySelector(`.pit-marker[data-index="${pitIndex}"]`)?.focus();
   }
 
   function close({ notify = true } = {}) {
@@ -154,7 +163,7 @@ export function initPitModal({ pits, onPitNavigate, onClose, imageBaseUrl }) {
     const waitingForHistory = notify && onClose?.() === true;
 
     if (!waitingForHistory) {
-      window.requestAnimationFrame(restoreFocus);
+      windowRef.requestAnimationFrame(restoreFocus);
     }
   }
 
@@ -169,7 +178,7 @@ export function initPitModal({ pits, onPitNavigate, onClose, imageBaseUrl }) {
       if (event.target === modal) close();
     });
 
-    document.addEventListener("keydown", (event) => {
+    root.addEventListener("keydown", (event) => {
       if (!isOpen) return;
 
       if (event.key === "Tab") {
@@ -185,15 +194,15 @@ export function initPitModal({ pits, onPitNavigate, onClose, imageBaseUrl }) {
         const last = focusable[focusable.length - 1];
         if (
           event.shiftKey &&
-          (document.activeElement === first ||
-            !modal.contains(document.activeElement))
+          (documentRef.activeElement === first ||
+            !modal.contains(documentRef.activeElement))
         ) {
           event.preventDefault();
           last.focus();
         } else if (
           !event.shiftKey &&
-          (document.activeElement === last ||
-            !modal.contains(document.activeElement))
+          (documentRef.activeElement === last ||
+            !modal.contains(documentRef.activeElement))
         ) {
           event.preventDefault();
           first.focus();

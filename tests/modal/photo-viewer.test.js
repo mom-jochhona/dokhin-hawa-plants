@@ -2,9 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { IMAGE_BASE_URL } from "../../js/config.js";
-import { createPhotoViewer } from "../../lib/modal/photo-viewer.js";
+import { createPhotoViewer } from "../../components/modal/photo-viewer.js";
 
-function createElement() {
+function createElement(documentRef) {
   const listeners = new Map();
 
   return {
@@ -27,7 +27,7 @@ function createElement() {
       if (attribute === "src") this._src = "";
     },
     set src(value) {
-      this._src = new URL(value, globalThis.document.baseURI).href;
+      this._src = new URL(value, documentRef.baseURI).href;
     },
     get src() {
       return this._src;
@@ -39,15 +39,20 @@ function createViewer(
   photos = ["R1-1_20261101.webp", "R1-1_20261123.webp"],
   imageBaseUrl = IMAGE_BASE_URL,
 ) {
+  const documentRef = {
+    baseURI: "https://example.test/",
+    defaultView: { URL },
+  };
+
   const elements = {
-    image: createElement(),
-    loader: createElement(),
-    photoControls: createElement(),
-    photoDate: createElement(),
-    photoCount: createElement(),
-    noPhotoMessage: createElement(),
-    previousPhotoButton: createElement(),
-    nextPhotoButton: createElement(),
+    image: createElement(documentRef),
+    loader: createElement(documentRef),
+    photoControls: createElement(documentRef),
+    photoDate: createElement(documentRef),
+    photoCount: createElement(documentRef),
+    noPhotoMessage: createElement(documentRef),
+    previousPhotoButton: createElement(documentRef),
+    nextPhotoButton: createElement(documentRef),
   };
 
   const pit = {
@@ -56,10 +61,8 @@ function createViewer(
     photos,
   };
 
-  const previousDocument = globalThis.document;
-  globalThis.document = { baseURI: "https://example.test/" };
-
   const viewer = createPhotoViewer({
+    documentRef,
     elements,
     getCurrentPit: () => pit,
     navigatePit() {},
@@ -72,13 +75,7 @@ function createViewer(
     viewer,
     elements,
     pit,
-    restoreDocument() {
-      if (previousDocument === undefined) {
-        delete globalThis.document;
-      } else {
-        globalThis.document = previousDocument;
-      }
-    },
+    restoreDocument() {},
   };
 }
 
