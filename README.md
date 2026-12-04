@@ -25,6 +25,12 @@ A small project to document and explore a plantation through an interactive map.
 index.html
 
 components/
+  header/
+    header.html
+    header.css
+  footer/
+    footer.html
+    footer.css
   filters/
     filters.html
     filters.css
@@ -48,7 +54,6 @@ components/
 css/
   tokens.css
   base.css
-  layout.css
   responsive.css
   styles.css
 
@@ -63,10 +68,6 @@ lib/
     url-state.js
   utils/
     utils.js
-
-partials/
-  header.html
-  footer.html
 
 scripts/
   assemble-html.mjs
@@ -91,16 +92,16 @@ tests/
 
 - `index.html`: Generated application page and entry point.
 - `index.template.html`: Page template assembled from HTML fragments.
-- `partials/`: Shared page fragments used by the HTML assembly script.
 - `css/styles.css`: Main stylesheet entry point. It imports the individual CSS files in the required order.
 - `css/tokens.css`: Shared design tokens.
 - `css/base.css`: Base styles.
-- `css/layout.css`: Application layout styles.
 - `css/responsive.css`: Responsive styles.
 - `js/app.js`: Application entry point and coordination between modules.
 - `js/data.js`: Source of truth for plantation pit data.
 - `js/plant-status.js`: Plant status definitions and corresponding SVG marker styles.
 - `js/config.js`: Application configuration, including the photograph base URL.
+- `components/header/`: Site header markup and styles.
+- `components/footer/`: Site footer markup and styles.
 - `components/filters/`: Filter markup, styles, filter controls and pit filtering logic.
 - `components/zoom-control/`: Map zoom control markup, styles and event bindings.
 - `components/modal/`: Modal markup, styles, lifecycle, photograph viewer and pit navigation.
