@@ -9,14 +9,18 @@
     "test": "npm run lint && npm run format:check && node --test",
     "test:coverage": "c8 --all --include=\"lib/**/*.js\" --exclude=\"**/*.test.js\" --reporter=text --reporter=html node --test",
     "build:demo": "node scripts/build-demo.mjs",
-    "validate:data": "node scripts/validate-data.mjs"
+    "validate:data": "node scripts/validate-data.mjs",
+    "dev:build": "chokidar 'demo/**/*' 'lib/**/*' 'scripts/assemble-html.mjs' 'scripts/build-demo.mjs' -c 'node scripts/dev-build.mjs'",
+    "dev:serve": "browser-sync start --server dist --no-open"
   },
   "engines": {
     "node": ">=26"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "browser-sync": "^3.0.4",
     "c8": "^12.0.0",
+    "chokidar-cli": "^3.0.0",
     "eslint": "^10.16.0",
     "globals": "^17.14.0",
     "prettier": "^3.10.1"
