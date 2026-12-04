@@ -1,6 +1,6 @@
 /* Zoom control component styles. */
 .zoom-control {
-  position: fixed;
+  position: absolute;
   z-index: 10;
   right: var(--size-4);
   bottom: var(--size-4);
