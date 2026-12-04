@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { format } from "prettier";
-import { assembleHtml } from "../scripts/assemble-html.mjs";
+import { assembleHtml } from "./assemble-html.mjs";
 
 test("assembles component HTML fragments into the template", async () => {
   const directory = await mkdtemp(join(tmpdir(), "html-assembly-"));
