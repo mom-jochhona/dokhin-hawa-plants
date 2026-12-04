@@ -1,7 +1,7 @@
 import { pits } from "./data.js";
 import { STATUS, STATUS_STYLES } from "./plant-status.js";
 import { IMAGE_BASE_URL } from "./config.js";
-import { initMap } from "../lib/map/map.js";
+import { initMap } from "../components/map/map.js";
 import { initPitModal } from "../components/modal/modal.js";
 import { createUrlState } from "../lib/state/url-state.js";
 import {
@@ -74,6 +74,7 @@ function openPitFromUrl() {
 }
 
 const { render } = initMap({
+  root: document,
   pits,
   statusStyles: STATUS_STYLES,
   onPitSelect: (index) => {

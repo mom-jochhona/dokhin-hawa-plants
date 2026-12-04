@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { STATUS, STATUS_STYLES } from "../js/plant-status.js";
-import { renderPitsInSVG } from "../lib/map/rendering.js";
+import { renderPitsInSVG } from "../components/map/rendering.js";
 
 const mapSettings = {
   pitRadius: 16,
@@ -48,7 +48,13 @@ function render(pitsToRender) {
 
   try {
     const pitsLayer = createPitsLayer();
-    renderPitsInSVG(mapSettings, pitsToRender, pitsLayer, STATUS_STYLES);
+    renderPitsInSVG(
+      mapSettings,
+      pitsToRender,
+      pitsLayer,
+      STATUS_STYLES,
+      globalThis.document,
+    );
     return pitsLayer.children;
   } finally {
     if (originalDocument === undefined) {
@@ -158,7 +164,13 @@ test("clears existing layer content before rendering", () => {
     const pitsLayer = createPitsLayer();
     pitsLayer.appendChild(createElement("text"));
 
-    renderPitsInSVG(mapSettings, [createPit()], pitsLayer, STATUS_STYLES);
+    renderPitsInSVG(
+      mapSettings,
+      [createPit()],
+      pitsLayer,
+      STATUS_STYLES,
+      globalThis.document,
+    );
 
     assert.equal(pitsLayer.children.length, 3);
     assert.equal(pitsLayer.children[0].tagName, "circle");
