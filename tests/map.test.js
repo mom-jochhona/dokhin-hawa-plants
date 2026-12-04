@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { STATUS } from "../js/plant-status.js";
-import { initMap } from "../components/map/map.js";
+import { initMap } from "../lib/components/map/map.js";
 
 class MockElement {
   constructor() {

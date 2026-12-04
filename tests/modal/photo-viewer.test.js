@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { IMAGE_BASE_URL } from "../../js/config.js";
-import { createPhotoViewer } from "../../components/modal/photo-viewer.js";
+import { createPhotoViewer } from "../../lib/components/modal/photo-viewer.js";
 
 function createElement(documentRef) {
   const listeners = new Map();
