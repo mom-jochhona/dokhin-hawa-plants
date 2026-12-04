@@ -1,10 +1,15 @@
-import { getDate } from "../utils/utils.js";
+import { getDate } from "../../lib/utils/utils.js";
 
 function setVisible(element, visible) {
   element.hidden = !visible;
 }
 
-export function createPhotoViewer({ elements, getCurrentPit, imageBaseUrl }) {
+export function createPhotoViewer({
+  documentRef,
+  elements,
+  getCurrentPit,
+  imageBaseUrl,
+}) {
   let currentPhotoIndex = 0;
   let activePhotoSrc = "";
 
@@ -56,7 +61,10 @@ export function createPhotoViewer({ elements, getCurrentPit, imageBaseUrl }) {
     elements.previousPhotoButton.disabled = photos.length < 2;
     elements.nextPhotoButton.disabled = photos.length < 2;
 
-    activePhotoSrc = new URL(photoPath, document.baseURI).href;
+    activePhotoSrc = new documentRef.defaultView.URL(
+      photoPath,
+      documentRef.baseURI,
+    ).href;
     elements.image.src = photoPath;
   }
 

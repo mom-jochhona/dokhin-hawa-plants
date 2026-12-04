@@ -33,12 +33,17 @@ components/
     zoom-control.html
     zoom-control.css
     zoom-control.js
+  modal/
+    modal.html
+    modal.css
+    modal.js
+    navigation.js
+    photo-viewer.js
 
 css/
   tokens.css
   base.css
   layout.css
-  modal.css
   responsive.css
   styles.css
 
@@ -52,10 +57,6 @@ lib/
   map/
     map.js
     rendering.js
-  modal/
-    modal.js
-    navigation.js
-    photo-viewer.js
   state/
     url-state.js
   utils/
@@ -64,7 +65,6 @@ lib/
 partials/
   header.html
   north-indicator.html
-  modal.html
   map.html
   footer.html
 
@@ -96,7 +96,6 @@ tests/
 - `css/tokens.css`: Shared design tokens.
 - `css/base.css`: Base styles.
 - `css/layout.css`: Application layout styles.
-- `css/modal.css`: Modal and photograph viewer styles.
 - `css/responsive.css`: Responsive styles.
 - `js/app.js`: Application entry point and coordination between modules.
 - `js/data.js`: Source of truth for plantation pit data.
@@ -104,8 +103,8 @@ tests/
 - `js/config.js`: Application configuration, including the photograph base URL.
 - `components/filters/`: Filter markup, styles, filter controls and pit filtering logic.
 - `components/zoom-control/`: Map zoom control markup, styles and event bindings.
+- `components/modal/`: Modal markup, styles, lifecycle, photograph viewer and pit navigation.
 - `lib/map/`: SVG map interactions and pit rendering.
-- `lib/modal/`: Modal lifecycle, photograph viewer and pit navigation.
 - `lib/state/`: URL and browser history state management.
 - `lib/utils/`: Shared utility functions.
 

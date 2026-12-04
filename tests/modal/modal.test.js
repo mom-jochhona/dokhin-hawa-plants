@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { initPitModal } from "../../lib/modal/modal.js";
+import { initPitModal } from "../../components/modal/modal.js";
 
 class MockElement {
   constructor(documentRef) {
@@ -97,8 +97,16 @@ class MockElement {
 }
 
 function createModal(pits = createPits(), options = {}) {
+  const animationFrames = [];
   const documentRef = {
     baseURI: "https://example.test/",
+    body: {},
+    defaultView: {
+      URL,
+      requestAnimationFrame(callback) {
+        animationFrames.push(callback);
+      },
+    },
     activeElement: null,
     listeners: new Map(),
     querySelector(selector) {
@@ -196,19 +204,10 @@ function createModal(pits = createPits(), options = {}) {
   ];
   modal.dialog = makeElement();
 
-  const previousDocument = globalThis.document;
-  const previousWindow = globalThis.window;
-  const animationFrames = [];
-  globalThis.document = documentRef;
-  globalThis.window = {
-    requestAnimationFrame(callback) {
-      animationFrames.push(callback);
-    },
-  };
-
   const navigated = [];
   const closeCalls = [];
   const controller = initPitModal({
+    root: documentRef,
     pits,
     imageBaseUrl: "https://images.example.test/photos",
     onPitNavigate: (pit, index) => navigated.push({ pit, index }),
@@ -230,12 +229,6 @@ function createModal(pits = createPits(), options = {}) {
     closeCalls,
     flushAnimationFrames() {
       animationFrames.splice(0).forEach((callback) => callback());
-    },
-    restoreGlobals() {
-      if (previousDocument === undefined) delete globalThis.document;
-      else globalThis.document = previousDocument;
-      if (previousWindow === undefined) delete globalThis.window;
-      else globalThis.window = previousWindow;
     },
   };
 }
@@ -265,9 +258,8 @@ function createPits() {
   ];
 }
 
-test("opens a valid pit, updates its details, and makes the background inert", (t) => {
+test("opens a valid pit, updates its details, and makes the background inert", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
   const trigger = new MockElement(context.documentRef);
   context.documentRef.activeElement = trigger;
 
@@ -292,9 +284,8 @@ test("opens a valid pit, updates its details, and makes the background inert", (
   assert.equal(context.elements.nextPitButton.disabled, false);
 });
 
-test("ignores invalid pit indexes without opening the modal", (t) => {
+test("ignores invalid pit indexes without opening the modal", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
 
   context.controller.open(-1);
   context.controller.open(3);
@@ -305,9 +296,8 @@ test("ignores invalid pit indexes without opening the modal", (t) => {
   assert.ok(context.backgroundElements.every((element) => !element.inert));
 });
 
-test("navigates between visible pits and notifies the app", (t) => {
+test("navigates between visible pits and notifies the app", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
 
   context.controller.open(0);
   context.elements.nextPitButton.dispatch("click");
@@ -322,11 +312,10 @@ test("navigates between visible pits and notifies the app", (t) => {
   assert.equal(context.navigated[1].index, 0);
 });
 
-test("hides the remark panel when the selected pit has no remark", (t) => {
+test("hides the remark panel when the selected pit has no remark", () => {
   const pits = createPits();
   pits[2].remark = null;
   const context = createModal(pits);
-  t.after(context.restoreGlobals);
 
   context.controller.open(2);
 
@@ -336,9 +325,8 @@ test("hides the remark panel when the selected pit has no remark", (t) => {
   assert.equal(context.elements.remarkPanel.hidden, true);
 });
 
-test("closes from the close button or backdrop, but not from clicks inside the dialog", (t) => {
+test("closes from the close button or backdrop, but not from clicks inside the dialog", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
 
   context.controller.open(0);
   context.modal.dispatch("click", { target: context.modal.dialog });
@@ -355,9 +343,8 @@ test("closes from the close button or backdrop, but not from clicks inside the d
   assert.equal(context.modal.classList.contains("is-open"), false);
 });
 
-test("restores focus to the previously focused connected element after closing", (t) => {
+test("restores focus to the previously focused connected element after closing", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
   const trigger = new MockElement(context.documentRef);
   context.documentRef.activeElement = trigger;
 
@@ -369,9 +356,8 @@ test("restores focus to the previously focused connected element after closing",
   assert.equal(context.documentRef.activeElement, trigger);
 });
 
-test("returns focus to the pit marker when the original trigger is no longer available", (t) => {
+test("returns focus to the pit marker when the original trigger is no longer available", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
   const trigger = new MockElement(context.documentRef);
   context.documentRef.activeElement = trigger;
 
@@ -383,9 +369,8 @@ test("returns focus to the pit marker when the original trigger is no longer ava
   assert.equal(context.documentRef.activeElement, context.markers.get(2));
 });
 
-test("does not restore focus into an inert ancestor", (t) => {
+test("does not restore focus into an inert ancestor", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
   const trigger = new MockElement(context.documentRef);
   trigger.underInert = true;
   context.documentRef.activeElement = trigger;
@@ -397,9 +382,8 @@ test("does not restore focus into an inert ancestor", (t) => {
   assert.equal(context.documentRef.activeElement, context.markers.get(0));
 });
 
-test("defers focus restoration when closing starts browser history navigation", (t) => {
+test("defers focus restoration when closing starts browser history navigation", () => {
   const context = createModal(createPits(), { waitForHistory: true });
-  t.after(context.restoreGlobals);
   const trigger = new MockElement(context.documentRef);
   context.documentRef.activeElement = trigger;
 
@@ -411,9 +395,8 @@ test("defers focus restoration when closing starts browser history navigation", 
   assert.equal(context.documentRef.activeElement, trigger);
 });
 
-test("traps Tab and Shift+Tab within the modal", (t) => {
+test("traps Tab and Shift+Tab within the modal", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
   context.controller.open(0);
 
   const focusable = context.modal.querySelectorAll();
@@ -434,9 +417,8 @@ test("traps Tab and Shift+Tab within the modal", (t) => {
   assert.equal(context.documentRef.activeElement, first);
 });
 
-test("keeps focus inside the modal when no focusable elements are available", (t) => {
+test("keeps focus inside the modal when no focusable elements are available", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
   context.controller.open(0);
   context.modal.focusableElements = [];
   context.documentRef.activeElement = new MockElement(context.documentRef);
@@ -447,9 +429,8 @@ test("keeps focus inside the modal when no focusable elements are available", (t
   assert.equal(context.documentRef.activeElement, context.elements.closeButton);
 });
 
-test("handles Escape and pit arrow keys only while the modal is open", (t) => {
+test("handles Escape and pit arrow keys only while the modal is open", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
 
   context.documentRef.dispatch("keydown", { key: "ArrowRight" });
   assert.equal(context.navigated.length, 0);
@@ -467,9 +448,8 @@ test("handles Escape and pit arrow keys only while the modal is open", (t) => {
   assert.equal(context.modal.classList.contains("is-open"), false);
 });
 
-test("uses Shift+Arrow keys to navigate photographs instead of pits", (t) => {
+test("uses Shift+Arrow keys to navigate photographs instead of pits", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
   context.controller.open(0);
 
   const right = context.documentRef.dispatch("keydown", {
@@ -487,9 +467,8 @@ test("uses Shift+Arrow keys to navigate photographs instead of pits", (t) => {
   assert.equal(context.elements.photoCount.textContent, "Photo 2 of 2");
 });
 
-test("does not close more than once when close is called repeatedly", (t) => {
+test("does not close more than once when close is called repeatedly", () => {
   const context = createModal();
-  t.after(context.restoreGlobals);
 
   context.controller.open(0);
   context.controller.close();
