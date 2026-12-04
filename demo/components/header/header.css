@@ -4,6 +4,7 @@
   flex: 0 0 var(--header-height);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--size-2);
   padding: var(--size-3) var(--size-3) var(--size-4);
   background: #fff;
@@ -30,12 +31,6 @@
   object-fit: contain;
 }
 
-.brand-divider {
-  width: var(--size-0);
-  height: var(--size-12);
-  background: #ccc;
-}
-
 @media (max-width: 700px) {
   :root {
     --header-height: 64px;
@@ -52,10 +47,6 @@
 
   .brand-wordmark {
     height: 30px;
-  }
-
-  .brand-divider {
-    height: 26px;
   }
 }
 
