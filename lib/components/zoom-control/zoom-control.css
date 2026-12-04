@@ -6,7 +6,7 @@
   bottom: var(--size-4);
   display: flex;
   flex-direction: column;
-  gap: var(--size-1);
+  gap: var(--size-2);
 }
 
 .zoom-control button {
@@ -15,16 +15,12 @@
   padding: var(--size-2);
   background: #fff;
   box-shadow: var(--shadow-map);
+  border-radius: var(--size-6);
 }
 
 .zoom-control-button {
   font-size: var(--font-xl);
   line-height: 1;
-}
-
-.zoom-control-reset {
-  margin-top: var(--size-1);
-  font-size: var(--font-xs);
 }
 
 @media (max-width: 700px) {
