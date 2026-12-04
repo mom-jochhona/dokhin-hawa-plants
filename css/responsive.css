@@ -1,43 +1,10 @@
 /* Responsive overrides: mobile and compact landscape layouts. */
 
 /* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 700px) {
-  :root {
-    --header-height: 64px;
-  }
-
-  .site-header {
-    padding: var(--size-2) var(--size-3);
-  }
-
-  .brand-logo {
-    width: var(--size-11);
-    height: var(--size-11);
-  }
-
-  .brand-wordmark {
-    height: 30px;
-  }
-
-  .brand-divider {
-    height: 26px;
-  }
-
-}
-
-/* =========================================================
    LANDSCAPE — COMPACT MAP VIEW
 ========================================================= */
 
 @media (orientation: landscape) and (max-width: 1200px) {
-  .site-header,
-  .site-footer {
-    display: none;
-  }
-
   .filters {
     top: var(--size-3);
   }
