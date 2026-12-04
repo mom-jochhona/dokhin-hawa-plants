@@ -26,19 +26,6 @@
     height: 26px;
   }
 
-  /* Map controls */
-
-  .north-indicator {
-    right: var(--size-4);
-  }
-
-  .north-indicator-arrow {
-    font-size: var(--font-xl);
-  }
-
-  .north-indicator-label {
-    font-size: var(--font-sm);
-  }
 }
 
 /* =========================================================
@@ -53,9 +40,5 @@
 
   .filters {
     top: var(--size-3);
-  }
-
-  .north-indicator {
-    top: var(--size-5);
   }
 }

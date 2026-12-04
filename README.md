@@ -66,7 +66,6 @@ lib/
 
 partials/
   header.html
-  north-indicator.html
   footer.html
 
 scripts/
