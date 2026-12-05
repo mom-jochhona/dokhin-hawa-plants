@@ -72,8 +72,25 @@ function openPitFromUrl() {
   }
 }
 
+const artworkResponse = await fetch("./components/map/plantation-map.svg");
+
+if (!artworkResponse.ok) {
+  throw new Error("Unable to load the plantation map artwork.");
+}
+
+const artworkDocument = new DOMParser().parseFromString(
+  await artworkResponse.text(),
+  "image/svg+xml",
+);
+const artwork = artworkDocument.documentElement;
+
+if (artworkDocument.querySelector("parsererror")) {
+  throw new Error("The plantation map artwork is not valid SVG.");
+}
+
 const { render } = initMap({
   root: document,
+  artwork,
   pits,
   statusStyles: STATUS_STYLES,
   onPitSelect: (index) => {
