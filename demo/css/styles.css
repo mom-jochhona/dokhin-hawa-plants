@@ -4,6 +4,7 @@
 @import url("../../lib/components/filters/filters.css");
 @import url("../../lib/components/zoom-control/zoom-control.css");
 @import url("../../lib/components/map/map.css");
+@import url("../components/map/map.css");
 @import url("../../lib/components/modal/modal.css");
 @import url("../components/header/header.css");
 @import url("../components/footer/footer.css");

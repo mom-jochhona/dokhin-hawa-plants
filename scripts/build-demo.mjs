@@ -43,5 +43,10 @@ execFileSync(
 
 await copyFile(join(demo, "js/data.js"), join(output, "data.js"));
 await cp(join(demo, "images"), join(output, "images"), { recursive: true });
+await mkdir(join(output, "components/map"), { recursive: true });
+await copyFile(
+  join(demo, "components/map/plantation-map.svg"),
+  join(output, "components/map/plantation-map.svg"),
+);
 
 console.log("Built demo application in dist/");
