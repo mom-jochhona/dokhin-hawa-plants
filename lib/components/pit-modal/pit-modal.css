@@ -266,21 +266,6 @@
   background: #ffffff55;
 }
 
-/* Typography utilities */
-
-.text-xs {
-  font-size: var(--font-xs);
-}
-.text-sm {
-  font-size: var(--font-sm);
-}
-.text-lg {
-  font-size: var(--font-lg);
-}
-.text-xl {
-  font-size: var(--font-xl);
-}
-
 /* Responsive modal layout */
 
 @media (max-width: 700px) {

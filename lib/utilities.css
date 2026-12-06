@@ -1,0 +1,53 @@
+/* Shared property-oriented utilities. Values use design tokens. */
+
+.inline-flex {
+  display: inline-flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.gap-1 {
+  gap: var(--gap, var(--size-1));
+}
+
+.flex-1 {
+  flex: 1 1 0;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.p-0 {
+  padding: 0;
+}
+
+.rounded-md {
+  border-radius: var(--radius-md);
+}
+
+.bg-white {
+  background: #fff;
+}
+
+.text-main {
+  color: var(--text-main);
+}
+
+.text-xs {
+  font-size: var(--font-xs);
+}
+
+.text-sm {
+  font-size: var(--font-sm);
+}
+
+.text-lg {
+  font-size: var(--font-lg);
+}
+
+.text-xl {
+  font-size: var(--font-xl);
+}
