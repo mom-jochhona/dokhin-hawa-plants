@@ -87,3 +87,11 @@
 .min-h-0 {
   min-height: 0;
 }
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
