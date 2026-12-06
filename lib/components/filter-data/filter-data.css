@@ -1,0 +1,36 @@
+.filter-data {
+  display: inline-flex;
+}
+
+.filter-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-1);
+  padding: var(--size-0);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--text-main);
+  font-size: var(--font-sm);
+}
+
+.filter-control select {
+  color: #172321;
+}
+
+@media (max-width: 400px) {
+  .filter-data {
+    width: 100%;
+  }
+
+  .filter-control {
+    width: 100%;
+    gap: 0;
+    font-size: 0;
+  }
+
+  .filter-control select {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--font-xs);
+  }
+}

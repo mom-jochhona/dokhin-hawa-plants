@@ -12,7 +12,17 @@
 
   <body>
     <!-- @include components/header/header.html -->
-    <filter-controls></filter-controls>
+    <div class="filters">
+      <filter-data label="Status"></filter-data>
+      <filter-data label="Species"></filter-data>
+      <p
+        id="filter-results"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></p>
+    </div>
     <pit-modal></pit-modal>
     <map-component>
       <!-- @include components/map/plantation-map.svg -->
