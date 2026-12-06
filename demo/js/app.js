@@ -2,7 +2,7 @@ import { pits, STATUS, STATUS_STYLES } from "./data.js";
 import { IMAGE_BASE_URL } from "./config.js";
 import "../../lib/components/map/map.js";
 import "../../lib/components/filter-controls/filter-controls.js";
-import { initPitModal } from "../../lib/components/modal/modal.js";
+import { initPitModal } from "../../lib/components/pit-modal/pit-modal.js";
 import { createUrlState } from "../../lib/state/url-state.js";
 import { initializePitFilters } from "../../lib/filters/pit-filters.js";
 
