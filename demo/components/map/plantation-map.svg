@@ -19,6 +19,14 @@
       d="M 354,32 L 1668,510 L 1484,966 L 228,536 Z"
     />
   </g>
+  <g id="plot-driveway">
+    <path
+      id="driveway"
+      class="plot-boundary"
+      d="M 322,170 L 373,185 L 363.5,217 L 314,203 Z"
+      style="fill: #aaa;"
+    />
+  </g>
   <g id="block-boundaries">
     <path
       id="avenue-block"
