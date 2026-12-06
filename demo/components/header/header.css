@@ -2,10 +2,6 @@
 
 .site-header {
   flex: 0 0 var(--header-height);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--size-2);
   padding: var(--size-3) var(--size-3) var(--size-4);
   background: #fff;
 }
@@ -16,12 +12,6 @@
   width: var(--size-10);
   height: var(--size-10);
   object-fit: contain;
-}
-
-.brand-wordmarks {
-  display: flex;
-  align-items: center;
-  gap: var(--size-2);
 }
 
 .brand-wordmark {
