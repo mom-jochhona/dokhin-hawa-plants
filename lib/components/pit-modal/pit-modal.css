@@ -19,12 +19,8 @@
 }
 
 .modal-dialog {
-  position: relative;
-  display: flex;
-  flex-direction: column;
   width: min(1500px, 96vw);
   height: min(94dvh, 1100px);
-  min-height: 0;
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--modal-bg);
@@ -41,9 +37,6 @@
 
 .modal-header {
   flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--size-5);
   padding: var(--size-5) var(--size-7) var(--size-4);
 }
@@ -60,8 +53,6 @@
 
 .modal-close {
   flex: 0 0 auto;
-  display: grid;
-  place-items: center;
   width: var(--size-12);
   height: var(--size-12);
   padding: 0;
@@ -108,19 +99,7 @@
   overflow: hidden;
 }
 
-.photo-area,
 .photo-frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-}
-
-.photo-frame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   background: var(--modal-bg);
   touch-action: pan-x pan-y pinch-zoom;
@@ -139,10 +118,7 @@
 
 .photo-loader,
 .no-photo-message {
-  position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
 }
 
 .photo-loader {
@@ -165,16 +141,11 @@
   position: absolute;
   z-index: 3;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding: 0 var(--size-6);
   pointer-events: none;
 }
 
 .photo-controls button {
-  display: grid;
-  place-items: center;
   width: var(--photo-control-size);
   height: var(--photo-control-size);
   padding: 0 0 var(--size-1);
@@ -224,17 +195,11 @@
 
 .pit-footer {
   flex: 0 0 auto;
-  display: flex;
-  align-items: center;
   min-height: 76px;
   padding: 0 var(--size-7);
 }
 
 .pit-footer button {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--size-3);
   padding: var(--size-3);
   border: 0;
