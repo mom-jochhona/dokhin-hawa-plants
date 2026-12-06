@@ -36,13 +36,8 @@
 /* Modal header */
 
 .modal-header {
-  flex: 0 0 auto;
   gap: var(--size-5);
   padding: var(--size-5) var(--size-7) var(--size-4);
-}
-
-.modal-heading {
-  min-width: 0;
 }
 
 .modal-title {
@@ -52,7 +47,6 @@
 }
 
 .modal-close {
-  flex: 0 0 auto;
   width: var(--size-12);
   height: var(--size-12);
   padding: 0;
@@ -71,7 +65,6 @@
 /* Pit action */
 
 .pit-action-panel {
-  flex: 0 0 auto;
   margin: 0 var(--size-7);
 }
 
@@ -92,10 +85,6 @@
 /* Photo stage */
 
 .photo-stage {
-  flex: 1 1 0;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
   overflow: hidden;
 }
 
@@ -116,11 +105,6 @@
 
 /* Photo loading and error states */
 
-.photo-loader,
-.no-photo-message {
-  inset: 0;
-}
-
 .photo-loader {
   z-index: 2;
   background: var(--modal-bg);
@@ -138,9 +122,7 @@
 /* Photo controls */
 
 .photo-controls {
-  position: absolute;
   z-index: 3;
-  inset: 0;
   padding: 0 var(--size-6);
   pointer-events: none;
 }
@@ -194,13 +176,11 @@
 /* Pit navigation */
 
 .pit-footer {
-  flex: 0 0 auto;
   min-height: 76px;
   padding: 0 var(--size-7);
 }
 
 .pit-footer button {
-  gap: var(--size-3);
   padding: var(--size-3);
   border: 0;
   border-radius: var(--radius-md);
