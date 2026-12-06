@@ -1,6 +1,6 @@
 import { pits, STATUS, STATUS_STYLES } from "./data.js";
 import { IMAGE_BASE_URL } from "./config.js";
-import { initMap } from "../../lib/components/map/map.js";
+import "../../lib/components/map/map.js";
 import { initPitModal } from "../../lib/components/modal/modal.js";
 import { createUrlState } from "../../lib/state/url-state.js";
 import {
@@ -72,25 +72,8 @@ function openPitFromUrl() {
   }
 }
 
-const artworkResponse = await fetch("./components/map/plantation-map.svg");
-
-if (!artworkResponse.ok) {
-  throw new Error("Unable to load the plantation map artwork.");
-}
-
-const artworkDocument = new DOMParser().parseFromString(
-  await artworkResponse.text(),
-  "image/svg+xml",
-);
-const artwork = artworkDocument.documentElement;
-
-if (artworkDocument.querySelector("parsererror")) {
-  throw new Error("The plantation map artwork is not valid SVG.");
-}
-
-const { render } = initMap({
-  root: document,
-  artwork,
+const mapComponent = document.querySelector("map-component");
+const { render } = mapComponent.initialize({
   pits,
   statusStyles: STATUS_STYLES,
   onPitSelect: (index) => {

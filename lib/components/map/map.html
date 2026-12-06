@@ -1,24 +1,10 @@
-<div id="map-wrap" class="map-wrap">
-  <!-- @include ../lib/components/zoom-control/zoom-control.html -->
-  <svg
-    id="map"
-    class="map-canvas"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 1 1"
-    preserveAspectRatio="xMidYMid meet"
-    role="group"
-    aria-labelledby="map-title map-description"
-  >
-    <title id="map-title">Interactive map</title>
-    <desc id="map-description">
-      An interactive map with selectable markers. Use the map controls to zoom
-      and drag to pan.
-    </desc>
-    <g id="map-artwork"></g>
-    <g id="pits" class="pit-layer"></g>
-  </svg>
-  <div class="north-indicator" aria-label="North">
-    <span class="north-indicator-arrow text-xl" aria-hidden="true">⬆️</span>
-    <span class="north-indicator-label text-lg">North</span>
+<template id="map-component-template">
+  <div id="map-wrap" class="map-wrap">
+    <zoom-control></zoom-control>
+    <div class="map-viewport"></div>
+    <div class="north-indicator" aria-label="North">
+      <span class="north-indicator-arrow text-xl" aria-hidden="true">⬆️</span>
+      <span class="north-indicator-label text-lg">North</span>
+    </div>
   </div>
-</div>
+</template>
