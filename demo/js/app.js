@@ -1,12 +1,10 @@
 import { pits, STATUS, STATUS_STYLES } from "./data.js";
 import { IMAGE_BASE_URL } from "./config.js";
 import "../../lib/components/map/map.js";
+import "../../lib/components/filter-controls/filter-controls.js";
 import { initPitModal } from "../../lib/components/modal/modal.js";
 import { createUrlState } from "../../lib/state/url-state.js";
-import {
-  initializePitFilters,
-  initializeFilterControls,
-} from "../../lib/components/filters/filters.js";
+import { initializePitFilters } from "../../lib/filters/pit-filters.js";
 
 const { species, applyFilters } = initializePitFilters(pits);
 
@@ -17,9 +15,9 @@ const urlState = createUrlState({
 
 const MODAL_HISTORY_KEY = "pitModal";
 const statuses = Object.values(STATUS).sort();
+const filterControls = document.querySelector("filter-controls");
 
-const filterControls = initializeFilterControls({
-  root: document.querySelector("#filters"),
+filterControls.initialize({
   statuses,
   species,
   onChange: updatePitFilters,
