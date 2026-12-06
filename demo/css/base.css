@@ -44,14 +44,6 @@ select:focus-visible {
   outline-offset: var(--size-0);
 }
 
-/* Pit marker keyboard focus. */
-
-.pit-marker:focus-visible {
-  stroke: #fff;
-  stroke-width: 7px;
-  filter: drop-shadow(0 0 var(--size-0) #000);
-}
-
 /* =========================================================
    ACCESSIBILITY UTILITIES
 ========================================================= */

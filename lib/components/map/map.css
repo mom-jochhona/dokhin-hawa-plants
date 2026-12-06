@@ -40,6 +40,12 @@
   filter: brightness(1.08);
 }
 
+.pit-marker:focus-visible {
+  stroke: #fff;
+  stroke-width: 7px;
+  filter: drop-shadow(0 0 var(--size-0) #000);
+}
+
 .pit-id,
 .pit-name {
   fill: #222;
