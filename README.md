@@ -32,7 +32,7 @@ demo/
     filters.css
     responsive.css
     styles.css
-    tokens.css
+    tokens.css              # Demo-only tokens
   images/
   js/
     app.js
@@ -41,6 +41,9 @@ demo/
   index.template.html
 
 lib/
+  tokens.css               # Shared design tokens
+  style.css                # Public stylesheet entry point
+  utilities.css
   components/
     filter-data/
     map/
@@ -91,7 +94,7 @@ The `demo/` directory contains the application used to demonstrate and validate 
 - `demo/js/app.js`: Application entry point and coordination between modules.
 - `demo/js/data.js`: Source of truth for plantation pit data and plant status definitions.
 - `demo/js/config.js`: Application configuration, including the photograph base URL.
-- `demo/css/`: Demo styles, responsive page-level rules, and the current design-token definitions.
+- `demo/css/`: Demo styles, responsive page-level rules, and demo-only design tokens.
 - `demo/components/`: Application-specific header, footer, and map artwork/styles.
 - `demo/images/`: Images and favicon assets used by the demo.
 
@@ -126,7 +129,7 @@ The styling model separates design values, default styling, and overrides.
 
 ### Design tokens
 
-Design tokens define shared values such as colors, typography, spacing, dimensions, radii, and shadows. Utilities should use these tokens where applicable rather than introducing unrelated values.
+Shared design tokens are defined in `lib/tokens.css` and exposed through the public `lib/style.css` entry point. They cover colors, typography, spacing, dimensions, radii, and shadows used by library components and consumers. Demo-only values remain in `demo/css/tokens.css`. Utilities should use shared tokens where applicable rather than introducing unrelated values.
 
 ### Utility CSS
 
@@ -184,7 +187,7 @@ When markup is repeated, prefer extracting it into a component, template, or par
 
 ### Migration status
 
-The utility-based styling model is being introduced incrementally. Existing component stylesheets remain in place until each component is migrated. Design tokens are currently defined in `demo/css/tokens.css` and are consumed by library styles.
+The utility-based styling model is being introduced incrementally. Existing component stylesheets remain in place until each component is migrated. Shared design tokens and utilities are provided through `lib/style.css`; the demo keeps only its page-specific tokens.
 
 ## Development
 
