@@ -58,8 +58,14 @@ speciesFilter.value = filters.species;
 applyFilters(filters);
 updateVisiblePitCount();
 
+const pitModalElement = document.querySelector("pit-modal");
+const backgroundElements = [...document.body.children].filter(
+  (element) => element !== pitModalElement,
+);
+
 const pitModal = initPitModal({
   root: document,
+  backgroundElements,
   pits,
   imageBaseUrl: IMAGE_BASE_URL,
 
