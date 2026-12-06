@@ -1,4 +1,4 @@
-/* Filter component styles. */
+/* Demo filter group layout. */
 .filters {
   position: fixed;
   z-index: 10;
@@ -8,21 +8,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--size-2);
-}
-
-.filter-control {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--size-1);
-  padding: var(--size-0);
-  border-radius: var(--radius-md);
-  background: #fff;
-  color: var(--text-main);
-  font-size: var(--font-sm);
-}
-
-.filter-control select {
-  color: #172321;
 }
 
 @media (orientation: landscape) and (max-width: 1200px) {
@@ -40,17 +25,5 @@
     align-items: stretch;
     gap: var(--size-2);
     margin: var(--size-2);
-  }
-
-  .filter-control {
-    width: 100%;
-    gap: 0;
-    font-size: 0;
-  }
-
-  .filter-control select {
-    flex: 1;
-    min-width: 0;
-    font-size: var(--font-xs);
   }
 }

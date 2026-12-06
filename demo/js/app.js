@@ -1,7 +1,7 @@
 import { pits, STATUS, STATUS_STYLES } from "./data.js";
 import { IMAGE_BASE_URL } from "./config.js";
 import "../../lib/components/map/map.js";
-import "../../lib/components/filter-controls/filter-controls.js";
+import "../../lib/components/filter-data/filter-data.js";
 import { initPitModal } from "../../lib/components/pit-modal/pit-modal.js";
 import { createUrlState } from "../../lib/state/url-state.js";
 import { initializePitFilters } from "../../lib/filters/pit-filters.js";
@@ -15,13 +15,10 @@ const urlState = createUrlState({
 
 const MODAL_HISTORY_KEY = "pitModal";
 const statuses = Object.values(STATUS).sort();
-const filterControls = document.querySelector("filter-controls");
-
-filterControls.initialize({
-  statuses,
-  species,
-  onChange: updatePitFilters,
-});
+const filtersContainer = document.querySelector(".filters");
+const filterResults = document.querySelector("#filter-results");
+const [statusFilter, speciesFilter] =
+  filtersContainer.querySelectorAll("filter-data");
 
 function getValidFilters(filters) {
   return {
@@ -30,14 +27,34 @@ function getValidFilters(filters) {
   };
 }
 
+let filters = getValidFilters(urlState.getFilters());
+
+statusFilter.initialize({
+  options: [
+    { value: "", label: "All statuses" },
+    ...statuses.map((status) => ({
+      value: status,
+      label: status.charAt(0).toUpperCase() + status.slice(1),
+    })),
+  ],
+  onChange: (value) => updatePitFilters({ status: value }),
+});
+
+speciesFilter.initialize({
+  options: [
+    { value: "", label: "All species" },
+    ...species.map((value) => ({ value, label: value })),
+  ],
+  onChange: (value) => updatePitFilters({ species: value }),
+});
+
 function updateVisiblePitCount() {
   const count = pits.filter((pit) => pit.isVisibleOnMap).length;
-  filterControls.updateResultCount(count);
+  filterResults.textContent = `${count} ${count === 1 ? "pit" : "pits"} shown.`;
 }
 
-const filters = getValidFilters(urlState.getFilters());
-
-filterControls.setValues(filters);
+statusFilter.value = filters.status;
+speciesFilter.value = filters.species;
 applyFilters(filters);
 updateVisiblePitCount();
 
@@ -88,7 +105,9 @@ const { render } = mapComponent.initialize({
   },
 });
 
-function updatePitFilters(filters = filterControls.getValues()) {
+function updatePitFilters(nextFilters) {
+  filters = { ...filters, ...nextFilters };
+
   applyFilters(filters);
   updateVisiblePitCount();
 
@@ -98,9 +117,10 @@ function updatePitFilters(filters = filterControls.getValues()) {
 }
 
 window.addEventListener("popstate", () => {
-  const filters = getValidFilters(urlState.getFilters());
+  filters = getValidFilters(urlState.getFilters());
 
-  filterControls.setValues(filters);
+  statusFilter.value = filters.status;
+  speciesFilter.value = filters.species;
   applyFilters(filters);
   updateVisiblePitCount();
   render();
