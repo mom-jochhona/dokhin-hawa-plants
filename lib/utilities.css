@@ -111,3 +111,8 @@
 .justify-between {
   justify-content: space-between;
 }
+
+/* Preserve the native hidden attribute when display utilities are applied. */
+:where([hidden]) {
+  display: none !important;
+}
