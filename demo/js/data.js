@@ -186,7 +186,7 @@ export const pits = [
     id: "R1-1",
     coordinates: {
       x: 320,
-      y: 542,
+      y: 530,
     },
     photos: ["R1-1_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -205,7 +205,7 @@ export const pits = [
     id: "R1-2",
     coordinates: {
       x: 375,
-      y: 548,
+      y: 532,
     },
     photos: ["R1-2_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -224,7 +224,7 @@ export const pits = [
     id: "R1-3",
     coordinates: {
       x: 431,
-      y: 554,
+      y: 542,
     },
     photos: ["R1-3_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -299,7 +299,7 @@ export const pits = [
   {
     id: "R2-1",
     coordinates: {
-      x: 345,
+      x: 350,
       y: 455,
     },
     photos: ["R2-1_20260826.webp", "R2-1_20261123.webp"],
@@ -356,8 +356,8 @@ export const pits = [
   {
     id: "R2-4",
     coordinates: {
-      x: 508,
-      y: 491,
+      x: 500,
+      y: 484,
     },
     photos: ["R2-4_20260826.webp", "R2-4_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -375,8 +375,8 @@ export const pits = [
   {
     id: "R2-5",
     coordinates: {
-      x: 561,
-      y: 520,
+      x: 558,
+      y: 516,
     },
     photos: ["R2-5_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -397,8 +397,8 @@ export const pits = [
   {
     id: "R2-6",
     coordinates: {
-      x: 610,
-      y: 560,
+      x: 602,
+      y: 556,
     },
     photos: ["R2-6_20260826.webp", "R2-6_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -416,7 +416,7 @@ export const pits = [
   {
     id: "R2-7",
     coordinates: {
-      x: 650,
+      x: 648,
       y: 608,
     },
     photos: ["R2-7_20261123.webp"],
@@ -512,7 +512,7 @@ export const pits = [
     id: "R3-4",
     coordinates: {
       x: 531,
-      y: 410,
+      y: 416,
     },
     photos: ["R3-4_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -533,8 +533,8 @@ export const pits = [
   {
     id: "R3-5",
     coordinates: {
-      x: 589,
-      y: 443,
+      x: 580,
+      y: 440,
     },
     photos: ["R3-5_20260924.webp", "R3-5_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -552,7 +552,7 @@ export const pits = [
   {
     id: "R3-6",
     coordinates: {
-      x: 634,
+      x: 628,
       y: 479,
     },
     photos: ["R3-6_20261123.webp"],
@@ -571,8 +571,8 @@ export const pits = [
   {
     id: "R3-7",
     coordinates: {
-      x: 681,
-      y: 524,
+      x: 676,
+      y: 526,
     },
     photos: ["R3-7_20260826.webp", "R3-7_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -670,7 +670,7 @@ export const pits = [
     id: "R4-2",
     coordinates: {
       x: 442,
-      y: 315,
+      y: 320,
     },
     photos: [],
     status: STATUS.EMPTY,
@@ -685,7 +685,7 @@ export const pits = [
     id: "R4-3",
     coordinates: {
       x: 496,
-      y: 322,
+      y: 330,
     },
     photos: ["R4-3_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -738,7 +738,7 @@ export const pits = [
     id: "R4-6",
     coordinates: {
       x: 653,
-      y: 398,
+      y: 400,
     },
     photos: ["R4-6_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -759,8 +759,8 @@ export const pits = [
   {
     id: "R4-7",
     coordinates: {
-      x: 704,
-      y: 426,
+      x: 700,
+      y: 440,
     },
     photos: ["R4-7_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -778,8 +778,8 @@ export const pits = [
   {
     id: "R4-8",
     coordinates: {
-      x: 755,
-      y: 462,
+      x: 750,
+      y: 490,
     },
     photos: ["R4-8_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -797,8 +797,8 @@ export const pits = [
   {
     id: "R4-9",
     coordinates: {
-      x: 791,
-      y: 525,
+      x: 788,
+      y: 544,
     },
     photos: ["R4-9_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -816,8 +816,8 @@ export const pits = [
   {
     id: "R4-10",
     coordinates: {
-      x: 822,
-      y: 570,
+      x: 826,
+      y: 600,
     },
     photos: ["R4-10_20260826.webp", "R4-10_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -835,8 +835,8 @@ export const pits = [
   {
     id: "R4-11",
     coordinates: {
-      x: 851,
-      y: 626,
+      x: 856,
+      y: 656,
     },
     photos: [
       "R4-11_20260826.webp",
@@ -858,8 +858,8 @@ export const pits = [
   {
     id: "R4-12",
     coordinates: {
-      x: 872,
-      y: 682,
+      x: 874,
+      y: 716,
     },
     photos: ["R4-12_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -877,8 +877,8 @@ export const pits = [
   {
     id: "R5-1",
     coordinates: {
-      x: 394,
-      y: 250,
+      x: 406,
+      y: 242,
     },
     photos: ["R5-1_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -956,7 +956,7 @@ export const pits = [
     id: "R5-5",
     coordinates: {
       x: 623,
-      y: 290,
+      y: 294,
     },
     photos: ["R5-5_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -978,7 +978,7 @@ export const pits = [
     id: "R5-6",
     coordinates: {
       x: 677,
-      y: 313,
+      y: 324,
     },
     photos: [],
     status: STATUS.EMPTY,
@@ -995,8 +995,8 @@ export const pits = [
   {
     id: "R5-7",
     coordinates: {
-      x: 727,
-      y: 350,
+      x: 728,
+      y: 364,
     },
     photos: ["R5-7_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1017,8 +1017,8 @@ export const pits = [
   {
     id: "R5-8",
     coordinates: {
-      x: 776,
-      y: 392,
+      x: 780,
+      y: 410,
     },
     photos: ["R5-8_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1039,8 +1039,8 @@ export const pits = [
   {
     id: "R5-9",
     coordinates: {
-      x: 822,
-      y: 427,
+      x: 820,
+      y: 460,
     },
     photos: ["R5-9_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1061,8 +1061,8 @@ export const pits = [
   {
     id: "R5-10",
     coordinates: {
-      x: 853,
-      y: 486,
+      x: 856,
+      y: 510,
     },
     photos: ["R5-10_20260924.webp", "R5-10_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1080,8 +1080,8 @@ export const pits = [
   {
     id: "R5-11",
     coordinates: {
-      x: 888,
-      y: 547,
+      x: 896,
+      y: 570,
     },
     photos: ["R5-11_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1099,8 +1099,8 @@ export const pits = [
   {
     id: "R5-12",
     coordinates: {
-      x: 913,
-      y: 609,
+      x: 926,
+      y: 626,
     },
     photos: ["R5-12_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1118,8 +1118,8 @@ export const pits = [
   {
     id: "R5-13",
     coordinates: {
-      x: 944,
-      y: 675,
+      x: 950,
+      y: 680,
     },
     photos: ["R5-13_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1137,8 +1137,8 @@ export const pits = [
   {
     id: "R5-14",
     coordinates: {
-      x: 959,
-      y: 749,
+      x: 964,
+      y: 748,
     },
     photos: ["R5-14_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1156,8 +1156,8 @@ export const pits = [
   {
     id: "R6-1",
     coordinates: {
-      x: 414,
-      y: 174,
+      x: 410,
+      y: 170,
     },
     photos: ["R6-1_20260826.webp", "R6-1_20260924.webp", "R6-1_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1199,8 +1199,8 @@ export const pits = [
   {
     id: "R6-3",
     coordinates: {
-      x: 525,
-      y: 190,
+      x: 530,
+      y: 186,
     },
     photos: ["R6-3_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1261,8 +1261,8 @@ export const pits = [
   {
     id: "R6-6",
     coordinates: {
-      x: 690,
-      y: 235,
+      x: 700,
+      y: 250,
     },
     photos: ["R6-6_20260826.webp", "R6-6_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1283,8 +1283,8 @@ export const pits = [
   {
     id: "R6-7",
     coordinates: {
-      x: 745,
-      y: 267,
+      x: 760,
+      y: 284,
     },
     photos: ["R6-7_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1305,8 +1305,8 @@ export const pits = [
   {
     id: "R6-8",
     coordinates: {
-      x: 795,
-      y: 307,
+      x: 810,
+      y: 328,
     },
     photos: [],
     status: STATUS.EMPTY,
@@ -1323,8 +1323,8 @@ export const pits = [
   {
     id: "R6-9",
     coordinates: {
-      x: 843,
-      y: 346,
+      x: 856,
+      y: 380,
     },
     photos: ["R6-9_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1346,7 +1346,7 @@ export const pits = [
     id: "R6-10",
     coordinates: {
       x: 890,
-      y: 402,
+      y: 430,
     },
     photos: ["R6-10_20260924.webp", "R6-10_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1365,7 +1365,7 @@ export const pits = [
     id: "R6-11",
     coordinates: {
       x: 930,
-      y: 456,
+      y: 480,
     },
     photos: ["R6-11_20260826.webp", "R6-11_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1383,8 +1383,8 @@ export const pits = [
   {
     id: "R6-12",
     coordinates: {
-      x: 955,
-      y: 514,
+      x: 970,
+      y: 536,
     },
     photos: ["R6-12_20260924.webp", "R6-12_20261123.webp"],
     status: STATUS.WEAK,
@@ -1407,8 +1407,8 @@ export const pits = [
   {
     id: "R6-13",
     coordinates: {
-      x: 976,
-      y: 574,
+      x: 1000,
+      y: 590,
     },
     photos: ["R6-13_20260826.webp", "R6-13_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1426,8 +1426,8 @@ export const pits = [
   {
     id: "R6-14",
     coordinates: {
-      x: 997,
-      y: 636,
+      x: 1026,
+      y: 656,
     },
     photos: [
       "R6-14_20260826.webp",
@@ -1449,8 +1449,8 @@ export const pits = [
   {
     id: "R6-15",
     coordinates: {
-      x: 1018,
-      y: 697,
+      x: 1046,
+      y: 720,
     },
     photos: ["R6-15_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1471,8 +1471,8 @@ export const pits = [
   {
     id: "R6-16",
     coordinates: {
-      x: 1038,
-      y: 774,
+      x: 1056,
+      y: 780,
     },
     photos: ["R6-16_20260924.webp", "R6-16_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1490,8 +1490,8 @@ export const pits = [
   {
     id: "R7-1",
     coordinates: {
-      x: 428,
-      y: 107,
+      x: 430,
+      y: 100,
     },
     photos: ["R7-1_20260826.webp", "R7-1_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1510,7 +1510,7 @@ export const pits = [
     id: "R7-2",
     coordinates: {
       x: 480,
-      y: 118,
+      y: 110,
     },
     photos: ["R7-2_20260826.webp", "R7-2_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1547,8 +1547,8 @@ export const pits = [
   {
     id: "R7-4",
     coordinates: {
-      x: 600,
-      y: 134,
+      x: 598,
+      y: 136,
     },
     photos: ["R7-4_20260826.webp", "R7-4_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1585,7 +1585,7 @@ export const pits = [
   {
     id: "R7-6",
     coordinates: {
-      x: 714,
+      x: 718,
       y: 181,
     },
     photos: ["R7-6_20260826.webp", "R7-6_20261123.webp"],
@@ -1604,8 +1604,8 @@ export const pits = [
   {
     id: "R7-7",
     coordinates: {
-      x: 774,
-      y: 209,
+      x: 762,
+      y: 200,
     },
     photos: ["R7-7_20260826.webp", "R7-7_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1623,8 +1623,8 @@ export const pits = [
   {
     id: "R7-8",
     coordinates: {
-      x: 820,
-      y: 240,
+      x: 806,
+      y: 232,
     },
     photos: ["R7-8_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1642,8 +1642,8 @@ export const pits = [
   {
     id: "R7-9",
     coordinates: {
-      x: 863,
-      y: 274,
+      x: 840,
+      y: 254,
     },
     photos: ["R7-9_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1664,8 +1664,8 @@ export const pits = [
   {
     id: "R7-10",
     coordinates: {
-      x: 901,
-      y: 315,
+      x: 894,
+      y: 314,
     },
     photos: ["R7-10_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1683,8 +1683,8 @@ export const pits = [
   {
     id: "R7-11",
     coordinates: {
-      x: 941,
-      y: 365,
+      x: 940,
+      y: 380,
     },
     photos: ["R7-11_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1746,8 +1746,8 @@ export const pits = [
   {
     id: "R7-14",
     coordinates: {
-      x: 1062,
-      y: 590,
+      x: 1040,
+      y: 510,
     },
     photos: ["R7-14_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1765,8 +1765,8 @@ export const pits = [
   {
     id: "R7-15",
     coordinates: {
-      x: 1035,
-      y: 525,
+      x: 1076,
+      y: 576,
     },
     photos: ["R7-15_20260924.webp", "R7-15_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1787,8 +1787,8 @@ export const pits = [
   {
     id: "R7-16",
     coordinates: {
-      x: 1085,
-      y: 659,
+      x: 1100,
+      y: 650,
     },
     photos: ["R7-16_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1806,8 +1806,8 @@ export const pits = [
   {
     id: "R7-17",
     coordinates: {
-      x: 1106,
-      y: 719,
+      x: 1114,
+      y: 708,
     },
     photos: ["R7-17_20260826.webp", "R7-17_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1825,8 +1825,8 @@ export const pits = [
   {
     id: "R7-18",
     coordinates: {
-      x: 1126,
-      y: 777,
+      x: 1128,
+      y: 770,
     },
     photos: ["R7-18_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1863,8 +1863,8 @@ export const pits = [
   {
     id: "R8-1",
     coordinates: {
-      x: 955,
-      y: 283,
+      x: 870,
+      y: 236,
     },
     photos: ["R8-1_20260826.webp", "R8-1_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1882,8 +1882,8 @@ export const pits = [
   {
     id: "R8-2",
     coordinates: {
-      x: 995,
-      y: 315,
+      x: 920,
+      y: 268,
     },
     photos: [],
     status: STATUS.EMPTY,
@@ -1897,8 +1897,8 @@ export const pits = [
   {
     id: "R8-3",
     coordinates: {
-      x: 1029,
-      y: 366,
+      x: 950,
+      y: 320,
     },
     photos: ["R8-3_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1919,8 +1919,8 @@ export const pits = [
   {
     id: "R8-4",
     coordinates: {
-      x: 1063,
-      y: 402,
+      x: 990,
+      y: 360,
     },
     photos: ["R8-4_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1938,8 +1938,8 @@ export const pits = [
   {
     id: "R8-5",
     coordinates: {
-      x: 1089,
-      y: 460,
+      x: 1040,
+      y: 400,
     },
     photos: ["R8-5_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1957,8 +1957,8 @@ export const pits = [
   {
     id: "R8-6",
     coordinates: {
-      x: 1111,
-      y: 510,
+      x: 1078,
+      y: 444,
     },
     photos: ["R8-6_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1979,8 +1979,8 @@ export const pits = [
   {
     id: "R8-7",
     coordinates: {
-      x: 1134,
-      y: 562,
+      x: 1116,
+      y: 510,
     },
     photos: ["R8-7_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -1998,8 +1998,8 @@ export const pits = [
   {
     id: "R8-8",
     coordinates: {
-      x: 1155,
-      y: 609,
+      x: 1146,
+      y: 576,
     },
     photos: ["R8-8_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2020,8 +2020,8 @@ export const pits = [
   {
     id: "R8-9",
     coordinates: {
-      x: 1172,
-      y: 665,
+      x: 1168,
+      y: 638,
     },
     photos: ["R8-9_20260924.webp", "R8-9_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2040,7 +2040,7 @@ export const pits = [
     id: "R8-10",
     coordinates: {
       x: 1190,
-      y: 728,
+      y: 710,
     },
     photos: ["R8-10_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2058,8 +2058,8 @@ export const pits = [
   {
     id: "R8-11",
     coordinates: {
-      x: 1205,
-      y: 787,
+      x: 1210,
+      y: 770,
     },
     photos: ["R8-11_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2077,8 +2077,8 @@ export const pits = [
   {
     id: "R8-12",
     coordinates: {
-      x: 1218,
-      y: 834,
+      x: 1220,
+      y: 820,
     },
     photos: ["R8-12_20260826.webp", "R8-12_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2115,8 +2115,8 @@ export const pits = [
   {
     id: "R9-1",
     coordinates: {
-      x: 1071,
-      y: 316,
+      x: 970,
+      y: 270,
     },
     photos: ["R9-1_20260826.webp", "R9-1_20260924.webp", "R9-1_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2134,8 +2134,8 @@ export const pits = [
   {
     id: "R9-2",
     coordinates: {
-      x: 1106,
-      y: 362,
+      x: 1014,
+      y: 304,
     },
     photos: ["R9-2_20260826.webp", "R9-2_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2153,8 +2153,8 @@ export const pits = [
   {
     id: "R9-3",
     coordinates: {
-      x: 1137,
-      y: 414,
+       x: 1066,
+      y: 344,
     },
     photos: ["R9-3_20260826.webp", "R9-3_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2172,8 +2172,8 @@ export const pits = [
   {
     id: "R9-4",
     coordinates: {
-      x: 1162,
-      y: 474,
+      x: 1110,
+      y: 390,
     },
     photos: ["R9-4_20261123.webp"],
     status: STATUS.WEAK,
@@ -2196,8 +2196,8 @@ export const pits = [
   {
     id: "R9-5",
     coordinates: {
-      x: 1190,
-      y: 531,
+      x: 1156,
+      y: 446,
     },
     photos: ["R9-5_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2215,8 +2215,8 @@ export const pits = [
   {
     id: "R9-6",
     coordinates: {
-      x: 1216,
-      y: 583,
+      x: 1190,
+      y: 516,
     },
     photos: ["R9-6_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2234,8 +2234,8 @@ export const pits = [
   {
     id: "R9-7",
     coordinates: {
-      x: 1237,
-      y: 638,
+      x: 1210,
+      y: 580,
     },
     photos: ["R9-7_20260924.webp", "R9-7_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2253,8 +2253,8 @@ export const pits = [
   {
     id: "R9-8",
     coordinates: {
-      x: 1259,
-      y: 689,
+      x: 1246,
+      y: 666,
     },
     photos: ["R9-8_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2272,8 +2272,8 @@ export const pits = [
   {
     id: "R9-9",
     coordinates: {
-      x: 1274,
-      y: 749,
+      x: 1266,
+      y: 726,
     },
     photos: ["R9-9_20260826.webp", "R9-9_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2291,8 +2291,8 @@ export const pits = [
   {
     id: "R9-10",
     coordinates: {
-      x: 1289,
-      y: 801,
+      x: 1280,
+      y: 790,
     },
     photos: ["R9-10_20260826.webp", "R9-10_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2348,8 +2348,8 @@ export const pits = [
   {
     id: "R10-1",
     coordinates: {
-      x: 1163,
-      y: 348,
+      x: 1114,
+      y: 324,
     },
     photos: ["R10-1_20260826.webp", "R10-1_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2367,8 +2367,8 @@ export const pits = [
   {
     id: "R10-2",
     coordinates: {
-      x: 1188,
-      y: 395,
+      x: 1144,
+      y: 354,
     },
     photos: [
       "R10-2_20260826.webp",
@@ -2390,8 +2390,8 @@ export const pits = [
   {
     id: "R10-3",
     coordinates: {
-      x: 1218,
-      y: 443,
+      x: 1190,
+      y: 390,
     },
     photos: ["R10-3_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2409,8 +2409,8 @@ export const pits = [
   {
     id: "R10-4",
     coordinates: {
-      x: 1243,
-      y: 483,
+      x: 1230,
+      y: 450,
     },
     photos: ["R10-4_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2428,8 +2428,8 @@ export const pits = [
   {
     id: "R10-5",
     coordinates: {
-      x: 1268,
-      y: 546,
+      x: 1260,
+      y: 510,
     },
     photos: ["R10-5_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2447,8 +2447,8 @@ export const pits = [
   {
     id: "R10-6",
     coordinates: {
-      x: 1296,
-      y: 603,
+      x: 1280,
+      y: 550,
     },
     photos: ["R10-6_20260924.webp", "R10-6_20261123.webp"],
     status: STATUS.WEAK,
@@ -2471,8 +2471,8 @@ export const pits = [
   {
     id: "R10-7",
     coordinates: {
-      x: 1317,
-      y: 670,
+      x: 1306,
+      y: 616,
     },
     photos: ["R10-7_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2490,8 +2490,8 @@ export const pits = [
   {
     id: "R10-8",
     coordinates: {
-      x: 1333,
-      y: 716,
+      x: 1320,
+      y: 680,
     },
     photos: ["R10-8_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2509,8 +2509,8 @@ export const pits = [
   {
     id: "R10-9",
     coordinates: {
-      x: 1346,
-      y: 767,
+      x: 1340,
+      y: 740,
     },
     photos: ["R10-9_20260924.webp", "R10-9_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2528,8 +2528,8 @@ export const pits = [
   {
     id: "R10-10",
     coordinates: {
-      x: 1361,
-      y: 823,
+      x: 1350,
+      y: 800,
     },
     photos: ["R10-10_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2566,8 +2566,8 @@ export const pits = [
   {
     id: "R11-2",
     coordinates: {
-      x: 1279,
-      y: 439,
+      x: 1274,
+      y: 418,
     },
     photos: [
       "R11-2_20260826.webp",
@@ -2589,8 +2589,8 @@ export const pits = [
   {
     id: "R11-3",
     coordinates: {
-      x: 1311,
-      y: 502,
+      x: 1300,
+      y: 460,
     },
     photos: ["R11-3_20260826.webp", "R11-3_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2608,8 +2608,8 @@ export const pits = [
   {
     id: "R11-4",
     coordinates: {
-      x: 1336,
-      y: 566,
+      x: 1326,
+      y: 508,
     },
     photos: ["R11-4_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2627,8 +2627,8 @@ export const pits = [
   {
     id: "R11-5",
     coordinates: {
-      x: 1362,
-      y: 622,
+      x: 1354,
+      y: 574,
     },
     photos: ["R11-5_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2649,8 +2649,8 @@ export const pits = [
   {
     id: "R11-6",
     coordinates: {
-      x: 1380,
-      y: 670,
+      x: 1366,
+      y: 646,
     },
     photos: ["R11-6_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2706,8 +2706,8 @@ export const pits = [
   {
     id: "R12-3",
     coordinates: {
-      x: 1394,
-      y: 535,
+      x: 1400,
+      y: 534,
     },
     photos: ["R12-3_20260924.webp", "R12-3_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2725,8 +2725,8 @@ export const pits = [
   {
     id: "R13-1",
     coordinates: {
-      x: 1425,
-      y: 456,
+      x: 1430,
+      y: 450,
     },
     photos: ["R13-1_20260826.webp", "R13-1_20261123.webp"],
     status: STATUS.HEALTHY,
@@ -2782,8 +2782,8 @@ export const pits = [
   {
     id: "WILD1-3",
     coordinates: {
-      x: 1409,
-      y: 765,
+      x: 1386,
+      y: 746,
     },
     photos: ["WILD1-3_20261123.webp"],
     status: STATUS.HEALTHY,
