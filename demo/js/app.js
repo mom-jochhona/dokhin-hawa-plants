@@ -5,6 +5,7 @@ import "../../lib/components/filter-data/filter-data.js";
 import { initPitModal } from "../../lib/components/pit-modal/pit-modal.js";
 import { createUrlState } from "../../lib/state/url-state.js";
 import { initializePitFilters } from "../../lib/filters/pit-filters.js";
+import { initializeFilterPanel } from "./filter-panel.js";
 
 const { species, applyFilters } = initializePitFilters(pits);
 
@@ -25,40 +26,13 @@ const filterResults = document.querySelector("#filter-results");
 const [statusFilter, speciesFilter] =
   filtersPanel.querySelectorAll("filter-data");
 
-function setFiltersExpanded(expanded) {
-  filtersContainer.classList.toggle("is-expanded", expanded);
-  filterToggle.setAttribute("aria-expanded", String(expanded));
-  filterToggle.setAttribute(
-    "aria-label",
-    expanded ? "Close filters" : "Open filters",
-  );
-  filterMenuIcon.hidden = expanded;
-  filterCloseIcon.hidden = !expanded;
-  filtersPanel.setAttribute("aria-hidden", String(!expanded));
-  filtersPanel.inert = !expanded;
-}
-
-filterToggle.addEventListener("click", () => {
-  const isExpanded = filterToggle.getAttribute("aria-expanded") === "true";
-
-  setFiltersExpanded(!isExpanded);
-});
-
-document.addEventListener("pointerdown", (event) => {
-  const isExpanded = filterToggle.getAttribute("aria-expanded") === "true";
-
-  if (isExpanded && !filtersContainer.contains(event.target)) {
-    setFiltersExpanded(false);
-  }
-});
-
-document.addEventListener("keydown", (event) => {
-  const isExpanded = filterToggle.getAttribute("aria-expanded") === "true";
-
-  if (event.key === "Escape" && isExpanded) {
-    setFiltersExpanded(false);
-    filterToggle.focus();
-  }
+initializeFilterPanel({
+  document,
+  filtersContainer,
+  filterToggle,
+  filterMenuIcon,
+  filterCloseIcon,
+  filtersPanel,
 });
 
 function getValidFilters(filters) {
