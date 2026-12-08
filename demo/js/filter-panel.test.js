@@ -46,7 +46,7 @@ class ElementMock extends EventTargetMock {
   }
 
   contains(element) {
-    return this.children.has(element);
+    return element === this || this.children.has(element);
   }
 
   focus() {
@@ -54,7 +54,7 @@ class ElementMock extends EventTargetMock {
   }
 }
 
-function createFilterPanel() {
+function createFilterPanel(initiallyExpanded = false) {
   const document = new EventTargetMock();
   const filtersContainer = new ElementMock();
   const filterToggle = new ElementMock();
@@ -62,16 +62,16 @@ function createFilterPanel() {
   const filterCloseIcon = new ElementMock();
   const filtersPanel = new ElementMock();
 
-  filterToggle.setAttribute("aria-expanded", "false");
+  filterToggle.setAttribute("aria-expanded", String(initiallyExpanded));
 
-  const setExpanded = initializeFilterPanel({
+  initializeFilterPanel({
     document,
     filtersContainer,
     filterToggle,
     filterMenuIcon,
     filterCloseIcon,
     filtersPanel,
-  }).setExpanded;
+  });
 
   return {
     document,
@@ -80,7 +80,6 @@ function createFilterPanel() {
     filterMenuIcon,
     filterCloseIcon,
     filtersPanel,
-    setExpanded,
   };
 }
 
@@ -117,10 +116,10 @@ test("toggles the panel and synchronizes its visual and accessibility state", ()
 });
 
 test("closes the expanded panel on an outside pointerdown but not an inside one", () => {
-  const panel = createFilterPanel();
+  const panel = createFilterPanel(true);
   const insideElement = new ElementMock();
   panel.filtersContainer.children.add(insideElement);
-  panel.setExpanded(true);
+  panel.filterToggle.dispatch("click");
 
   panel.document.dispatch("pointerdown", { target: insideElement });
 

@@ -44,5 +44,4 @@ export function initializeFilterPanel({
 
   setExpanded(filterToggle.getAttribute("aria-expanded") === "true");
 
-  return { setExpanded };
 }
