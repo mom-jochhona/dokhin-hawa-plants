@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { initializeApp } from "./app.js";
 import { STATUS, STATUS_STYLES } from "./data.js";
-import { initializePitFilters } from "../../lib/filters/pit-filters.js";
+import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
 
 class EventTargetMock {
   listeners = new Map();
@@ -41,6 +41,10 @@ class FilterMock {
     this.configuration = configuration;
   }
 
+  setOptions(options) {
+    this.configuration.options = options;
+  }
+
   set value(value) {
     this.selectedValue = value;
   }
@@ -55,7 +59,7 @@ class FilterMock {
 }
 
 function createApp({
-  initialFilters = { status: "", species: "" },
+  initialFilters = { status: "", name: "" },
   initialPitId = null,
   pitData = [
     {
@@ -84,8 +88,8 @@ function createApp({
   const activeFilterCount = new ElementMock();
   const filterResults = new ElementMock();
   const statusFilter = new FilterMock();
-  const speciesFilter = new FilterMock();
-  filtersPanel.querySelectorAll = () => [statusFilter, speciesFilter];
+  const nameFilter = new FilterMock();
+  filtersPanel.querySelectorAll = () => [statusFilter, nameFilter];
 
   const pitModalElement = new ElementMock();
   const mapComponent = new ElementMock();
@@ -128,24 +132,26 @@ function createApp({
     replacedPitIds: [],
     clearedPitIds: 0,
     replacedFilters: [],
-    getFilters() {
+    getParams() {
       return this.filters;
     },
-    getPitId() {
-      return this.pitId;
+    getParam(name) {
+      return name === "pitId" ? this.pitId : null;
     },
-    pushPitId(id, state) {
-      this.pitId = id;
-      this.pushedPitIds.push({ id, state });
+    setParam(name, value, options = {}) {
+      if (name === "pitId") {
+        if (options.method === "pushState") {
+          this.pitId = value;
+          this.pushedPitIds.push({ id: value, state: options.state });
+        } else if (value) {
+          this.replacedPitIds.push(value);
+        } else {
+          this.clearedPitIds += 1;
+          this.pitId = null;
+        }
+      }
     },
-    replacePitId(id) {
-      this.replacedPitIds.push(id);
-    },
-    clearPitId() {
-      this.clearedPitIds += 1;
-      this.pitId = null;
-    },
-    replaceFilters(filters) {
+    replaceParams(filters) {
       this.replacedFilters.push({ ...filters });
       this.filters = { ...filters };
     },
@@ -173,10 +179,10 @@ function createApp({
     root,
     windowRef,
     pitData,
-    status: STATUS,
     statusStyles: STATUS_STYLES,
     imageBaseUrl: "https://images.example.test",
-    initializePitFiltersFn: initializePitFilters,
+    initializePitFilteringFn: initializePitFiltering,
+    getFiltersFn: getFilters,
     createUrlStateFn: () => urlState,
     initializeFilterPanelFn: (options) =>
       Object.assign(panelInitialization, options),
@@ -189,7 +195,7 @@ function createApp({
   return {
     pitData,
     statusFilter,
-    speciesFilter,
+    nameFilter,
     activeFilterCount,
     filterResults,
     mapComponent,
@@ -205,12 +211,12 @@ function createApp({
 
 test("initializes filters, counts, map, modal, and filter panel from URL state", () => {
   const app = createApp({
-    initialFilters: { status: STATUS.HEALTHY, species: "Neem" },
+    initialFilters: { status: STATUS.HEALTHY, name: "Neem" },
     initialPitId: "pit-1",
   });
 
   assert.equal(app.statusFilter.value, STATUS.HEALTHY);
-  assert.equal(app.speciesFilter.value, "Neem");
+  assert.equal(app.nameFilter.value, "Neem");
   assert.equal(app.filterResults.textContent, "1 pit shown.");
   assert.equal(app.activeFilterCount.textContent, 2);
   assert.equal(app.activeFilterCount.hidden, false);
@@ -225,18 +231,18 @@ test("initializes filters, counts, map, modal, and filter panel from URL state",
   assert.equal(app.panelInitialization.filtersContainer, app.filtersContainer);
   assert.equal(app.statusFilter.configuration.options[0].label, "All statuses");
   assert.deepEqual(
-    app.speciesFilter.configuration.options.map(({ value }) => value),
+    app.nameFilter.configuration.options.map(({ value }) => value),
     ["", "Mango", "Neem"],
   );
 });
 
 test("ignores invalid URL filters and initializes with all pits visible", () => {
   const app = createApp({
-    initialFilters: { status: "unknown", species: "Unknown plant" },
+    initialFilters: { status: "unknown", name: "Unknown plant" },
   });
 
   assert.equal(app.statusFilter.value, "");
-  assert.equal(app.speciesFilter.value, "");
+  assert.equal(app.nameFilter.value, "");
   assert.equal(app.filterResults.textContent, "3 pits shown.");
   assert.equal(app.activeFilterCount.hidden, true);
 });
@@ -247,7 +253,7 @@ test("applies filter changes, updates counts and URL state, and rerenders the ma
   app.statusFilter.change(STATUS.WEAK);
 
   assert.deepEqual(app.urlState.replacedFilters, [
-    { status: STATUS.WEAK, species: "" },
+    { status: STATUS.WEAK, name: "" },
   ]);
   assert.equal(app.filterResults.textContent, "1 pit shown.");
   assert.equal(app.activeFilterCount.textContent, 1);
@@ -280,7 +286,7 @@ test("ignores map selections that do not resolve to a pit", () => {
 test("handles popstate by restoring filters and opening the matching visible pit", () => {
   const app = createApp();
 
-  app.urlState.filters = { status: STATUS.WEAK, species: "" };
+  app.urlState.filters = { status: STATUS.WEAK, name: "" };
   app.urlState.pitId = "pit-2";
   app.windowRef.dispatch("popstate");
 
@@ -302,9 +308,46 @@ test("closes the modal and restores focus when popstate has no pit ID", () => {
 
 test("does not open a pit from the URL when it is hidden by the active filters", () => {
   const app = createApp({
-    initialFilters: { status: STATUS.HEALTHY, species: "Mango" },
+    initialFilters: { status: STATUS.HEALTHY, name: "Mango" },
     initialPitId: "pit-1",
   });
 
   assert.deepEqual(app.modal.opened, []);
+});
+
+test("updates each filter's options from the other active filter", () => {
+  const app = createApp();
+
+  app.statusFilter.change(STATUS.HEALTHY);
+
+  assert.deepEqual(
+    app.nameFilter.configuration.options.map(({ value }) => value),
+    ["", "Mango", "Neem"],
+  );
+
+  app.nameFilter.change("Neem");
+
+  assert.deepEqual(
+    app.statusFilter.configuration.options.map(({ value }) => value),
+    ["", STATUS.HEALTHY, STATUS.WEAK],
+  );
+  assert.deepEqual(
+    app.nameFilter.configuration.options.map(({ value }) => value),
+    ["", "Mango", "Neem"],
+  );
+  assert.equal(app.statusFilter.value, STATUS.HEALTHY);
+  assert.equal(app.nameFilter.value, "Neem");
+});
+
+test("refreshes dependent options when filters are restored from browser history", () => {
+  const app = createApp();
+
+  app.urlState.filters = { status: STATUS.WEAK, name: "" };
+  app.windowRef.dispatch("popstate");
+
+  assert.deepEqual(
+    app.nameFilter.configuration.options.map(({ value }) => value),
+    ["", "Neem"],
+  );
+  assert.equal(app.statusFilter.value, STATUS.WEAK);
 });
