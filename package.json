@@ -7,7 +7,7 @@
     "format": "prettier --write \"**/*.{js,mjs,json,css,html,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{js,mjs,json,css,html,yml,yaml}\"",
     "test": "npm run lint && npm run format:check && node --test",
-    "test:coverage": "c8 --all --include=\"lib/**/*.js\" --exclude=\"**/*.test.js\" --reporter=text --reporter=html node --test",
+    "test:coverage": "c8 --all --include=\"lib/**/*.js\" --include=\"scripts/**/*.{js,mjs}\" --include=\"demo/**/*.js\" --exclude=\"**/*.test.js\" --reporter=text --reporter=html node --test",
     "build:demo": "node scripts/build-demo.mjs",
     "validate:data": "node scripts/validate-data.mjs",
     "dev:build": "chokidar 'demo/**/*' 'lib/**/*' 'scripts/assemble-html.mjs' 'scripts/build-demo.mjs' -c 'node scripts/dev-build.mjs'",
