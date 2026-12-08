@@ -119,8 +119,6 @@ test("closes the expanded panel on an outside pointerdown but not an inside one"
   const panel = createFilterPanel(true);
   const insideElement = new ElementMock();
   panel.filtersContainer.children.add(insideElement);
-  panel.filterToggle.dispatch("click");
-
   panel.document.dispatch("pointerdown", { target: insideElement });
 
   assert.equal(panel.filterToggle.getAttribute("aria-expanded"), "true");
@@ -132,8 +130,7 @@ test("closes the expanded panel on an outside pointerdown but not an inside one"
 });
 
 test("closes on Escape and restores focus to the toggle", () => {
-  const panel = createFilterPanel();
-  panel.setExpanded(true);
+  const panel = createFilterPanel(true);
 
   panel.document.dispatch("keydown", { key: "Escape" });
 
