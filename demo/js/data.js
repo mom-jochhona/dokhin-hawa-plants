@@ -2153,7 +2153,7 @@ export const pits = [
   {
     id: "R9-3",
     coordinates: {
-       x: 1066,
+      x: 1066,
       y: 344,
     },
     photos: ["R9-3_20260826.webp", "R9-3_20261123.webp"],
