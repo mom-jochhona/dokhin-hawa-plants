@@ -35,8 +35,9 @@ export function initializeApp({
   const filterCloseIcon = filterToggle.querySelector(".filters-close-icon");
   const filtersPanel = root.querySelector("#filters-panel");
   const activeFilterCount = root.querySelector("#active-filter-count");
+  const clearFiltersButton = root.querySelector("#clear-filters");
   const filterResults = root.querySelector("#filter-results");
-  const [statusFilter, nameFilter] =
+  const [statusFilter, nameFilter, typeFilter] =
     filtersPanel.querySelectorAll("filter-data");
 
   initializeFilterPanelFn({
@@ -54,10 +55,11 @@ export function initializeApp({
         ? filters.status
         : "",
       name: allFilters.names.includes(filters.name) ? filters.name : "",
+      type: allFilters.types.includes(filters.type) ? filters.type : "",
     };
   }
 
-  let filters = getValidFilters(urlState.getParams(["status", "name"]));
+  let filters = getValidFilters(urlState.getParams(["status", "name", "type"]));
 
   statusFilter.initialize({
     options: [],
@@ -69,8 +71,13 @@ export function initializeApp({
     onChange: (value) => handleFilterChange({ name: value }),
   });
 
+  typeFilter.initialize({
+    options: [],
+    onChange: (value) => handleFilterChange({ type: value }),
+  });
+
   function updateFilterOptions() {
-    const { statuses, names } = getFiltersFn(pitData, filters);
+    const { statuses, names, types } = getFiltersFn(pitData, filters);
 
     statusFilter.setOptions([
       { value: "", label: "All statuses" },
@@ -83,9 +90,14 @@ export function initializeApp({
       { value: "", label: "All names" },
       ...names.map((value) => ({ value, label: value })),
     ]);
+    typeFilter.setOptions([
+      { value: "", label: "All types" },
+      ...types.map((value) => ({ value, label: value })),
+    ]);
 
     statusFilter.value = filters.status;
     nameFilter.value = filters.name;
+    typeFilter.value = filters.type;
   }
 
   function updateVisiblePitCount() {
@@ -98,6 +110,7 @@ export function initializeApp({
 
     activeFilterCount.textContent = count;
     activeFilterCount.hidden = count === 0;
+    clearFiltersButton.hidden = count === 0;
   }
 
   updateFilterOptions();
@@ -176,8 +189,12 @@ export function initializeApp({
     render();
   }
 
+  clearFiltersButton.addEventListener("click", () => {
+    handleFilterChange({ status: "", name: "", type: "" });
+  });
+
   windowRef.addEventListener("popstate", () => {
-    filters = getValidFilters(urlState.getParams(["status", "name"]));
+    filters = getValidFilters(urlState.getParams(["status", "name", "type"]));
 
     updateFilterOptions();
     applyFilters(filters);

@@ -3,24 +3,31 @@ export function initializePitFiltering(pits) {
     pit.isVisibleOnMap = true;
   });
 
-  function applyFilters({ status = "", name = "" } = {}) {
+  function applyFilters({ status = "", name = "", type = "" } = {}) {
     pits.forEach((pit) => {
       const matchesStatus = !status || pit.status === status;
       const matchesName = !name || pit.name?.common === name;
+      const matchesType = !type || pit.type === type;
 
-      pit.isVisibleOnMap = matchesStatus && matchesName;
+      pit.isVisibleOnMap = matchesStatus && matchesName && matchesType;
     });
   }
 
   return applyFilters;
 }
 
-export function getFilters(pits, { status = "", name = "" } = {}) {
+export function getFilters(pits, { status = "", name = "", type = "" } = {}) {
   const matchingPitsForStatuses = pits.filter(
-    (pit) => !name || pit.name?.common === name,
+    (pit) =>
+      (!name || pit.name?.common === name) && (!type || pit.type === type),
   );
   const matchingPitsForNames = pits.filter(
-    (pit) => !status || pit.status === status,
+    (pit) => (!status || pit.status === status) && (!type || pit.type === type),
+  );
+  const matchingPitsForTypes = pits.filter(
+    (pit) =>
+      (!status || pit.status === status) &&
+      (!name || pit.name?.common === name),
   );
 
   const statuses = [
@@ -35,5 +42,9 @@ export function getFilters(pits, { status = "", name = "" } = {}) {
     ),
   ].sort((a, b) => a.localeCompare(b));
 
-  return { statuses, names };
+  const types = [
+    ...new Set(matchingPitsForTypes.map((pit) => pit.type).filter(Boolean)),
+  ].sort((a, b) => a.localeCompare(b));
+
+  return { statuses, names, types };
 }

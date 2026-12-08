@@ -1,8 +1,8 @@
 import { pathToFileURL } from "node:url";
-import { pits } from "../demo/js/data.js";
-import { STATUS } from "../demo/js/data.js";
+import { pits, PLANT_TYPES, STATUS } from "../demo/js/data.js";
 
 const validStatuses = Object.values(STATUS);
+const validTypes = Object.values(PLANT_TYPES);
 
 export function validateData(sourcePits) {
   const errors = [];
@@ -33,6 +33,11 @@ export function validateData(sourcePits) {
     check(
       validStatuses.includes(pit.status),
       `${label}: invalid status "${pit.status}"`,
+    );
+
+    check(
+      validTypes.includes(pit.type),
+      `${label}: invalid type "${pit.type}"`,
     );
 
     check(
@@ -108,6 +113,7 @@ function runValidation() {
 
   console.log(`Validated ${pits.length} pits successfully.`);
   console.log(`Statuses: ${validStatuses.join(", ")}`);
+  console.log(`Plant types: ${validTypes.join(", ")}`);
 }
 
 if (

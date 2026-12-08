@@ -88,6 +88,28 @@
   width: 100%;
 }
 
+.reset-filters {
+  position: absolute;
+  z-index: 2;
+  top: var(--size-5);
+  left: calc(var(--size-3) + var(--filters-toggle-size) + var(--size-2));
+  height: var(--filters-toggle-size);
+  padding: 0 var(--size-4);
+  border: 0;
+  border-radius: 999px;
+  background: var(--focus-color);
+  box-shadow: var(--shadow-map);
+  color: #fff;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.reset-filters:hover {
+  filter: brightness(0.92);
+}
+
 @media (orientation: landscape) and (max-width: 1200px) {
   .filters-container {
     top: 0;

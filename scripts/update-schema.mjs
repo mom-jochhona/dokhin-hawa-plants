@@ -1,6 +1,7 @@
 import { URL, pathToFileURL } from "node:url";
 import { writeFile } from "node:fs/promises";
 import { pits } from "../demo/js/data.js";
+import { plantTypes } from "./plant-types.js";
 
 const statusDefinitions = `export const STATUS = {
   HEALTHY: "healthy",
@@ -14,6 +15,20 @@ export const STATUS_STYLES = {
   [STATUS.EMPTY]: { fill: "#ffffff", stroke: "#17212b" },
 };
 
+export const PLANT_TYPES = {
+  BIG_TREE: "Big Tree",
+  MEDIUM_TREE: "Medium Tree",
+  SMALL_TREE: "Small Tree",
+  SHRUB: "Shrub",
+  HERB: "Herb",
+  GROUND_COVER: "Ground Cover",
+  CLIMBER: "Climber",
+  ROOT_LAYER: "Root Layer",
+  TALL_GRASS: "Tall Grass",
+  PALM: "Palm",
+  UNKNOWN: "Unknown",
+};
+
 `;
 
 const comment = `
@@ -24,6 +39,7 @@ const comment = `
 //     id: 'R1-1',
 //     plantationDate: '20261123',
 //     status: STATUS.HEALTHY,
+//     type: PLANT_TYPES.BIG_TREE,
 //     location: {
 //       section: 'R1',
 //       position: 1
@@ -57,18 +73,34 @@ const comment = `
 //`;
 
 export function generateData(sourcePits) {
-  const normalizedPits = sourcePits.map((pit) => ({
-    ...pit,
-    plantationDate: pit.plantationDate ?? "",
-    observation: pit.observation ?? {},
-  }));
+  const normalizedPits = sourcePits.map((pit) => {
+    const type = plantTypes[pit.id];
+    if (!type) throw new Error(`Missing plant type for pit "${pit.id}"`);
+    return {
+      ...pit,
+      plantationDate: pit.plantationDate ?? "",
+      observation: pit.observation ?? {},
+      type,
+    };
+  });
 
   return `${statusDefinitions}${comment}
  
 export const pits = ${JSON.stringify(normalizedPits, null, 2)
     .replaceAll('"status": "healthy"', '"status": STATUS.HEALTHY')
     .replaceAll('"status": "weak"', '"status": STATUS.WEAK')
-    .replaceAll('"status": "empty"', '"status": STATUS.EMPTY')};
+    .replaceAll('"status": "empty"', '"status": STATUS.EMPTY')
+    .replaceAll('"type": "Big Tree"', '"type": PLANT_TYPES.BIG_TREE')
+    .replaceAll('"type": "Medium Tree"', '"type": PLANT_TYPES.MEDIUM_TREE')
+    .replaceAll('"type": "Small Tree"', '"type": PLANT_TYPES.SMALL_TREE')
+    .replaceAll('"type": "Shrub"', '"type": PLANT_TYPES.SHRUB')
+    .replaceAll('"type": "Herb"', '"type": PLANT_TYPES.HERB')
+    .replaceAll('"type": "Ground Cover"', '"type": PLANT_TYPES.GROUND_COVER')
+    .replaceAll('"type": "Climber"', '"type": PLANT_TYPES.CLIMBER')
+    .replaceAll('"type": "Root Layer"', '"type": PLANT_TYPES.ROOT_LAYER')
+    .replaceAll('"type": "Tall Grass"', '"type": PLANT_TYPES.TALL_GRASS')
+    .replaceAll('"type": "Palm"', '"type": PLANT_TYPES.PALM')
+    .replaceAll('"type": "Unknown"', '"type": PLANT_TYPES.UNKNOWN')};
 `;
 }
 
