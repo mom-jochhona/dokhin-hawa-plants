@@ -1,0 +1,310 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { initializeApp } from "./app.js";
+import { STATUS, STATUS_STYLES } from "./data.js";
+import { initializePitFilters } from "../../lib/filters/pit-filters.js";
+
+class EventTargetMock {
+  listeners = new Map();
+
+  addEventListener(type, listener) {
+    const listeners = this.listeners.get(type) ?? [];
+    listeners.push(listener);
+    this.listeners.set(type, listeners);
+  }
+
+  dispatch(type, event = {}) {
+    for (const listener of this.listeners.get(type) ?? []) {
+      listener({ target: this, ...event });
+    }
+  }
+}
+
+class ElementMock {
+  attributes = new Map();
+  hidden = false;
+  textContent = "";
+  children = [];
+
+  setAttribute(name, value) {
+    this.attributes.set(name, value);
+  }
+
+  querySelector() {
+    return new ElementMock();
+  }
+}
+
+class FilterMock {
+  initialize(configuration) {
+    this.configuration = configuration;
+  }
+
+  set value(value) {
+    this.selectedValue = value;
+  }
+
+  get value() {
+    return this.selectedValue;
+  }
+
+  change(value) {
+    this.configuration.onChange(value);
+  }
+}
+
+function createApp({
+  initialFilters = { status: "", species: "" },
+  initialPitId = null,
+  pitData = [
+    {
+      id: "pit-1",
+      status: STATUS.HEALTHY,
+      name: { common: "Neem" },
+      photos: [],
+    },
+    {
+      id: "pit-2",
+      status: STATUS.WEAK,
+      name: { common: "Neem" },
+      photos: [],
+    },
+    {
+      id: "pit-3",
+      status: STATUS.HEALTHY,
+      name: { common: "Mango" },
+      photos: [],
+    },
+  ],
+} = {}) {
+  const filtersContainer = new ElementMock();
+  const filterToggle = new ElementMock();
+  const filtersPanel = new ElementMock();
+  const activeFilterCount = new ElementMock();
+  const filterResults = new ElementMock();
+  const statusFilter = new FilterMock();
+  const speciesFilter = new FilterMock();
+  filtersPanel.querySelectorAll = () => [statusFilter, speciesFilter];
+
+  const pitModalElement = new ElementMock();
+  const mapComponent = new ElementMock();
+  const bodyChildren = [filtersContainer, mapComponent, pitModalElement];
+  const elements = new Map([
+    [".filters-container", filtersContainer],
+    ["#filters-toggle", filterToggle],
+    ["#filters-panel", filtersPanel],
+    ["#active-filter-count", activeFilterCount],
+    ["#filter-results", filterResults],
+    ["pit-modal", pitModalElement],
+    ["map-component", mapComponent],
+  ]);
+
+  const root = new EventTargetMock();
+  root.body = { children: bodyChildren };
+  root.querySelector = (selector) => elements.get(selector);
+  mapComponent.initialize = (options) => {
+    mapComponent.options = options;
+    return {
+      render: () =>
+        (mapComponent.renderCount = (mapComponent.renderCount ?? 0) + 1),
+    };
+  };
+
+  const windowRef = new EventTargetMock();
+  windowRef.location = { href: "https://example.test/" };
+  windowRef.history = {
+    state: null,
+    backCount: 0,
+    back() {
+      this.backCount += 1;
+    },
+  };
+
+  const urlState = {
+    filters: initialFilters,
+    pitId: initialPitId,
+    pushedPitIds: [],
+    replacedPitIds: [],
+    clearedPitIds: 0,
+    replacedFilters: [],
+    getFilters() {
+      return this.filters;
+    },
+    getPitId() {
+      return this.pitId;
+    },
+    pushPitId(id, state) {
+      this.pitId = id;
+      this.pushedPitIds.push({ id, state });
+    },
+    replacePitId(id) {
+      this.replacedPitIds.push(id);
+    },
+    clearPitId() {
+      this.clearedPitIds += 1;
+      this.pitId = null;
+    },
+    replaceFilters(filters) {
+      this.replacedFilters.push({ ...filters });
+      this.filters = { ...filters };
+    },
+  };
+
+  const modal = {
+    opened: [],
+    closed: [],
+    restoreFocusCount: 0,
+    open(index) {
+      this.opened.push(index);
+    },
+    close(options) {
+      this.closed.push(options);
+    },
+    restoreFocus() {
+      this.restoreFocusCount += 1;
+    },
+  };
+
+  const panelInitialization = {};
+  const modalInitialization = {};
+
+  initializeApp({
+    root,
+    windowRef,
+    pitData,
+    status: STATUS,
+    statusStyles: STATUS_STYLES,
+    imageBaseUrl: "https://images.example.test",
+    initializePitFiltersFn: initializePitFilters,
+    createUrlStateFn: () => urlState,
+    initializeFilterPanelFn: (options) =>
+      Object.assign(panelInitialization, options),
+    initPitModalFn: (options) => {
+      Object.assign(modalInitialization, options);
+      return modal;
+    },
+  });
+
+  return {
+    pitData,
+    statusFilter,
+    speciesFilter,
+    activeFilterCount,
+    filterResults,
+    mapComponent,
+    windowRef,
+    urlState,
+    modal,
+    panelInitialization,
+    modalInitialization,
+    filtersContainer,
+    pitModalElement,
+  };
+}
+
+test("initializes filters, counts, map, modal, and filter panel from URL state", () => {
+  const app = createApp({
+    initialFilters: { status: STATUS.HEALTHY, species: "Neem" },
+    initialPitId: "pit-1",
+  });
+
+  assert.equal(app.statusFilter.value, STATUS.HEALTHY);
+  assert.equal(app.speciesFilter.value, "Neem");
+  assert.equal(app.filterResults.textContent, "1 pit shown.");
+  assert.equal(app.activeFilterCount.textContent, 2);
+  assert.equal(app.activeFilterCount.hidden, false);
+  assert.deepEqual(app.modal.opened, [0]);
+  assert.deepEqual(app.mapComponent.options.pits, app.pitData);
+  assert.deepEqual(app.mapComponent.options.statusStyles, STATUS_STYLES);
+  assert.equal(
+    app.modalInitialization.backgroundElements.includes(app.pitModalElement),
+    false,
+  );
+  assert.equal(app.modalInitialization.backgroundElements.length, 2);
+  assert.equal(app.panelInitialization.filtersContainer, app.filtersContainer);
+  assert.equal(app.statusFilter.configuration.options[0].label, "All statuses");
+  assert.deepEqual(
+    app.speciesFilter.configuration.options.map(({ value }) => value),
+    ["", "Mango", "Neem"],
+  );
+});
+
+test("ignores invalid URL filters and initializes with all pits visible", () => {
+  const app = createApp({
+    initialFilters: { status: "unknown", species: "Unknown plant" },
+  });
+
+  assert.equal(app.statusFilter.value, "");
+  assert.equal(app.speciesFilter.value, "");
+  assert.equal(app.filterResults.textContent, "3 pits shown.");
+  assert.equal(app.activeFilterCount.hidden, true);
+});
+
+test("applies filter changes, updates counts and URL state, and rerenders the map", () => {
+  const app = createApp();
+
+  app.statusFilter.change(STATUS.WEAK);
+
+  assert.deepEqual(app.urlState.replacedFilters, [
+    { status: STATUS.WEAK, species: "" },
+  ]);
+  assert.equal(app.filterResults.textContent, "1 pit shown.");
+  assert.equal(app.activeFilterCount.textContent, 1);
+  assert.equal(app.activeFilterCount.hidden, false);
+  assert.equal(app.mapComponent.renderCount, 1);
+  assert.equal(app.pitData[0].isVisibleOnMap, false);
+  assert.equal(app.pitData[1].isVisibleOnMap, true);
+});
+
+test("opens a selected pit and records modal history state", () => {
+  const app = createApp();
+
+  app.mapComponent.options.onPitSelect(1);
+
+  assert.deepEqual(app.urlState.pushedPitIds, [
+    { id: "pit-2", state: { pitModal: true } },
+  ]);
+  assert.deepEqual(app.modal.opened, [1]);
+});
+
+test("ignores map selections that do not resolve to a pit", () => {
+  const app = createApp();
+
+  app.mapComponent.options.onPitSelect(99);
+
+  assert.deepEqual(app.urlState.pushedPitIds, []);
+  assert.deepEqual(app.modal.opened, []);
+});
+
+test("handles popstate by restoring filters and opening the matching visible pit", () => {
+  const app = createApp();
+
+  app.urlState.filters = { status: STATUS.WEAK, species: "" };
+  app.urlState.pitId = "pit-2";
+  app.windowRef.dispatch("popstate");
+
+  assert.equal(app.statusFilter.value, STATUS.WEAK);
+  assert.equal(app.filterResults.textContent, "1 pit shown.");
+  assert.deepEqual(app.modal.opened, [1]);
+  assert.equal(app.mapComponent.renderCount, 1);
+});
+
+test("closes the modal and restores focus when popstate has no pit ID", () => {
+  const app = createApp();
+
+  app.urlState.pitId = null;
+  app.windowRef.dispatch("popstate");
+
+  assert.deepEqual(app.modal.closed, [{ notify: false }]);
+  assert.equal(app.modal.restoreFocusCount, 1);
+});
+
+test("does not open a pit from the URL when it is hidden by the active filters", () => {
+  const app = createApp({
+    initialFilters: { status: STATUS.HEALTHY, species: "Mango" },
+    initialPitId: "pit-1",
+  });
+
+  assert.deepEqual(app.modal.opened, []);
+});

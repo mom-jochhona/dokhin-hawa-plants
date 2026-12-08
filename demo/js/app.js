@@ -7,171 +7,193 @@ import { createUrlState } from "../../lib/state/url-state.js";
 import { initializePitFilters } from "../../lib/filters/pit-filters.js";
 import { initializeFilterPanel } from "./filter-panel.js";
 
-const { species, applyFilters } = initializePitFilters(pits);
-
-const urlState = createUrlState({
-  location: window.location,
-  history: window.history,
-});
-
 const MODAL_HISTORY_KEY = "pitModal";
-const statuses = Object.values(STATUS).sort();
-const filtersContainer = document.querySelector(".filters-container");
-const filterToggle = document.querySelector("#filters-toggle");
-const filterMenuIcon = filterToggle.querySelector(".filters-menu-icon");
-const filterCloseIcon = filterToggle.querySelector(".filters-close-icon");
-const filtersPanel = document.querySelector("#filters-panel");
-const activeFilterCount = document.querySelector("#active-filter-count");
-const filterResults = document.querySelector("#filter-results");
-const [statusFilter, speciesFilter] =
-  filtersPanel.querySelectorAll("filter-data");
 
-initializeFilterPanel({
-  document,
-  filtersContainer,
-  filterToggle,
-  filterMenuIcon,
-  filterCloseIcon,
-  filtersPanel,
-});
+export function initializeApp({
+  root = globalThis.document,
+  windowRef = root.defaultView ?? globalThis.window,
+  pitData = pits,
+  status = STATUS,
+  statusStyles = STATUS_STYLES,
+  imageBaseUrl = IMAGE_BASE_URL,
+  initializePitFiltersFn = initializePitFilters,
+  createUrlStateFn = createUrlState,
+  initializeFilterPanelFn = initializeFilterPanel,
+  initPitModalFn = initPitModal,
+} = {}) {
+  const { species, applyFilters } = initializePitFiltersFn(pitData);
 
-function getValidFilters(filters) {
-  return {
-    status: statuses.includes(filters.status) ? filters.status : "",
-    species: species.includes(filters.species) ? filters.species : "",
-  };
-}
+  const urlState = createUrlStateFn({
+    location: windowRef.location,
+    history: windowRef.history,
+  });
 
-let filters = getValidFilters(urlState.getFilters());
+  const statuses = Object.values(status).sort();
+  const filtersContainer = root.querySelector(".filters-container");
+  const filterToggle = root.querySelector("#filters-toggle");
+  const filterMenuIcon = filterToggle.querySelector(".filters-menu-icon");
+  const filterCloseIcon = filterToggle.querySelector(".filters-close-icon");
+  const filtersPanel = root.querySelector("#filters-panel");
+  const activeFilterCount = root.querySelector("#active-filter-count");
+  const filterResults = root.querySelector("#filter-results");
+  const [statusFilter, speciesFilter] =
+    filtersPanel.querySelectorAll("filter-data");
 
-statusFilter.initialize({
-  options: [
-    { value: "", label: "All statuses" },
-    ...statuses.map((status) => ({
-      value: status,
-      label: status.charAt(0).toUpperCase() + status.slice(1),
-    })),
-  ],
-  onChange: (value) => handleFilterChange({ status: value }),
-});
+  initializeFilterPanelFn({
+    document: root,
+    filtersContainer,
+    filterToggle,
+    filterMenuIcon,
+    filterCloseIcon,
+    filtersPanel,
+  });
 
-speciesFilter.initialize({
-  options: [
-    { value: "", label: "All species" },
-    ...species.map((value) => ({ value, label: value })),
-  ],
-  onChange: (value) => handleFilterChange({ species: value }),
-});
-
-function updateVisiblePitCount() {
-  const count = pits.filter((pit) => pit.isVisibleOnMap).length;
-  filterResults.textContent = `${count} ${count === 1 ? "pit" : "pits"} shown.`;
-}
-
-function updateActiveFilterCount() {
-  const count = Object.values(filters).filter(Boolean).length;
-
-  activeFilterCount.textContent = count;
-  activeFilterCount.hidden = count === 0;
-}
-
-statusFilter.value = filters.status;
-speciesFilter.value = filters.species;
-applyFilters(filters);
-updateVisiblePitCount();
-updateActiveFilterCount();
-
-const pitModalElement = document.querySelector("pit-modal");
-const backgroundElements = [...document.body.children].filter(
-  (element) => element !== pitModalElement,
-);
-
-const pitModal = initPitModal({
-  root: document,
-  backgroundElements,
-  pits,
-  imageBaseUrl: IMAGE_BASE_URL,
-
-  onPitNavigate: (pit) => {
-    urlState.replacePitId(pit.id);
-  },
-
-  onClose: () => {
-    if (window.history.state?.[MODAL_HISTORY_KEY]) {
-      window.history.back();
-      return true;
-    }
-
-    urlState.clearPitId();
-    return false;
-  },
-});
-
-function openPitFromUrl() {
-  const pitId = urlState.getPitId();
-  const index = pits.findIndex((pit) => pit.id === pitId && pit.isVisibleOnMap);
-
-  if (index !== -1) {
-    pitModal.open(index);
+  function getValidFilters(filters) {
+    return {
+      status: statuses.includes(filters.status) ? filters.status : "",
+      species: species.includes(filters.species) ? filters.species : "",
+    };
   }
-}
 
-const mapComponent = document.querySelector("map-component");
-const { render } = mapComponent.initialize({
-  pits,
-  statusStyles: STATUS_STYLES,
-  onPitSelect: (index) => {
-    const pit = pits[index];
+  let filters = getValidFilters(urlState.getFilters());
 
-    if (!pit) return;
+  statusFilter.initialize({
+    options: [
+      { value: "", label: "All statuses" },
+      ...statuses.map((value) => ({
+        value,
+        label: value.charAt(0).toUpperCase() + value.slice(1),
+      })),
+    ],
+    onChange: (value) => handleFilterChange({ status: value }),
+  });
 
-    urlState.pushPitId(pit.id, {
-      ...window.history.state,
-      [MODAL_HISTORY_KEY]: true,
-    });
+  speciesFilter.initialize({
+    options: [
+      { value: "", label: "All species" },
+      ...species.map((value) => ({ value, label: value })),
+    ],
+    onChange: (value) => handleFilterChange({ species: value }),
+  });
 
-    pitModal.open(index);
-  },
-});
+  function updateVisiblePitCount() {
+    const count = pitData.filter((pit) => pit.isVisibleOnMap).length;
+    filterResults.textContent = `${count} ${count === 1 ? "pit" : "pits"} shown.`;
+  }
 
-function handleFilterChange(nextFilters) {
-  filters = { ...filters, ...nextFilters };
+  function updateActiveFilterCount() {
+    const count = Object.values(filters).filter(Boolean).length;
 
-  applyFilters(filters);
-  updateVisiblePitCount();
-  updateActiveFilterCount();
-
-  urlState.replaceFilters(filters);
-
-  render();
-}
-
-window.addEventListener("popstate", () => {
-  filters = getValidFilters(urlState.getFilters());
+    activeFilterCount.textContent = count;
+    activeFilterCount.hidden = count === 0;
+  }
 
   statusFilter.value = filters.status;
   speciesFilter.value = filters.species;
   applyFilters(filters);
   updateVisiblePitCount();
   updateActiveFilterCount();
-  render();
 
-  const pitId = urlState.getPitId();
+  const pitModalElement = root.querySelector("pit-modal");
+  const backgroundElements = [...root.body.children].filter(
+    (element) => element !== pitModalElement,
+  );
 
-  if (!pitId) {
-    pitModal.close({ notify: false });
-    pitModal.restoreFocus();
-    return;
+  const pitModal = initPitModalFn({
+    root,
+    backgroundElements,
+    pits: pitData,
+    imageBaseUrl,
+
+    onPitNavigate: (pit) => {
+      urlState.replacePitId(pit.id);
+    },
+
+    onClose: () => {
+      if (windowRef.history.state?.[MODAL_HISTORY_KEY]) {
+        windowRef.history.back();
+        return true;
+      }
+
+      urlState.clearPitId();
+      return false;
+    },
+  });
+
+  function openPitFromUrl() {
+    const pitId = urlState.getPitId();
+    const index = pitData.findIndex(
+      (pit) => pit.id === pitId && pit.isVisibleOnMap,
+    );
+
+    if (index !== -1) {
+      pitModal.open(index);
+    }
   }
 
-  const index = pits.findIndex((pit) => pit.id === pitId && pit.isVisibleOnMap);
+  const mapComponent = root.querySelector("map-component");
+  const { render } = mapComponent.initialize({
+    pits: pitData,
+    statusStyles,
+    onPitSelect: (index) => {
+      const pit = pitData[index];
 
-  if (index !== -1) {
-    pitModal.open(index);
-  } else {
-    pitModal.close({ notify: false });
-    pitModal.restoreFocus();
+      if (!pit) return;
+
+      urlState.pushPitId(pit.id, {
+        ...windowRef.history.state,
+        [MODAL_HISTORY_KEY]: true,
+      });
+
+      pitModal.open(index);
+    },
+  });
+
+  function handleFilterChange(nextFilters) {
+    filters = { ...filters, ...nextFilters };
+
+    applyFilters(filters);
+    updateVisiblePitCount();
+    updateActiveFilterCount();
+
+    urlState.replaceFilters(filters);
+
+    render();
   }
-});
 
-openPitFromUrl();
+  windowRef.addEventListener("popstate", () => {
+    filters = getValidFilters(urlState.getFilters());
+
+    statusFilter.value = filters.status;
+    speciesFilter.value = filters.species;
+    applyFilters(filters);
+    updateVisiblePitCount();
+    updateActiveFilterCount();
+    render();
+
+    const pitId = urlState.getPitId();
+
+    if (!pitId) {
+      pitModal.close({ notify: false });
+      pitModal.restoreFocus();
+      return;
+    }
+
+    const index = pitData.findIndex(
+      (pit) => pit.id === pitId && pit.isVisibleOnMap,
+    );
+
+    if (index !== -1) {
+      pitModal.open(index);
+    } else {
+      pitModal.close({ notify: false });
+      pitModal.restoreFocus();
+    }
+  });
+
+  openPitFromUrl();
+}
+
+if (globalThis.document?.querySelector("map-component")) {
+  initializeApp();
+}
