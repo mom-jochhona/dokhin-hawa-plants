@@ -78,7 +78,7 @@ statusFilter.initialize({
       label: status.charAt(0).toUpperCase() + status.slice(1),
     })),
   ],
-  onChange: (value) => updatePitFilters({ status: value }),
+  onChange: (value) => handleFilterChange({ status: value }),
 });
 
 speciesFilter.initialize({
@@ -86,7 +86,7 @@ speciesFilter.initialize({
     { value: "", label: "All species" },
     ...species.map((value) => ({ value, label: value })),
   ],
-  onChange: (value) => updatePitFilters({ species: value }),
+  onChange: (value) => handleFilterChange({ species: value }),
 });
 
 function updateVisiblePitCount() {
@@ -160,7 +160,7 @@ const { render } = mapComponent.initialize({
   },
 });
 
-function updatePitFilters(nextFilters) {
+function handleFilterChange(nextFilters) {
   filters = { ...filters, ...nextFilters };
 
   applyFilters(filters);
