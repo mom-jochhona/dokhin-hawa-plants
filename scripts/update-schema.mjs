@@ -1,4 +1,4 @@
-import { URL } from "node:url";
+import { URL, pathToFileURL } from "node:url";
 import { writeFile } from "node:fs/promises";
 import { pits } from "../demo/js/data.js";
 
@@ -54,19 +54,35 @@ const comment = `
 // - Empty pits do not have a name.
 // - overrides is optional and can contain fill, stroke, or both.
 // - remark and observation are optional.
+//`;
+
+export function generateData(sourcePits) {
+  const normalizedPits = sourcePits.map((pit) => ({
+    ...pit,
+    plantationDate: pit.plantationDate ?? "",
+    observation: pit.observation ?? {},
+  }));
+
+  return `${statusDefinitions}${comment}
+ 
+export const pits = ${JSON.stringify(normalizedPits, null, 2)
+    .replaceAll('"status": "healthy"', '"status": STATUS.HEALTHY')
+    .replaceAll('"status": "weak"', '"status": STATUS.WEAK')
+    .replaceAll('"status": "empty"', '"status": STATUS.EMPTY')};
 `;
-pits.forEach((pit) => {
-  // Add or update schema fields here.
-  pit.plantationDate ??= "";
-  pit.observation ??= {};
-});
+}
 
-const data = `${statusDefinitions}${comment}
+export async function writeData(sourcePits, outputUrl) {
+  await writeFile(outputUrl, generateData(sourcePits), "utf-8");
+}
 
-export const pits = ${JSON.stringify(pits, null, 2)
-  .replaceAll('"status": "healthy"', '"status": STATUS.HEALTHY')
-  .replaceAll('"status": "weak"', '"status": STATUS.WEAK')
-  .replaceAll('"status": "empty"', '"status": STATUS.EMPTY')};
-`;
+export async function updateSchema() {
+  await writeData(pits, new URL("../demo/js/data.js", import.meta.url));
+}
 
-await writeFile(new URL("../demo/js/data.js", import.meta.url), data, "utf-8");
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  await updateSchema();
+}
