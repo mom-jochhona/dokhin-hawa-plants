@@ -1,29 +1,101 @@
-/* Demo filter group layout. */
-.filters {
-  position: fixed;
-  z-index: 10;
-  top: calc(var(--header-height) + var(--size-3));
+/* Map filter drawer and its stationary toggle control. */
+.filters-container {
+  --filters-toggle-size: 44px;
+
+  position: absolute;
+  z-index: 25;
+  top: var(--header-height);
+  bottom: 0;
+  left: 0;
+  width: min(80%, 360px);
+  pointer-events: none;
+}
+
+.filters-toggle {
+  position: absolute;
+  z-index: 2;
+  top: var(--size-5);
   left: var(--size-3);
+  display: grid;
+  width: var(--filters-toggle-size);
+  height: var(--filters-toggle-size);
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-glass);
+  box-shadow: var(--shadow-map);
+  color: var(--text-main);
+  font-size: var(--font-lg);
+  line-height: 1;
+  cursor: pointer;
+  pointer-events: auto;
+  backdrop-filter: blur(var(--blur-sm));
+}
+
+.filters-toggle:hover {
+  background: var(--surface);
+}
+
+.filters-close-icon {
+  font-size: var(--font-xl);
+}
+
+.filters-active-count {
+  position: absolute;
+  top: calc(-1 * var(--size-1));
+  right: calc(-1 * var(--size-1));
+  min-width: var(--size-5);
+  height: var(--size-5);
+  padding: 0 var(--size-1);
+  border-radius: 50%;
+  background: var(--focus-color);
+  color: #fff;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  line-height: var(--size-5);
+  text-align: center;
+}
+
+.filters-panel {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--size-2);
+  flex-direction: column;
+  gap: var(--size-4);
+  overflow-y: auto;
+  padding: calc(var(--size-5) + var(--filters-toggle-size) + var(--size-3))
+    var(--size-3) var(--size-4);
+  background: #ffffffc9;
+  box-shadow: var(--shadow-map);
+  backdrop-filter: blur(10px);
+  transform: translateX(-100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 220ms ease,
+    visibility 220ms ease;
+}
+
+.filters-container.is-expanded .filters-panel {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.filters-panel filter-data {
+  display: block;
+  width: 100%;
 }
 
 @media (orientation: landscape) and (max-width: 1200px) {
-  .filters {
-    top: var(--size-3);
+  .filters-container {
+    top: 0;
   }
 }
 
-@media (max-width: 400px) {
-  .filters {
-    position: relative;
-    top: auto;
-    left: auto;
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--size-2);
-    margin: var(--size-2);
+@media (prefers-reduced-motion: reduce) {
+  .filters-panel {
+    transition: none;
   }
 }

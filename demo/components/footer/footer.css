@@ -1,10 +1,13 @@
-/* Site footer. */
+/* Footer overlays the map instead of reserving page layout space. */
 
 .site-footer {
-  flex: 0 0 auto;
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
   padding: var(--size-2) var(--size-3);
-  background: #fff;
-  color: #66716e;
+  color: #52605c;
   text-align: center;
 }
 

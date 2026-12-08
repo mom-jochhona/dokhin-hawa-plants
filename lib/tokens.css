@@ -9,12 +9,17 @@
   --modal-bg: #192725;
   --text-main: #263238;
   --focus-color: #1677ff;
+  --surface-glass: #ffffffd9;
+  --surface: #fff;
 
   /* Typography */
   --font-xs: 12px;
   --font-sm: 16px;
   --font-lg: 24px;
   --font-xl: 32px;
+
+  /* Effects */
+  --blur-sm: 8px;
 
   /* Spacing scale */
   --size-0: 2px;

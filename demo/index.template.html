@@ -12,9 +12,27 @@
 
   <body>
     <!-- @include components/header/header.html -->
-    <div class="filters">
-      <filter-data label="Status"></filter-data>
-      <filter-data label="Species"></filter-data>
+    <div class="filters-container">
+      <button
+        id="filters-toggle"
+        class="filters-toggle"
+        type="button"
+        aria-label="Open filters"
+        aria-expanded="false"
+        aria-controls="filters-panel"
+      >
+        <span class="filters-menu-icon" aria-hidden="true">☰</span>
+        <span class="filters-close-icon" aria-hidden="true" hidden>×</span>
+        <span
+          id="active-filter-count"
+          class="filters-active-count"
+          hidden
+        ></span>
+      </button>
+      <div id="filters-panel" class="filters-panel" aria-hidden="true" inert>
+        <filter-data label="Status"></filter-data>
+        <filter-data label="Species"></filter-data>
+      </div>
       <p
         id="filter-results"
         class="sr-only"

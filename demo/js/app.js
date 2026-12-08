@@ -15,10 +15,51 @@ const urlState = createUrlState({
 
 const MODAL_HISTORY_KEY = "pitModal";
 const statuses = Object.values(STATUS).sort();
-const filtersContainer = document.querySelector(".filters");
+const filtersContainer = document.querySelector(".filters-container");
+const filterToggle = document.querySelector("#filters-toggle");
+const filterMenuIcon = filterToggle.querySelector(".filters-menu-icon");
+const filterCloseIcon = filterToggle.querySelector(".filters-close-icon");
+const filtersPanel = document.querySelector("#filters-panel");
+const activeFilterCount = document.querySelector("#active-filter-count");
 const filterResults = document.querySelector("#filter-results");
 const [statusFilter, speciesFilter] =
-  filtersContainer.querySelectorAll("filter-data");
+  filtersPanel.querySelectorAll("filter-data");
+
+function setFiltersExpanded(expanded) {
+  filtersContainer.classList.toggle("is-expanded", expanded);
+  filterToggle.setAttribute("aria-expanded", String(expanded));
+  filterToggle.setAttribute(
+    "aria-label",
+    expanded ? "Close filters" : "Open filters",
+  );
+  filterMenuIcon.hidden = expanded;
+  filterCloseIcon.hidden = !expanded;
+  filtersPanel.setAttribute("aria-hidden", String(!expanded));
+  filtersPanel.inert = !expanded;
+}
+
+filterToggle.addEventListener("click", () => {
+  const isExpanded = filterToggle.getAttribute("aria-expanded") === "true";
+
+  setFiltersExpanded(!isExpanded);
+});
+
+document.addEventListener("pointerdown", (event) => {
+  const isExpanded = filterToggle.getAttribute("aria-expanded") === "true";
+
+  if (isExpanded && !filtersContainer.contains(event.target)) {
+    setFiltersExpanded(false);
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  const isExpanded = filterToggle.getAttribute("aria-expanded") === "true";
+
+  if (event.key === "Escape" && isExpanded) {
+    setFiltersExpanded(false);
+    filterToggle.focus();
+  }
+});
 
 function getValidFilters(filters) {
   return {
@@ -53,10 +94,18 @@ function updateVisiblePitCount() {
   filterResults.textContent = `${count} ${count === 1 ? "pit" : "pits"} shown.`;
 }
 
+function updateActiveFilterCount() {
+  const count = Object.values(filters).filter(Boolean).length;
+
+  activeFilterCount.textContent = count;
+  activeFilterCount.hidden = count === 0;
+}
+
 statusFilter.value = filters.status;
 speciesFilter.value = filters.species;
 applyFilters(filters);
 updateVisiblePitCount();
+updateActiveFilterCount();
 
 const pitModalElement = document.querySelector("pit-modal");
 const backgroundElements = [...document.body.children].filter(
@@ -116,6 +165,7 @@ function updatePitFilters(nextFilters) {
 
   applyFilters(filters);
   updateVisiblePitCount();
+  updateActiveFilterCount();
 
   urlState.replaceFilters(filters);
 
@@ -129,6 +179,7 @@ window.addEventListener("popstate", () => {
   speciesFilter.value = filters.species;
   applyFilters(filters);
   updateVisiblePitCount();
+  updateActiveFilterCount();
   render();
 
   const pitId = urlState.getPitId();
