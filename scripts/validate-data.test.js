@@ -14,6 +14,7 @@ describe("validateData", () => {
       {
         id: "R1-1",
         status: "unknown",
+        type: "Unknown type",
         coordinates: null,
         location: { section: "R1", position: "one" },
         name: null,
@@ -48,6 +49,7 @@ describe("validateData", () => {
     const errors = validateData(invalidPits);
 
     assert.ok(errors.includes('R1-1: invalid status "unknown"'));
+    assert.ok(errors.includes('R1-1: invalid type "Unknown type"'));
     assert.ok(errors.includes("R1-1: missing or invalid coordinates"));
     assert.ok(errors.includes("R1-1: invalid location"));
     assert.ok(errors.includes("R1-1: missing or invalid name"));

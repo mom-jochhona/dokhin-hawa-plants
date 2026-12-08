@@ -10,6 +10,20 @@ export const STATUS_STYLES = {
   [STATUS.EMPTY]: { fill: "#ffffff", stroke: "#17212b" },
 };
 
+export const PLANT_TYPES = {
+  BIG_TREE: "Big Tree",
+  MEDIUM_TREE: "Medium Tree",
+  SMALL_TREE: "Small Tree",
+  SHRUB: "Shrub",
+  HERB: "Herb",
+  GROUND_COVER: "Ground Cover",
+  CLIMBER: "Climber",
+  ROOT_LAYER: "Root Layer",
+  TALL_GRASS: "Tall Grass",
+  PALM: "Palm",
+  UNKNOWN: "Unknown",
+};
+
 // Plant data schema:
 //
 // pits: [
@@ -17,6 +31,7 @@ export const STATUS_STYLES = {
 //     id: 'R1-1',
 //     plantationDate: '20261123',
 //     status: STATUS.HEALTHY,
+//     type: PLANT_TYPES.BIG_TREE,
 //     location: {
 //       section: 'R1',
 //       position: 1
@@ -47,6 +62,7 @@ export const STATUS_STYLES = {
 // - Empty pits do not have a name.
 // - overrides is optional and can contain fill, stroke, or both.
 // - remark and observation are optional.
+//
 
 export const pits = [
   {
@@ -67,6 +83,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "AVENUE-2",
@@ -86,6 +103,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "AVENUE-3",
@@ -105,6 +123,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "AVENUE-4",
@@ -124,6 +143,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "AVENUE-5",
@@ -143,6 +163,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "AVENUE-6",
@@ -162,6 +183,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "AVENUE-7",
@@ -181,6 +203,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R1-1",
@@ -200,6 +223,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R1-2",
@@ -219,6 +243,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R1-3",
@@ -238,6 +263,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R1-4",
@@ -257,6 +283,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R1-5",
@@ -276,6 +303,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R1-6",
@@ -295,6 +323,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R2-1",
@@ -314,6 +343,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R2-2",
@@ -333,6 +363,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R2-3",
@@ -352,6 +383,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R2-4",
@@ -371,6 +403,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R2-5",
@@ -393,6 +426,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R2-6",
@@ -412,6 +446,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R2-7",
@@ -431,6 +466,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R2-8",
@@ -450,6 +486,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R3-1",
@@ -469,6 +506,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R3-2",
@@ -488,6 +526,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R3-3",
@@ -507,6 +546,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R3-4",
@@ -529,6 +569,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R3-5",
@@ -548,6 +589,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R3-6",
@@ -567,6 +609,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R3-7",
@@ -586,6 +629,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R3-8",
@@ -608,6 +652,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R3-9",
@@ -627,6 +672,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R3-10",
@@ -646,6 +692,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R4-1",
@@ -665,6 +712,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R4-2",
@@ -680,6 +728,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R4-3",
@@ -699,6 +748,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R4-4",
@@ -714,6 +764,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R4-5",
@@ -733,6 +784,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R4-6",
@@ -755,6 +807,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R4-7",
@@ -774,6 +827,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R4-8",
@@ -793,6 +847,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SHRUB,
   },
   {
     id: "R4-9",
@@ -812,6 +867,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R4-10",
@@ -831,6 +887,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R4-11",
@@ -854,6 +911,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R4-12",
@@ -873,6 +931,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R5-1",
@@ -892,6 +951,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R5-2",
@@ -914,6 +974,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R5-3",
@@ -933,6 +994,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R5-4",
@@ -951,6 +1013,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R5-5",
@@ -973,6 +1036,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R5-6",
@@ -991,6 +1055,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R5-7",
@@ -1013,6 +1078,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R5-8",
@@ -1035,6 +1101,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R5-9",
@@ -1057,6 +1124,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R5-10",
@@ -1076,6 +1144,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R5-11",
@@ -1095,6 +1164,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R5-12",
@@ -1114,6 +1184,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R5-13",
@@ -1133,6 +1204,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R5-14",
@@ -1152,6 +1224,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R6-1",
@@ -1171,6 +1244,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R6-2",
@@ -1195,6 +1269,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R6-3",
@@ -1217,6 +1292,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R6-4",
@@ -1239,6 +1315,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SHRUB,
   },
   {
     id: "R6-5",
@@ -1257,6 +1334,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R6-6",
@@ -1279,6 +1357,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R6-7",
@@ -1301,6 +1380,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R6-8",
@@ -1319,6 +1399,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R6-9",
@@ -1341,6 +1422,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R6-10",
@@ -1360,6 +1442,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SHRUB,
   },
   {
     id: "R6-11",
@@ -1379,6 +1462,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R6-12",
@@ -1403,6 +1487,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R6-13",
@@ -1422,6 +1507,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R6-14",
@@ -1445,6 +1531,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R6-15",
@@ -1467,6 +1554,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R6-16",
@@ -1486,6 +1574,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R7-1",
@@ -1505,6 +1594,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R7-2",
@@ -1524,6 +1614,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R7-3",
@@ -1543,6 +1634,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R7-4",
@@ -1562,6 +1654,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R7-5",
@@ -1581,6 +1674,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R7-6",
@@ -1600,6 +1694,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R7-7",
@@ -1619,6 +1714,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R7-8",
@@ -1638,6 +1734,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R7-9",
@@ -1660,6 +1757,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R7-10",
@@ -1679,6 +1777,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R7-11",
@@ -1701,6 +1800,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R7-12",
@@ -1723,6 +1823,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R7-13",
@@ -1742,6 +1843,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R7-14",
@@ -1761,6 +1863,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R7-15",
@@ -1783,6 +1886,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R7-16",
@@ -1802,6 +1906,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R7-17",
@@ -1821,6 +1926,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R7-18",
@@ -1840,6 +1946,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R7-19",
@@ -1859,6 +1966,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R8-1",
@@ -1878,6 +1986,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R8-2",
@@ -1893,6 +2002,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R8-3",
@@ -1915,6 +2025,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R8-4",
@@ -1934,6 +2045,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R8-5",
@@ -1953,6 +2065,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R8-6",
@@ -1975,6 +2088,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R8-7",
@@ -1994,6 +2108,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R8-8",
@@ -2016,6 +2131,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R8-9",
@@ -2035,6 +2151,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R8-10",
@@ -2054,6 +2171,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R8-11",
@@ -2073,6 +2191,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R8-12",
@@ -2092,6 +2211,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R8-13",
@@ -2111,6 +2231,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R9-1",
@@ -2130,6 +2251,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R9-2",
@@ -2149,6 +2271,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R9-3",
@@ -2168,6 +2291,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R9-4",
@@ -2192,6 +2316,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R9-5",
@@ -2211,6 +2336,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R9-6",
@@ -2230,6 +2356,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R9-7",
@@ -2249,6 +2376,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R9-8",
@@ -2268,6 +2396,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R9-9",
@@ -2287,6 +2416,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "R9-10",
@@ -2306,6 +2436,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R9-11",
@@ -2325,6 +2456,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R9-12",
@@ -2344,6 +2476,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R10-1",
@@ -2363,6 +2496,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R10-2",
@@ -2386,6 +2520,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.PALM,
   },
   {
     id: "R10-3",
@@ -2405,6 +2540,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R10-4",
@@ -2424,6 +2560,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R10-5",
@@ -2443,6 +2580,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R10-6",
@@ -2467,6 +2605,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R10-7",
@@ -2486,6 +2625,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R10-8",
@@ -2505,6 +2645,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R10-9",
@@ -2524,6 +2665,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R10-10",
@@ -2543,6 +2685,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.PALM,
   },
   {
     id: "R11-1",
@@ -2562,6 +2705,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R11-2",
@@ -2585,6 +2729,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.PALM,
   },
   {
     id: "R11-3",
@@ -2604,6 +2749,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R11-4",
@@ -2623,6 +2769,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R11-5",
@@ -2645,6 +2792,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "R11-6",
@@ -2664,6 +2812,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "R12-1",
@@ -2683,6 +2832,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.PALM,
   },
   {
     id: "R12-2",
@@ -2702,6 +2852,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "R12-3",
@@ -2721,6 +2872,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.PALM,
   },
   {
     id: "R13-1",
@@ -2740,6 +2892,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "WILD1-1",
@@ -2759,6 +2912,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "WILD1-2",
@@ -2778,6 +2932,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.TALL_GRASS,
   },
   {
     id: "WILD1-3",
@@ -2797,6 +2952,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "WILD1-4",
@@ -2816,6 +2972,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "WILD1-5",
@@ -2835,6 +2992,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "WILD1-6",
@@ -2850,6 +3008,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.UNKNOWN,
   },
   {
     id: "WILD1-7",
@@ -2869,6 +3028,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "WILD1-8",
@@ -2888,6 +3048,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "WILD2-1",
@@ -2907,6 +3068,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "WILD2-2",
@@ -2926,6 +3088,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "WILD2-3",
@@ -2950,6 +3113,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
   },
   {
     id: "WILD2-4",
@@ -2974,6 +3138,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
   },
   {
     id: "WILD2-5",
@@ -2993,6 +3158,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "WILD2-6",
@@ -3012,6 +3178,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
   {
     id: "WILD2-7",
@@ -3031,5 +3198,6 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
+    type: PLANT_TYPES.BIG_TREE,
   },
 ];

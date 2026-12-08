@@ -36,6 +36,14 @@ describe("generateData", () => {
     assert.match(result, /"observation": \{\}/);
     assert.match(result, /"status": STATUS\.HEALTHY/);
     assert.match(result, /"status": STATUS\.EMPTY/);
+    assert.match(result, /"type": PLANT_TYPES\.BIG_TREE/);
+  });
+
+  it("rejects pits without a plant type mapping", () => {
+    assert.throws(
+      () => generateData([{ id: "UNKNOWN-PIT", status: "healthy" }]),
+      /Missing plant type for pit "UNKNOWN-PIT"/,
+    );
   });
 
   it("preserves existing schema fields and serializes every supported status", () => {

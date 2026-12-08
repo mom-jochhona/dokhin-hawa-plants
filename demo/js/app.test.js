@@ -23,9 +23,20 @@ class EventTargetMock {
 
 class ElementMock {
   attributes = new Map();
+  listeners = new Map();
   hidden = false;
   textContent = "";
   children = [];
+
+  addEventListener(type, listener) {
+    const listeners = this.listeners.get(type) ?? [];
+    listeners.push(listener);
+    this.listeners.set(type, listeners);
+  }
+
+  dispatch(type) {
+    for (const listener of this.listeners.get(type) ?? []) listener();
+  }
 
   setAttribute(name, value) {
     this.attributes.set(name, value);
@@ -59,25 +70,28 @@ class FilterMock {
 }
 
 function createApp({
-  initialFilters = { status: "", name: "" },
+  initialFilters = { status: "", name: "", type: "" },
   initialPitId = null,
   pitData = [
     {
       id: "pit-1",
       status: STATUS.HEALTHY,
       name: { common: "Neem" },
+      type: "Big Tree",
       photos: [],
     },
     {
       id: "pit-2",
       status: STATUS.WEAK,
       name: { common: "Neem" },
+      type: "Small Tree",
       photos: [],
     },
     {
       id: "pit-3",
       status: STATUS.HEALTHY,
       name: { common: "Mango" },
+      type: "Big Tree",
       photos: [],
     },
   ],
@@ -86,10 +100,12 @@ function createApp({
   const filterToggle = new ElementMock();
   const filtersPanel = new ElementMock();
   const activeFilterCount = new ElementMock();
+  const clearFiltersButton = new ElementMock();
   const filterResults = new ElementMock();
   const statusFilter = new FilterMock();
   const nameFilter = new FilterMock();
-  filtersPanel.querySelectorAll = () => [statusFilter, nameFilter];
+  const typeFilter = new FilterMock();
+  filtersPanel.querySelectorAll = () => [statusFilter, nameFilter, typeFilter];
 
   const pitModalElement = new ElementMock();
   const mapComponent = new ElementMock();
@@ -99,6 +115,7 @@ function createApp({
     ["#filters-toggle", filterToggle],
     ["#filters-panel", filtersPanel],
     ["#active-filter-count", activeFilterCount],
+    ["#clear-filters", clearFiltersButton],
     ["#filter-results", filterResults],
     ["pit-modal", pitModalElement],
     ["map-component", mapComponent],
@@ -196,7 +213,9 @@ function createApp({
     pitData,
     statusFilter,
     nameFilter,
+    typeFilter,
     activeFilterCount,
+    clearFiltersButton,
     filterResults,
     mapComponent,
     windowRef,
@@ -211,15 +230,21 @@ function createApp({
 
 test("initializes filters, counts, map, modal, and filter panel from URL state", () => {
   const app = createApp({
-    initialFilters: { status: STATUS.HEALTHY, name: "Neem" },
+    initialFilters: {
+      status: STATUS.HEALTHY,
+      name: "Neem",
+      type: "Big Tree",
+    },
     initialPitId: "pit-1",
   });
 
   assert.equal(app.statusFilter.value, STATUS.HEALTHY);
   assert.equal(app.nameFilter.value, "Neem");
+  assert.equal(app.typeFilter.value, "Big Tree");
   assert.equal(app.filterResults.textContent, "1 pit shown.");
-  assert.equal(app.activeFilterCount.textContent, 2);
+  assert.equal(app.activeFilterCount.textContent, 3);
   assert.equal(app.activeFilterCount.hidden, false);
+  assert.equal(app.clearFiltersButton.hidden, false);
   assert.deepEqual(app.modal.opened, [0]);
   assert.deepEqual(app.mapComponent.options.pits, app.pitData);
   assert.deepEqual(app.mapComponent.options.statusStyles, STATUS_STYLES);
@@ -234,17 +259,26 @@ test("initializes filters, counts, map, modal, and filter panel from URL state",
     app.nameFilter.configuration.options.map(({ value }) => value),
     ["", "Mango", "Neem"],
   );
+  assert.deepEqual(
+    app.typeFilter.configuration.options.map(({ value }) => value),
+    ["", "Big Tree"],
+  );
 });
 
 test("ignores invalid URL filters and initializes with all pits visible", () => {
   const app = createApp({
-    initialFilters: { status: "unknown", name: "Unknown plant" },
+    initialFilters: {
+      status: "unknown",
+      name: "Unknown plant",
+      type: "Unknown type",
+    },
   });
 
   assert.equal(app.statusFilter.value, "");
   assert.equal(app.nameFilter.value, "");
   assert.equal(app.filterResults.textContent, "3 pits shown.");
   assert.equal(app.activeFilterCount.hidden, true);
+  assert.equal(app.clearFiltersButton.hidden, true);
 });
 
 test("applies filter changes, updates counts and URL state, and rerenders the map", () => {
@@ -253,7 +287,7 @@ test("applies filter changes, updates counts and URL state, and rerenders the ma
   app.statusFilter.change(STATUS.WEAK);
 
   assert.deepEqual(app.urlState.replacedFilters, [
-    { status: STATUS.WEAK, name: "" },
+    { status: STATUS.WEAK, name: "", type: "" },
   ]);
   assert.equal(app.filterResults.textContent, "1 pit shown.");
   assert.equal(app.activeFilterCount.textContent, 1);
@@ -286,11 +320,12 @@ test("ignores map selections that do not resolve to a pit", () => {
 test("handles popstate by restoring filters and opening the matching visible pit", () => {
   const app = createApp();
 
-  app.urlState.filters = { status: STATUS.WEAK, name: "" };
+  app.urlState.filters = { status: STATUS.WEAK, name: "", type: "Small Tree" };
   app.urlState.pitId = "pit-2";
   app.windowRef.dispatch("popstate");
 
   assert.equal(app.statusFilter.value, STATUS.WEAK);
+  assert.equal(app.typeFilter.value, "Small Tree");
   assert.equal(app.filterResults.textContent, "1 pit shown.");
   assert.deepEqual(app.modal.opened, [1]);
   assert.equal(app.mapComponent.renderCount, 1);
@@ -342,7 +377,7 @@ test("updates each filter's options from the other active filter", () => {
 test("refreshes dependent options when filters are restored from browser history", () => {
   const app = createApp();
 
-  app.urlState.filters = { status: STATUS.WEAK, name: "" };
+  app.urlState.filters = { status: STATUS.WEAK, name: "", type: "" };
   app.windowRef.dispatch("popstate");
 
   assert.deepEqual(
@@ -350,4 +385,71 @@ test("refreshes dependent options when filters are restored from browser history
     ["", "Neem"],
   );
   assert.equal(app.statusFilter.value, STATUS.WEAK);
+});
+
+test("applies the type filter and writes it to URL state", () => {
+  const app = createApp();
+  app.typeFilter.change("Small Tree");
+  assert.deepEqual(app.urlState.replacedFilters, [
+    { status: "", name: "", type: "Small Tree" },
+  ]);
+  assert.equal(app.filterResults.textContent, "1 pit shown.");
+  assert.equal(app.pitData[0].isVisibleOnMap, false);
+  assert.equal(app.pitData[1].isVisibleOnMap, true);
+  assert.equal(app.pitData[2].isVisibleOnMap, false);
+});
+
+test("updates type options when status and name filters change", () => {
+  const app = createApp();
+  app.statusFilter.change(STATUS.HEALTHY);
+  assert.deepEqual(
+    app.typeFilter.configuration.options.map(({ value }) => value),
+    ["", "Big Tree"],
+  );
+  app.nameFilter.change("Neem");
+  assert.deepEqual(
+    app.typeFilter.configuration.options.map(({ value }) => value),
+    ["", "Big Tree"],
+  );
+});
+
+test("restores the type filter and dependent options on popstate", () => {
+  const app = createApp();
+  app.urlState.filters = {
+    status: STATUS.WEAK,
+    name: "Neem",
+    type: "Small Tree",
+  };
+  app.windowRef.dispatch("popstate");
+  assert.equal(app.statusFilter.value, STATUS.WEAK);
+  assert.equal(app.nameFilter.value, "Neem");
+  assert.equal(app.typeFilter.value, "Small Tree");
+  assert.equal(app.filterResults.textContent, "1 pit shown.");
+});
+
+test("clears all active filters, updates the URL, and rerenders every pit", () => {
+  const app = createApp();
+
+  app.statusFilter.change(STATUS.HEALTHY);
+  app.nameFilter.change("Neem");
+  app.typeFilter.change("Big Tree");
+
+  assert.equal(app.activeFilterCount.textContent, 3);
+  assert.equal(app.clearFiltersButton.hidden, false);
+
+  app.clearFiltersButton.dispatch("click");
+
+  assert.equal(app.statusFilter.value, "");
+  assert.equal(app.nameFilter.value, "");
+  assert.equal(app.typeFilter.value, "");
+  assert.equal(app.activeFilterCount.hidden, true);
+  assert.equal(app.clearFiltersButton.hidden, true);
+  assert.equal(app.filterResults.textContent, "3 pits shown.");
+  assert.ok(app.pitData.every((pit) => pit.isVisibleOnMap));
+  assert.deepEqual(app.urlState.replacedFilters.at(-1), {
+    status: "",
+    name: "",
+    type: "",
+  });
+  assert.equal(app.mapComponent.renderCount, 4);
 });
