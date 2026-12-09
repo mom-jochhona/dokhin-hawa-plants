@@ -17,20 +17,28 @@ function createPits() {
       status: STATUS.HEALTHY,
       name: { common: "Mango" },
       type: TYPE.BIG_TREE,
+      purposes: ["Fruit", "Shade"],
     },
     {
       id: "PIT-2",
       status: STATUS.WEAK,
       name: { common: "Mango" },
       type: TYPE.SMALL_TREE,
+      purposes: ["Fruit"],
     },
     {
       id: "PIT-3",
       status: STATUS.HEALTHY,
       name: { common: "Guava" },
       type: TYPE.BIG_TREE,
+      purposes: ["Ornamental"],
     },
-    { id: "PIT-4", status: STATUS.EMPTY, type: TYPE.GROUND_COVER },
+    {
+      id: "PIT-4",
+      status: STATUS.EMPTY,
+      type: TYPE.GROUND_COVER,
+      purposes: [],
+    },
   ];
 }
 
@@ -42,11 +50,12 @@ test("initializes all pits as visible on the map", () => {
   assert.ok(pits.every((pit) => pit.isVisibleOnMap));
 });
 
-test("returns all unique status, name, and type options without active filters", () => {
+test("returns all unique filter options without active filters", () => {
   assert.deepEqual(getFilters(createPits()), {
     statuses: ["empty", "healthy", "weak"],
     names: ["Guava", "Mango"],
     types: ["Big Tree", "Ground Cover", "Small Tree"],
+    purposes: ["Fruit", "Ornamental", "Shade"],
   });
 });
 
@@ -57,6 +66,7 @@ test("derives status options from active name and type filters", () => {
       statuses: [STATUS.HEALTHY],
       names: ["Guava", "Mango"],
       types: [TYPE.BIG_TREE, TYPE.SMALL_TREE],
+      purposes: ["Fruit", "Shade"],
     },
   );
 });
@@ -71,6 +81,7 @@ test("derives name options from active status and type filters", () => {
       statuses: [STATUS.HEALTHY],
       names: ["Guava", "Mango"],
       types: [TYPE.BIG_TREE],
+      purposes: ["Fruit", "Ornamental", "Shade"],
     },
   );
 });
@@ -82,6 +93,7 @@ test("derives type options from active status and name filters", () => {
       statuses: [STATUS.HEALTHY, STATUS.WEAK],
       names: ["Mango"],
       types: [TYPE.SMALL_TREE],
+      purposes: ["Fruit"],
     },
   );
 });
@@ -97,6 +109,7 @@ test("derives each filter's options using all other active filters", () => {
       statuses: [STATUS.HEALTHY],
       names: ["Guava", "Mango"],
       types: [TYPE.BIG_TREE],
+      purposes: ["Fruit", "Shade"],
     },
   );
 });
@@ -129,6 +142,56 @@ test("combines status, name, and type filters using AND logic", () => {
   );
 });
 
+test("filters pits by purpose", () => {
+  const pits = createPits();
+  const applyFilters = initializePitFiltering(pits);
+
+  applyFilters({ purpose: "Fruit" });
+
+  assert.deepEqual(
+    pits.filter((pit) => pit.isVisibleOnMap).map((pit) => pit.id),
+    ["PIT-1", "PIT-2"],
+  );
+});
+
+test("derives purpose options from the other active filters", () => {
+  assert.deepEqual(
+    getFilters(createPits(), {
+      status: STATUS.HEALTHY,
+      name: "Mango",
+      type: TYPE.BIG_TREE,
+      purpose: "Fruit",
+    }).purposes,
+    ["Fruit", "Shade"],
+  );
+});
+
+test("combines purpose with status, name, and type filters using AND logic", () => {
+  const pits = createPits();
+  const applyFilters = initializePitFiltering(pits);
+
+  applyFilters({
+    status: STATUS.HEALTHY,
+    name: "Mango",
+    type: TYPE.BIG_TREE,
+    purpose: "Fruit",
+  });
+
+  assert.deepEqual(
+    pits.filter((pit) => pit.isVisibleOnMap).map((pit) => pit.id),
+    ["PIT-1"],
+  );
+});
+
+test("does not match pits with no purposes", () => {
+  const pits = [{ id: "PIT-1", status: STATUS.HEALTHY, purposes: [] }];
+  const applyFilters = initializePitFiltering(pits);
+
+  applyFilters({ purpose: "Fruit" });
+
+  assert.equal(pits[0].isVisibleOnMap, false);
+});
+
 test("shows all pits when filters are cleared", () => {
   const pits = createPits();
   const applyFilters = initializePitFiltering(pits);
@@ -137,6 +200,7 @@ test("shows all pits when filters are cleared", () => {
     status: STATUS.HEALTHY,
     name: "Mango",
     type: TYPE.BIG_TREE,
+    purpose: "Fruit",
   });
   applyFilters();
 

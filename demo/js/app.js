@@ -37,7 +37,7 @@ export function initializeApp({
   const activeFilterCount = root.querySelector("#active-filter-count");
   const clearFiltersButton = root.querySelector("#clear-filters");
   const filterResults = root.querySelector("#filter-results");
-  const [statusFilter, nameFilter, typeFilter] =
+  const [statusFilter, nameFilter, typeFilter, purposeFilter] =
     filtersPanel.querySelectorAll("filter-data");
 
   initializeFilterPanelFn({
@@ -56,10 +56,15 @@ export function initializeApp({
         : "",
       name: allFilters.names.includes(filters.name) ? filters.name : "",
       type: allFilters.types.includes(filters.type) ? filters.type : "",
+      purpose: allFilters.purposes.includes(filters.purpose)
+        ? filters.purpose
+        : "",
     };
   }
 
-  let filters = getValidFilters(urlState.getParams(["status", "name", "type"]));
+  let filters = getValidFilters(
+    urlState.getParams(["status", "name", "type", "purpose"]),
+  );
 
   statusFilter.initialize({
     options: [],
@@ -76,8 +81,13 @@ export function initializeApp({
     onChange: (value) => handleFilterChange({ type: value }),
   });
 
+  purposeFilter.initialize({
+    options: [],
+    onChange: (value) => handleFilterChange({ purpose: value }),
+  });
+
   function updateFilterOptions() {
-    const { statuses, names, types } = getFiltersFn(pitData, filters);
+    const { statuses, names, types, purposes } = getFiltersFn(pitData, filters);
 
     statusFilter.setOptions([
       { value: "", label: "All statuses" },
@@ -95,9 +105,15 @@ export function initializeApp({
       ...types.map((value) => ({ value, label: value })),
     ]);
 
+    purposeFilter.setOptions([
+      { value: "", label: "All purposes" },
+      ...purposes.map((value) => ({ value, label: value })),
+    ]);
+
     statusFilter.value = filters.status;
     nameFilter.value = filters.name;
     typeFilter.value = filters.type;
+    purposeFilter.value = filters.purpose;
   }
 
   function updateVisiblePitCount() {
@@ -190,11 +206,13 @@ export function initializeApp({
   }
 
   clearFiltersButton.addEventListener("click", () => {
-    handleFilterChange({ status: "", name: "", type: "" });
+    handleFilterChange({ status: "", name: "", type: "", purpose: "" });
   });
 
   windowRef.addEventListener("popstate", () => {
-    filters = getValidFilters(urlState.getParams(["status", "name", "type"]));
+    filters = getValidFilters(
+      urlState.getParams(["status", "name", "type", "purpose"]),
+    );
 
     updateFilterOptions();
     applyFilters(filters);
