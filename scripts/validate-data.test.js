@@ -9,7 +9,7 @@ describe("validateData", () => {
     assert.deepEqual(validateData(pits), []);
   });
 
-  it("reports invalid pit records", () => {
+  it("reports invalid pit records using the schema", () => {
     const invalidPits = [
       {
         id: "R1-1",
@@ -48,28 +48,30 @@ describe("validateData", () => {
 
     const errors = validateData(invalidPits);
 
-    assert.ok(errors.includes('R1-1: invalid status "unknown"'));
-    assert.ok(errors.includes('R1-1: invalid type "Unknown type"'));
-    assert.ok(errors.includes("R1-1: missing or invalid coordinates"));
-    assert.ok(errors.includes("R1-1: invalid location"));
-    assert.ok(errors.includes("R1-1: missing or invalid name"));
-    assert.ok(errors.includes("R1-1: invalid remark"));
-    assert.ok(errors.includes("R1-1: legacy section field"));
-    assert.ok(errors.includes("R1-1: legacy position field"));
-    assert.ok(errors.includes("R1-1: legacy remarks field"));
-    assert.ok(errors.includes("R1-1: unexpected override property"));
+    assert.ok(errors.includes('R1-1.status: invalid value "unknown"'));
+    assert.ok(errors.includes('R1-1.type: invalid value "Unknown type"'));
+    assert.ok(errors.includes("R1-1.coordinates: expected an object"));
+    assert.ok(errors.includes("R1-1.location.position: expected a number"));
+    assert.ok(errors.includes("R1-1.name: expected an object"));
+    assert.ok(
+      errors.includes("R1-1.remark.titleColor: missing required field"),
+    );
+    assert.ok(errors.includes("R1-1.remark.text: missing required field"));
+    assert.ok(errors.includes("R1-1.section: unexpected field"));
+    assert.ok(errors.includes("R1-1.position: unexpected field"));
+    assert.ok(errors.includes("R1-1.remarks: unexpected field"));
+    assert.ok(errors.includes("R1-1.overrides.color: unexpected field"));
     assert.ok(errors.includes("R1-1: duplicate id"));
-    assert.ok(errors.includes("R1-1: empty pit should not have a name"));
-    assert.ok(errors.includes("(unknown id): missing id"));
-    assert.ok(errors.includes("(unknown id): missing or invalid name"));
-    assert.ok(errors.includes("R1-1: empty overrides object"));
+    assert.ok(errors.includes("R1-1.name: must not be present"));
+    assert.ok(errors.includes("(unknown id): missing or invalid id"));
+    assert.ok(errors.includes("R1-1.overrides: must not be empty"));
   });
 
   it("reports dataset-level count mismatches", () => {
     const errors = validateData([]);
 
     assert.ok(errors.includes("Expected 152 pits, found 0"));
-    assert.ok(errors.includes("Expected exactly 8 empty pits"));
-    assert.ok(errors.includes("Expected exactly 4 weak pits"));
+    assert.ok(errors.includes("Expected 8 empty pits, found 0"));
+    assert.ok(errors.includes("Expected 4 weak pits, found 0"));
   });
 });

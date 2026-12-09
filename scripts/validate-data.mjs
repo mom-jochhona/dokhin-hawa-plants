@@ -1,102 +1,137 @@
 import { pathToFileURL } from "node:url";
-import { pits, PLANT_TYPES, STATUS } from "../demo/js/data.js";
+import { pits } from "../demo/js/data.js";
+import { schema, STATUS } from "./data-schema.js";
 
-const validStatuses = Object.values(STATUS);
-const validTypes = Object.values(PLANT_TYPES);
+function validateValue(value, definition, path, errors) {
+  if (definition.type === "enum") {
+    if (!definition.values.includes(value)) {
+      errors.push(`${path}: invalid value "${value}"`);
+    }
+    return;
+  }
+
+  if (definition.type === "array") {
+    if (!Array.isArray(value)) {
+      errors.push(`${path}: expected an array`);
+      return;
+    }
+    value.forEach((item, index) => {
+      validateValue(item, definition.items, `${path}[${index}]`, errors);
+    });
+    return;
+  }
+
+  if (definition.type === "object") {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+      errors.push(`${path}: expected an object`);
+      return;
+    }
+
+    if (definition.properties) {
+      for (const [key, childDefinition] of Object.entries(
+        definition.properties,
+      )) {
+        if (Object.hasOwn(value, key)) {
+          validateValue(value[key], childDefinition, `${path}.${key}`, errors);
+        } else if (childDefinition.required) {
+          errors.push(`${path}.${key}: missing required field`);
+        }
+      }
+
+      if (definition.additionalProperties === false) {
+        for (const key of Object.keys(value)) {
+          if (!Object.hasOwn(definition.properties, key)) {
+            errors.push(`${path}.${key}: unexpected field`);
+          }
+        }
+      }
+    }
+
+    if (definition.values) {
+      for (const [key, item] of Object.entries(value)) {
+        validateValue(item, definition.values, `${path}.${key}`, errors);
+      }
+    }
+
+    if (definition.allowEmpty === false && Object.keys(value).length === 0) {
+      errors.push(`${path}: must not be empty`);
+    }
+    return;
+  }
+
+  if (definition.type === "number") {
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+      errors.push(`${path}: expected a number`);
+    } else if (definition.integer && !Number.isInteger(value)) {
+      errors.push(`${path}: expected an integer`);
+    }
+    return;
+  }
+
+  if (typeof value !== definition.type) {
+    errors.push(`${path}: expected ${definition.type}`);
+  }
+}
 
 export function validateData(sourcePits) {
   const errors = [];
 
-  function check(condition, message) {
-    if (!condition) errors.push(message);
+  if (sourcePits.length !== schema.pitCount) {
+    errors.push(`Expected ${schema.pitCount} pits, found ${sourcePits.length}`);
   }
 
-  check(
-    sourcePits.length === 152,
-    `Expected 152 pits, found ${sourcePits.length}`,
-  );
-
   const ids = new Set();
-
   for (const pit of sourcePits) {
     const label = pit.id ?? "(unknown id)";
 
-    check(Boolean(pit.id), `${label}: missing id`);
-    check(!ids.has(pit.id), `${label}: duplicate id`);
+    if (typeof pit.id !== "string" || !pit.id) {
+      errors.push(`${label}: missing or invalid id`);
+    } else if (ids.has(pit.id)) {
+      errors.push(`${label}: duplicate id`);
+    }
     ids.add(pit.id);
 
-    check(
-      pit.coordinates && typeof pit.coordinates === "object",
-      `${label}: missing or invalid coordinates`,
-    );
+    for (const [field, definition] of Object.entries(schema.fields)) {
+      const requiredByCondition =
+        definition.requiredWhen &&
+        pit[definition.requiredWhen.field] !==
+          definition.requiredWhen.notEquals;
+      const forbiddenByCondition =
+        definition.forbiddenWhen &&
+        pit[definition.forbiddenWhen.field] === definition.forbiddenWhen.equals;
 
-    check(
-      validStatuses.includes(pit.status),
-      `${label}: invalid status "${pit.status}"`,
-    );
+      if (forbiddenByCondition && Object.hasOwn(pit, field)) {
+        errors.push(`${label}.${field}: must not be present`);
+        continue;
+      }
 
-    check(
-      validTypes.includes(pit.type),
-      `${label}: invalid type "${pit.type}"`,
-    );
+      if (!Object.hasOwn(pit, field)) {
+        if (definition.required || requiredByCondition) {
+          errors.push(`${label}.${field}: missing required field`);
+        }
+        continue;
+      }
 
-    check(
-      pit.location &&
-        typeof pit.location.section === "string" &&
-        Number.isInteger(pit.location.position),
-      `${label}: invalid location`,
-    );
-
-    if (pit.status === STATUS.EMPTY) {
-      check(!("name" in pit), `${label}: empty pit should not have a name`);
-    } else {
-      check(
-        pit.name &&
-          typeof pit.name.common === "string" &&
-          typeof pit.name.scientific === "string",
-        `${label}: missing or invalid name`,
-      );
+      validateValue(pit[field], definition, `${label}.${field}`, errors);
     }
 
-    if ("remark" in pit) {
-      check(
-        pit.remark &&
-          typeof pit.remark === "object" &&
-          typeof pit.remark.title === "string" &&
-          typeof pit.remark.titleColor === "string" &&
-          typeof pit.remark.text === "string",
-        `${label}: invalid remark`,
-      );
-    }
-
-    check(!("section" in pit), `${label}: legacy section field`);
-    check(!("position" in pit), `${label}: legacy position field`);
-    check(!("remarks" in pit), `${label}: legacy remarks field`);
-
-    if (pit.overrides) {
-      check(
-        Object.keys(pit.overrides).every((key) =>
-          ["fill", "stroke"].includes(key),
-        ),
-        `${label}: unexpected override property`,
-      );
-
-      check(
-        Object.keys(pit.overrides).length > 0,
-        `${label}: empty overrides object`,
-      );
+    for (const field of Object.keys(pit)) {
+      if (!Object.hasOwn(schema.fields, field)) {
+        errors.push(`${label}.${field}: unexpected field`);
+      }
     }
   }
 
-  check(
-    sourcePits.filter((pit) => pit.status === STATUS.EMPTY).length === 8,
-    "Expected exactly 8 empty pits",
-  );
-
-  check(
-    sourcePits.filter((pit) => pit.status === STATUS.WEAK).length === 4,
-    "Expected exactly 4 weak pits",
-  );
+  for (const [status, expectedCount] of Object.entries(schema.statusCounts)) {
+    const actualCount = sourcePits.filter(
+      (pit) => pit.status === status,
+    ).length;
+    if (actualCount !== expectedCount) {
+      errors.push(
+        `Expected ${expectedCount} ${status} pits, found ${actualCount}`,
+      );
+    }
+  }
 
   return errors;
 }
@@ -112,8 +147,7 @@ function runValidation() {
   }
 
   console.log(`Validated ${pits.length} pits successfully.`);
-  console.log(`Statuses: ${validStatuses.join(", ")}`);
-  console.log(`Plant types: ${validTypes.join(", ")}`);
+  console.log(`Statuses: ${Object.values(STATUS).join(", ")}`);
 }
 
 if (

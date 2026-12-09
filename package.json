@@ -9,6 +9,7 @@
     "test": "npm run lint && npm run format:check && node --test",
     "test:coverage": "c8 --all --include=\"lib/**/*.js\" --include=\"scripts/**/*.{js,mjs}\" --include=\"demo/**/*.js\" --exclude=\"**/*.test.js\" --reporter=text --reporter=html node --test",
     "build:demo": "node scripts/build-demo.mjs",
+    "update:data": "node scripts/update-data.mjs",
     "validate:data": "node scripts/validate-data.mjs",
     "dev:build": "chokidar 'demo/**/*' 'lib/**/*' 'scripts/assemble-html.mjs' 'scripts/build-demo.mjs' -c 'node scripts/dev-build.mjs'",
     "dev:serve": "browser-sync start --server dist --no-open"
