@@ -94,8 +94,8 @@ export function validateData(sourcePits) {
   );
 
   check(
-    sourcePits.filter((pit) => pit.status === STATUS.WEAK).length === 6,
-    "Expected exactly 6 weak pits",
+    sourcePits.filter((pit) => pit.status === STATUS.WEAK).length === 4,
+    "Expected exactly 4 weak pits",
   );
 
   return errors;

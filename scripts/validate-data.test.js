@@ -70,6 +70,6 @@ describe("validateData", () => {
 
     assert.ok(errors.includes("Expected 152 pits, found 0"));
     assert.ok(errors.includes("Expected exactly 8 empty pits"));
-    assert.ok(errors.includes("Expected exactly 6 weak pits"));
+    assert.ok(errors.includes("Expected exactly 4 weak pits"));
   });
 });

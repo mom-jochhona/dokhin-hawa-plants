@@ -3097,7 +3097,7 @@ export const pits = [
       y: 792,
     },
     photos: ["WILD2-3_20260826.webp", "WILD2-3_20261123.webp"],
-    status: STATUS.WEAK,
+    status: STATUS.HEALTHY,
     location: {
       section: "WILD2",
       position: 3,
@@ -3105,11 +3105,6 @@ export const pits = [
     name: {
       common: "Honge",
       scientific: "",
-    },
-    remark: {
-      title: "Action Required",
-      titleColor: "#ff0000",
-      text: "Surrounding needs to be cleaned or else the plant will suffocate to death",
     },
     plantationDate: "",
     observation: {},
@@ -3122,7 +3117,7 @@ export const pits = [
       y: 720,
     },
     photos: ["WILD2-4_20260826.webp", "WILD2-4_20261123.webp"],
-    status: STATUS.WEAK,
+    status: STATUS.HEALTHY,
     location: {
       section: "WILD2",
       position: 4,
@@ -3130,11 +3125,6 @@ export const pits = [
     name: {
       common: "Mulberry",
       scientific: "",
-    },
-    remark: {
-      title: "Action Required",
-      titleColor: "#ff0000",
-      text: "Surrounding needs to be cleaned or else the plant will suffocate to death",
     },
     plantationDate: "",
     observation: {},
