@@ -5,9 +5,18 @@ export const STATUS = {
 };
 
 export const STATUS_STYLES = {
-  [STATUS.HEALTHY]: { fill: "#32b900", stroke: "#17212b" },
-  [STATUS.WEAK]: { fill: "#ff0000", stroke: "#17212b" },
-  [STATUS.EMPTY]: { fill: "#ffffff", stroke: "#17212b" },
+  healthy: {
+    fill: "#32b900",
+    stroke: "#17212b",
+  },
+  weak: {
+    fill: "#ff0000",
+    stroke: "#17212b",
+  },
+  empty: {
+    fill: "#ffffff",
+    stroke: "#17212b",
+  },
 };
 
 export const PLANT_TYPES = {
@@ -24,45 +33,22 @@ export const PLANT_TYPES = {
   UNKNOWN: "Unknown",
 };
 
-// Plant data schema:
-//
-// pits: [
-//   {
-//     id: 'R1-1',
-//     plantationDate: '20261123',
-//     status: STATUS.HEALTHY,
-//     type: PLANT_TYPES.BIG_TREE,
-//     location: {
-//       section: 'R1',
-//       position: 1
-//     },
-//     name: {
-//       common: 'Common Name',
-//       scientific: 'Scientific Name'
-//     },
-//     coordinates: { x: 100, y: 200 },
-//     photos: ['photo1.jpg', 'photo2.jpg'],
-//     overrides: {
-//       fill: '#ffb000',
-//       stroke: '#ff0000'
-//     },
-//     remark: {
-//       title: 'Remark Title',
-//       titleColor: '#ff0000',
-//       text: 'This is a remark about the pit.'
-//     },
-//     observation: {
-//       '20261123': 'New shoots appeared.'
-//     }
-//   }
-// ]
-//
-// Notes:
-// - status is one of STATUS.HEALTHY, STATUS.WEAK, or STATUS.EMPTY.
-// - Empty pits do not have a name.
-// - overrides is optional and can contain fill, stroke, or both.
-// - remark and observation are optional.
-//
+export const PLANT_PURPOSES = {
+  ORNAMENTAL: "Ornamental",
+  SACRED: "Sacred",
+  FRAGRANT: "Fragrant",
+  FRUIT: "Fruit",
+  SHADE: "Shade",
+  AROMATIC: "Aromatic",
+  TIMBER: "Timber",
+  BIOMASS: "Biomass",
+  KEYSTONE: "Keystone",
+  SUSTAINABILITY: "Sustainability",
+  DIVERSITY: "Diversity",
+  MEDICINAL: "Medicinal",
+  APPEARANCE: "Appearance",
+  POLES: "Poles",
+};
 
 export const pits = [
   {
@@ -72,7 +58,7 @@ export const pits = [
       y: 514,
     },
     photos: ["AVENUE-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "AVENUE",
       position: 1,
@@ -83,7 +69,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "AVENUE-2",
@@ -92,7 +79,7 @@ export const pits = [
       y: 442,
     },
     photos: ["AVENUE-2_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "AVENUE",
       position: 2,
@@ -103,7 +90,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "AVENUE-3",
@@ -112,7 +100,7 @@ export const pits = [
       y: 370,
     },
     photos: ["AVENUE-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "AVENUE",
       position: 3,
@@ -123,7 +111,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "AVENUE-4",
@@ -132,7 +121,7 @@ export const pits = [
       y: 300,
     },
     photos: ["AVENUE-4_20261123.webp", "AVENUE-4_20261127.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "AVENUE",
       position: 4,
@@ -143,7 +132,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Sacred", "Ornamental"],
   },
   {
     id: "AVENUE-5",
@@ -152,7 +142,7 @@ export const pits = [
       y: 229,
     },
     photos: ["AVENUE-5_20260924.webp", "AVENUE-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "AVENUE",
       position: 5,
@@ -163,7 +153,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "AVENUE-6",
@@ -172,7 +163,7 @@ export const pits = [
       y: 158,
     },
     photos: ["AVENUE-6_20260924.webp", "AVENUE-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "AVENUE",
       position: 6,
@@ -183,7 +174,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "AVENUE-7",
@@ -192,7 +184,7 @@ export const pits = [
       y: 87,
     },
     photos: ["AVENUE-7_20260924.webp", "AVENUE-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "AVENUE",
       position: 7,
@@ -203,7 +195,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fragrant"],
   },
   {
     id: "R1-1",
@@ -212,7 +205,7 @@ export const pits = [
       y: 530,
     },
     photos: ["R1-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R1",
       position: 1,
@@ -223,7 +216,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Keystone"],
   },
   {
     id: "R1-2",
@@ -232,7 +226,7 @@ export const pits = [
       y: 532,
     },
     photos: ["R1-2_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R1",
       position: 2,
@@ -243,7 +237,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R1-3",
@@ -252,7 +247,7 @@ export const pits = [
       y: 542,
     },
     photos: ["R1-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R1",
       position: 3,
@@ -263,7 +258,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R1-4",
@@ -272,7 +268,7 @@ export const pits = [
       y: 564,
     },
     photos: ["R1-4_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R1",
       position: 4,
@@ -283,7 +279,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Aromatic"],
   },
   {
     id: "R1-5",
@@ -292,7 +289,7 @@ export const pits = [
       y: 599,
     },
     photos: ["R1-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R1",
       position: 5,
@@ -303,7 +300,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "R1-6",
@@ -312,7 +310,7 @@ export const pits = [
       y: 638,
     },
     photos: ["R1-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R1",
       position: 6,
@@ -323,7 +321,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit", "Shade"],
   },
   {
     id: "R2-1",
@@ -332,7 +331,7 @@ export const pits = [
       y: 455,
     },
     photos: ["R2-1_20260826.webp", "R2-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R2",
       position: 1,
@@ -343,7 +342,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sacred", "Fragrant", "Ornamental"],
   },
   {
     id: "R2-2",
@@ -352,7 +352,7 @@ export const pits = [
       y: 462,
     },
     photos: ["R2-2_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R2",
       position: 2,
@@ -363,7 +363,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sacred"],
   },
   {
     id: "R2-3",
@@ -372,7 +373,7 @@ export const pits = [
       y: 473,
     },
     photos: ["R2-3_20260826.webp", "R2-3_20260924.webp", "R2-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R2",
       position: 3,
@@ -383,7 +384,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fragrant"],
   },
   {
     id: "R2-4",
@@ -392,7 +394,7 @@ export const pits = [
       y: 484,
     },
     photos: ["R2-4_20260826.webp", "R2-4_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R2",
       position: 4,
@@ -403,7 +405,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R2-5",
@@ -412,7 +415,7 @@ export const pits = [
       y: 516,
     },
     photos: ["R2-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R2",
       position: 5,
@@ -426,7 +429,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R2-6",
@@ -435,7 +439,7 @@ export const pits = [
       y: 556,
     },
     photos: ["R2-6_20260826.webp", "R2-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R2",
       position: 6,
@@ -446,7 +450,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sustainability"],
   },
   {
     id: "R2-7",
@@ -455,7 +460,7 @@ export const pits = [
       y: 608,
     },
     photos: ["R2-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R2",
       position: 7,
@@ -466,7 +471,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R2-8",
@@ -475,7 +481,7 @@ export const pits = [
       y: 659,
     },
     photos: ["R2-8_20260826.webp", "R2-8_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R2",
       position: 8,
@@ -486,7 +492,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R3-1",
@@ -495,7 +502,7 @@ export const pits = [
       y: 386,
     },
     photos: ["R3-1_20260826.webp", "R3-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R3",
       position: 1,
@@ -506,7 +513,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R3-2",
@@ -515,7 +523,7 @@ export const pits = [
       y: 392,
     },
     photos: ["R3-2_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R3",
       position: 2,
@@ -526,7 +534,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R3-3",
@@ -535,7 +544,7 @@ export const pits = [
       y: 402,
     },
     photos: ["R3-3_20260826.webp", "R3-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R3",
       position: 3,
@@ -546,7 +555,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R3-4",
@@ -555,7 +565,7 @@ export const pits = [
       y: 416,
     },
     photos: ["R3-4_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R3",
       position: 4,
@@ -569,7 +579,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R3-5",
@@ -578,7 +589,7 @@ export const pits = [
       y: 440,
     },
     photos: ["R3-5_20260924.webp", "R3-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R3",
       position: 5,
@@ -589,7 +600,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R3-6",
@@ -598,7 +610,7 @@ export const pits = [
       y: 479,
     },
     photos: ["R3-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R3",
       position: 6,
@@ -609,7 +621,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Aromatic"],
   },
   {
     id: "R3-7",
@@ -618,7 +631,7 @@ export const pits = [
       y: 526,
     },
     photos: ["R3-7_20260826.webp", "R3-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R3",
       position: 7,
@@ -629,7 +642,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Timber"],
   },
   {
     id: "R3-8",
@@ -638,7 +652,7 @@ export const pits = [
       y: 574,
     },
     photos: ["R3-8_20260826.webp", "R3-8_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R3",
       position: 8,
@@ -652,7 +666,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: [],
   },
   {
     id: "R3-9",
@@ -661,7 +676,7 @@ export const pits = [
       y: 623,
     },
     photos: ["R3-9_20260826.webp", "R3-9_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R3",
       position: 9,
@@ -672,7 +687,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fragrant", "Ornamental"],
   },
   {
     id: "R3-10",
@@ -681,7 +697,7 @@ export const pits = [
       y: 686,
     },
     photos: ["R3-10_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R3",
       position: 10,
@@ -692,7 +708,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Sacred", "Ornamental"],
   },
   {
     id: "R4-1",
@@ -701,7 +718,7 @@ export const pits = [
       y: 321,
     },
     photos: ["R4-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R4",
       position: 1,
@@ -712,7 +729,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R4-2",
@@ -721,14 +739,15 @@ export const pits = [
       y: 320,
     },
     photos: [],
-    status: STATUS.EMPTY,
+    status: "empty",
     location: {
       section: "R4",
       position: 2,
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R4-3",
@@ -737,7 +756,7 @@ export const pits = [
       y: 330,
     },
     photos: ["R4-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R4",
       position: 3,
@@ -748,7 +767,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sustainability"],
   },
   {
     id: "R4-4",
@@ -757,14 +777,15 @@ export const pits = [
       y: 346,
     },
     photos: [],
-    status: STATUS.EMPTY,
+    status: "empty",
     location: {
       section: "R4",
       position: 4,
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R4-5",
@@ -773,7 +794,7 @@ export const pits = [
       y: 368,
     },
     photos: ["R4-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R4",
       position: 5,
@@ -784,7 +805,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit", "Biomass"],
   },
   {
     id: "R4-6",
@@ -793,7 +815,7 @@ export const pits = [
       y: 400,
     },
     photos: ["R4-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R4",
       position: 6,
@@ -807,7 +829,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R4-7",
@@ -816,7 +839,7 @@ export const pits = [
       y: 440,
     },
     photos: ["R4-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R4",
       position: 7,
@@ -827,7 +850,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: [],
   },
   {
     id: "R4-8",
@@ -836,7 +860,7 @@ export const pits = [
       y: 490,
     },
     photos: ["R4-8_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R4",
       position: 8,
@@ -847,7 +871,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SHRUB,
+    type: "Shrub",
+    purposes: ["Fruit"],
   },
   {
     id: "R4-9",
@@ -856,7 +881,7 @@ export const pits = [
       y: 544,
     },
     photos: ["R4-9_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R4",
       position: 9,
@@ -867,7 +892,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R4-10",
@@ -876,7 +902,7 @@ export const pits = [
       y: 600,
     },
     photos: ["R4-10_20260826.webp", "R4-10_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R4",
       position: 10,
@@ -887,7 +913,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "R4-11",
@@ -900,7 +927,7 @@ export const pits = [
       "R4-11_20260924.webp",
       "R4-11_20261123.webp",
     ],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R4",
       position: 11,
@@ -911,7 +938,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "R4-12",
@@ -920,7 +948,7 @@ export const pits = [
       y: 716,
     },
     photos: ["R4-12_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R4",
       position: 12,
@@ -931,7 +959,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Timber"],
   },
   {
     id: "R5-1",
@@ -940,7 +969,7 @@ export const pits = [
       y: 242,
     },
     photos: ["R5-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 1,
@@ -951,7 +980,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "R5-2",
@@ -960,7 +990,7 @@ export const pits = [
       y: 251,
     },
     photos: ["R5-2_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 2,
@@ -974,7 +1004,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sacred", "Fruit"],
   },
   {
     id: "R5-3",
@@ -983,7 +1014,7 @@ export const pits = [
       y: 260,
     },
     photos: ["R5-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 3,
@@ -994,7 +1025,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Timber"],
   },
   {
     id: "R5-4",
@@ -1003,7 +1035,7 @@ export const pits = [
       y: 273,
     },
     photos: [],
-    status: STATUS.EMPTY,
+    status: "empty",
     location: {
       section: "R5",
       position: 4,
@@ -1013,7 +1045,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R5-5",
@@ -1022,7 +1055,7 @@ export const pits = [
       y: 294,
     },
     photos: ["R5-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 5,
@@ -1036,7 +1069,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R5-6",
@@ -1045,7 +1079,7 @@ export const pits = [
       y: 324,
     },
     photos: [],
-    status: STATUS.EMPTY,
+    status: "empty",
     location: {
       section: "R5",
       position: 6,
@@ -1055,7 +1089,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R5-7",
@@ -1064,7 +1099,7 @@ export const pits = [
       y: 364,
     },
     photos: ["R5-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 7,
@@ -1078,7 +1113,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R5-8",
@@ -1087,7 +1123,7 @@ export const pits = [
       y: 410,
     },
     photos: ["R5-8_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 8,
@@ -1101,7 +1137,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: [],
   },
   {
     id: "R5-9",
@@ -1110,7 +1147,7 @@ export const pits = [
       y: 460,
     },
     photos: ["R5-9_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 9,
@@ -1124,7 +1161,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sacred", "Fruit"],
   },
   {
     id: "R5-10",
@@ -1133,7 +1171,7 @@ export const pits = [
       y: 510,
     },
     photos: ["R5-10_20260924.webp", "R5-10_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 10,
@@ -1144,7 +1182,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R5-11",
@@ -1153,7 +1192,7 @@ export const pits = [
       y: 570,
     },
     photos: ["R5-11_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 11,
@@ -1164,7 +1203,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R5-12",
@@ -1173,7 +1213,7 @@ export const pits = [
       y: 626,
     },
     photos: ["R5-12_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 12,
@@ -1184,7 +1224,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sacred"],
   },
   {
     id: "R5-13",
@@ -1193,7 +1234,7 @@ export const pits = [
       y: 680,
     },
     photos: ["R5-13_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 13,
@@ -1204,7 +1245,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R5-14",
@@ -1213,7 +1255,7 @@ export const pits = [
       y: 748,
     },
     photos: ["R5-14_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R5",
       position: 14,
@@ -1224,7 +1266,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R6-1",
@@ -1233,7 +1276,7 @@ export const pits = [
       y: 170,
     },
     photos: ["R6-1_20260826.webp", "R6-1_20260924.webp", "R6-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 1,
@@ -1244,7 +1287,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fragrant", "Ornamental"],
   },
   {
     id: "R6-2",
@@ -1253,7 +1297,7 @@ export const pits = [
       y: 179,
     },
     photos: ["R6-2_20261123.webp"],
-    status: STATUS.WEAK,
+    status: "weak",
     location: {
       section: "R6",
       position: 2,
@@ -1269,7 +1313,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "R6-3",
@@ -1278,7 +1323,7 @@ export const pits = [
       y: 186,
     },
     photos: ["R6-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 3,
@@ -1292,7 +1337,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R6-4",
@@ -1301,7 +1347,7 @@ export const pits = [
       y: 202,
     },
     photos: ["R6-4_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 4,
@@ -1315,7 +1361,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SHRUB,
+    type: "Shrub",
+    purposes: [],
   },
   {
     id: "R6-5",
@@ -1324,7 +1371,7 @@ export const pits = [
       y: 220,
     },
     photos: [],
-    status: STATUS.EMPTY,
+    status: "empty",
     location: {
       section: "R6",
       position: 5,
@@ -1334,7 +1381,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R6-6",
@@ -1343,7 +1391,7 @@ export const pits = [
       y: 250,
     },
     photos: ["R6-6_20260826.webp", "R6-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 6,
@@ -1357,7 +1405,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: [],
   },
   {
     id: "R6-7",
@@ -1366,7 +1415,7 @@ export const pits = [
       y: 284,
     },
     photos: ["R6-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 7,
@@ -1380,7 +1429,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R6-8",
@@ -1389,7 +1439,7 @@ export const pits = [
       y: 328,
     },
     photos: [],
-    status: STATUS.EMPTY,
+    status: "empty",
     location: {
       section: "R6",
       position: 8,
@@ -1399,7 +1449,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R6-9",
@@ -1408,7 +1459,7 @@ export const pits = [
       y: 380,
     },
     photos: ["R6-9_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 9,
@@ -1422,7 +1473,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R6-10",
@@ -1431,7 +1483,7 @@ export const pits = [
       y: 430,
     },
     photos: ["R6-10_20260924.webp", "R6-10_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 10,
@@ -1442,7 +1494,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SHRUB,
+    type: "Shrub",
+    purposes: ["Fruit"],
   },
   {
     id: "R6-11",
@@ -1451,7 +1504,7 @@ export const pits = [
       y: 480,
     },
     photos: ["R6-11_20260826.webp", "R6-11_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 11,
@@ -1462,7 +1515,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R6-12",
@@ -1471,7 +1525,7 @@ export const pits = [
       y: 536,
     },
     photos: ["R6-12_20260924.webp", "R6-12_20261123.webp"],
-    status: STATUS.WEAK,
+    status: "weak",
     location: {
       section: "R6",
       position: 12,
@@ -1487,7 +1541,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R6-13",
@@ -1496,7 +1551,7 @@ export const pits = [
       y: 590,
     },
     photos: ["R6-13_20260826.webp", "R6-13_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 13,
@@ -1507,7 +1562,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "R6-14",
@@ -1520,7 +1576,7 @@ export const pits = [
       "R6-14_20260924.webp",
       "R6-14_20261123.webp",
     ],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 14,
@@ -1531,7 +1587,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fragrant", "Ornamental"],
   },
   {
     id: "R6-15",
@@ -1540,7 +1597,7 @@ export const pits = [
       y: 720,
     },
     photos: ["R6-15_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 15,
@@ -1554,7 +1611,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: [],
   },
   {
     id: "R6-16",
@@ -1563,7 +1621,7 @@ export const pits = [
       y: 780,
     },
     photos: ["R6-16_20260924.webp", "R6-16_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R6",
       position: 16,
@@ -1574,7 +1632,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R7-1",
@@ -1583,7 +1642,7 @@ export const pits = [
       y: 100,
     },
     photos: ["R7-1_20260826.webp", "R7-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 1,
@@ -1594,7 +1653,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sacred", "Fragrant", "Ornamental"],
   },
   {
     id: "R7-2",
@@ -1603,7 +1663,7 @@ export const pits = [
       y: 110,
     },
     photos: ["R7-2_20260826.webp", "R7-2_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 2,
@@ -1614,7 +1674,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R7-3",
@@ -1623,7 +1684,7 @@ export const pits = [
       y: 126,
     },
     photos: ["R7-3_20260826.webp", "R7-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 3,
@@ -1634,7 +1695,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sacred", "Fruit"],
   },
   {
     id: "R7-4",
@@ -1643,7 +1705,7 @@ export const pits = [
       y: 136,
     },
     photos: ["R7-4_20260826.webp", "R7-4_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 4,
@@ -1654,7 +1716,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R7-5",
@@ -1663,7 +1726,7 @@ export const pits = [
       y: 158,
     },
     photos: ["R7-5_20260826.webp", "R7-5_20260924.webp", "R7-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 5,
@@ -1674,7 +1737,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit", "Biomass"],
   },
   {
     id: "R7-6",
@@ -1683,7 +1747,7 @@ export const pits = [
       y: 181,
     },
     photos: ["R7-6_20260826.webp", "R7-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 6,
@@ -1694,7 +1758,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sacred"],
   },
   {
     id: "R7-7",
@@ -1703,7 +1768,7 @@ export const pits = [
       y: 200,
     },
     photos: ["R7-7_20260826.webp", "R7-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 7,
@@ -1714,7 +1779,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R7-8",
@@ -1723,7 +1789,7 @@ export const pits = [
       y: 232,
     },
     photos: ["R7-8_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 8,
@@ -1734,7 +1800,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Sacred"],
   },
   {
     id: "R7-9",
@@ -1743,7 +1810,7 @@ export const pits = [
       y: 254,
     },
     photos: ["R7-9_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 9,
@@ -1757,7 +1824,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: [],
   },
   {
     id: "R7-10",
@@ -1766,7 +1834,7 @@ export const pits = [
       y: 314,
     },
     photos: ["R7-10_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 10,
@@ -1777,7 +1845,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R7-11",
@@ -1786,7 +1855,7 @@ export const pits = [
       y: 380,
     },
     photos: ["R7-11_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 11,
@@ -1800,7 +1869,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R7-12",
@@ -1809,7 +1879,7 @@ export const pits = [
       y: 414,
     },
     photos: ["R7-12_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 12,
@@ -1823,7 +1893,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R7-13",
@@ -1832,7 +1903,7 @@ export const pits = [
       y: 464,
     },
     photos: ["R7-13_20260826.webp", "R7-13_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 13,
@@ -1843,7 +1914,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Keystone"],
   },
   {
     id: "R7-14",
@@ -1852,7 +1924,7 @@ export const pits = [
       y: 510,
     },
     photos: ["R7-14_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 14,
@@ -1863,7 +1935,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fragrant", "Ornamental"],
   },
   {
     id: "R7-15",
@@ -1872,7 +1945,7 @@ export const pits = [
       y: 576,
     },
     photos: ["R7-15_20260924.webp", "R7-15_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 15,
@@ -1886,7 +1959,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fragrant", "Ornamental", "Medicinal"],
   },
   {
     id: "R7-16",
@@ -1895,7 +1969,7 @@ export const pits = [
       y: 650,
     },
     photos: ["R7-16_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 16,
@@ -1906,7 +1980,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R7-17",
@@ -1915,7 +1990,7 @@ export const pits = [
       y: 708,
     },
     photos: ["R7-17_20260826.webp", "R7-17_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 17,
@@ -1926,7 +2001,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R7-18",
@@ -1935,7 +2011,7 @@ export const pits = [
       y: 770,
     },
     photos: ["R7-18_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 18,
@@ -1946,7 +2022,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit", "Shade"],
   },
   {
     id: "R7-19",
@@ -1955,7 +2032,7 @@ export const pits = [
       y: 830,
     },
     photos: ["R7-19_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R7",
       position: 19,
@@ -1966,7 +2043,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Diversity"],
   },
   {
     id: "R8-1",
@@ -1975,7 +2053,7 @@ export const pits = [
       y: 236,
     },
     photos: ["R8-1_20260826.webp", "R8-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 1,
@@ -1986,7 +2064,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Timber"],
   },
   {
     id: "R8-2",
@@ -1995,14 +2074,15 @@ export const pits = [
       y: 268,
     },
     photos: [],
-    status: STATUS.EMPTY,
+    status: "empty",
     location: {
       section: "R8",
       position: 2,
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R8-3",
@@ -2011,7 +2091,7 @@ export const pits = [
       y: 320,
     },
     photos: ["R8-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 3,
@@ -2025,7 +2105,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sustainability"],
   },
   {
     id: "R8-4",
@@ -2034,7 +2115,7 @@ export const pits = [
       y: 360,
     },
     photos: ["R8-4_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 4,
@@ -2045,7 +2126,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Aromatic"],
   },
   {
     id: "R8-5",
@@ -2054,7 +2136,7 @@ export const pits = [
       y: 400,
     },
     photos: ["R8-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 5,
@@ -2065,7 +2147,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R8-6",
@@ -2074,7 +2157,7 @@ export const pits = [
       y: 444,
     },
     photos: ["R8-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 6,
@@ -2088,7 +2171,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: [],
   },
   {
     id: "R8-7",
@@ -2097,7 +2181,7 @@ export const pits = [
       y: 510,
     },
     photos: ["R8-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 7,
@@ -2108,7 +2192,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R8-8",
@@ -2117,7 +2202,7 @@ export const pits = [
       y: 576,
     },
     photos: ["R8-8_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 8,
@@ -2131,7 +2216,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R8-9",
@@ -2140,7 +2226,7 @@ export const pits = [
       y: 638,
     },
     photos: ["R8-9_20260924.webp", "R8-9_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 9,
@@ -2151,7 +2237,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R8-10",
@@ -2160,7 +2247,7 @@ export const pits = [
       y: 710,
     },
     photos: ["R8-10_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 10,
@@ -2171,7 +2258,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sacred"],
   },
   {
     id: "R8-11",
@@ -2180,7 +2268,7 @@ export const pits = [
       y: 770,
     },
     photos: ["R8-11_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 11,
@@ -2191,7 +2279,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R8-12",
@@ -2200,7 +2289,7 @@ export const pits = [
       y: 820,
     },
     photos: ["R8-12_20260826.webp", "R8-12_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 12,
@@ -2211,7 +2300,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R8-13",
@@ -2220,7 +2310,7 @@ export const pits = [
       y: 877,
     },
     photos: ["R8-13_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R8",
       position: 13,
@@ -2231,7 +2321,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Timber"],
   },
   {
     id: "R9-1",
@@ -2240,7 +2331,7 @@ export const pits = [
       y: 270,
     },
     photos: ["R9-1_20260826.webp", "R9-1_20260924.webp", "R9-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 1,
@@ -2251,7 +2342,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Sacred", "Ornamental"],
   },
   {
     id: "R9-2",
@@ -2260,7 +2352,7 @@ export const pits = [
       y: 304,
     },
     photos: ["R9-2_20260826.webp", "R9-2_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 2,
@@ -2271,7 +2363,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sacred"],
   },
   {
     id: "R9-3",
@@ -2280,7 +2373,7 @@ export const pits = [
       y: 344,
     },
     photos: ["R9-3_20260826.webp", "R9-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 3,
@@ -2291,7 +2384,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R9-4",
@@ -2300,7 +2394,7 @@ export const pits = [
       y: 390,
     },
     photos: ["R9-4_20261123.webp"],
-    status: STATUS.WEAK,
+    status: "weak",
     location: {
       section: "R9",
       position: 4,
@@ -2316,7 +2410,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Sacred", "Ornamental"],
   },
   {
     id: "R9-5",
@@ -2325,7 +2420,7 @@ export const pits = [
       y: 446,
     },
     photos: ["R9-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 5,
@@ -2336,7 +2431,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R9-6",
@@ -2345,7 +2441,7 @@ export const pits = [
       y: 516,
     },
     photos: ["R9-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 6,
@@ -2356,7 +2452,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R9-7",
@@ -2365,7 +2462,7 @@ export const pits = [
       y: 580,
     },
     photos: ["R9-7_20260924.webp", "R9-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 7,
@@ -2376,7 +2473,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R9-8",
@@ -2385,7 +2483,7 @@ export const pits = [
       y: 666,
     },
     photos: ["R9-8_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 8,
@@ -2396,7 +2494,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R9-9",
@@ -2405,7 +2504,7 @@ export const pits = [
       y: 726,
     },
     photos: ["R9-9_20260826.webp", "R9-9_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 9,
@@ -2416,7 +2515,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "R9-10",
@@ -2425,7 +2525,7 @@ export const pits = [
       y: 790,
     },
     photos: ["R9-10_20260826.webp", "R9-10_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 10,
@@ -2436,7 +2536,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Timber"],
   },
   {
     id: "R9-11",
@@ -2445,7 +2546,7 @@ export const pits = [
       y: 848,
     },
     photos: ["R9-11_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 11,
@@ -2456,7 +2557,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fragrant", "Ornamental"],
   },
   {
     id: "R9-12",
@@ -2465,7 +2567,7 @@ export const pits = [
       y: 901,
     },
     photos: ["R9-12_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R9",
       position: 12,
@@ -2476,7 +2578,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R10-1",
@@ -2485,7 +2588,7 @@ export const pits = [
       y: 324,
     },
     photos: ["R10-1_20260826.webp", "R10-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R10",
       position: 1,
@@ -2496,7 +2599,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R10-2",
@@ -2509,7 +2613,7 @@ export const pits = [
       "R10-2_20260924.webp",
       "R10-2_20261123.webp",
     ],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R10",
       position: 2,
@@ -2520,7 +2624,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.PALM,
+    type: "Palm",
+    purposes: ["Fruit"],
   },
   {
     id: "R10-3",
@@ -2529,7 +2634,7 @@ export const pits = [
       y: 390,
     },
     photos: ["R10-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R10",
       position: 3,
@@ -2540,7 +2645,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit", "Shade"],
   },
   {
     id: "R10-4",
@@ -2549,7 +2655,7 @@ export const pits = [
       y: 450,
     },
     photos: ["R10-4_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R10",
       position: 4,
@@ -2560,7 +2666,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Keystone"],
   },
   {
     id: "R10-5",
@@ -2569,7 +2676,7 @@ export const pits = [
       y: 510,
     },
     photos: ["R10-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R10",
       position: 5,
@@ -2580,7 +2687,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R10-6",
@@ -2589,7 +2697,7 @@ export const pits = [
       y: 550,
     },
     photos: ["R10-6_20260924.webp", "R10-6_20261123.webp"],
-    status: STATUS.WEAK,
+    status: "weak",
     location: {
       section: "R10",
       position: 6,
@@ -2605,7 +2713,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R10-7",
@@ -2614,7 +2723,7 @@ export const pits = [
       y: 616,
     },
     photos: ["R10-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R10",
       position: 7,
@@ -2625,7 +2734,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R10-8",
@@ -2634,7 +2744,7 @@ export const pits = [
       y: 680,
     },
     photos: ["R10-8_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R10",
       position: 8,
@@ -2645,7 +2755,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Timber"],
   },
   {
     id: "R10-9",
@@ -2654,7 +2765,7 @@ export const pits = [
       y: 740,
     },
     photos: ["R10-9_20260924.webp", "R10-9_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R10",
       position: 9,
@@ -2665,7 +2776,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R10-10",
@@ -2674,7 +2786,7 @@ export const pits = [
       y: 800,
     },
     photos: ["R10-10_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R10",
       position: 10,
@@ -2685,7 +2797,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.PALM,
+    type: "Palm",
+    purposes: ["Fruit"],
   },
   {
     id: "R11-1",
@@ -2694,7 +2807,7 @@ export const pits = [
       y: 385,
     },
     photos: ["R11-1_20260826.webp", "R11-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R11",
       position: 1,
@@ -2705,7 +2818,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Sacred"],
   },
   {
     id: "R11-2",
@@ -2718,7 +2832,7 @@ export const pits = [
       "R11-2_20260924.webp",
       "R11-2_20261123.webp",
     ],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R11",
       position: 2,
@@ -2729,7 +2843,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.PALM,
+    type: "Palm",
+    purposes: ["Fruit"],
   },
   {
     id: "R11-3",
@@ -2738,7 +2853,7 @@ export const pits = [
       y: 460,
     },
     photos: ["R11-3_20260826.webp", "R11-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R11",
       position: 3,
@@ -2749,7 +2864,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R11-4",
@@ -2758,7 +2874,7 @@ export const pits = [
       y: 508,
     },
     photos: ["R11-4_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R11",
       position: 4,
@@ -2769,7 +2885,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R11-5",
@@ -2778,7 +2895,7 @@ export const pits = [
       y: 574,
     },
     photos: ["R11-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R11",
       position: 5,
@@ -2792,7 +2909,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Sustainability"],
   },
   {
     id: "R11-6",
@@ -2801,7 +2919,7 @@ export const pits = [
       y: 646,
     },
     photos: ["R11-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R11",
       position: 6,
@@ -2812,7 +2930,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "R12-1",
@@ -2821,7 +2940,7 @@ export const pits = [
       y: 419,
     },
     photos: ["R12-1_20260826.webp", "R12-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R12",
       position: 1,
@@ -2832,7 +2951,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.PALM,
+    type: "Palm",
+    purposes: ["Fruit"],
   },
   {
     id: "R12-2",
@@ -2841,7 +2961,7 @@ export const pits = [
       y: 473,
     },
     photos: ["R12-2_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R12",
       position: 2,
@@ -2852,7 +2972,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Aromatic", "Shade"],
   },
   {
     id: "R12-3",
@@ -2861,7 +2982,7 @@ export const pits = [
       y: 534,
     },
     photos: ["R12-3_20260924.webp", "R12-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R12",
       position: 3,
@@ -2872,7 +2993,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.PALM,
+    type: "Palm",
+    purposes: ["Fruit"],
   },
   {
     id: "R13-1",
@@ -2881,7 +3003,7 @@ export const pits = [
       y: 450,
     },
     photos: ["R13-1_20260826.webp", "R13-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "R13",
       position: 1,
@@ -2892,7 +3014,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "WILD1-1",
@@ -2901,7 +3024,7 @@ export const pits = [
       y: 910,
     },
     photos: ["WILD1-1_20260826.webp", "WILD1-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD1",
       position: 1,
@@ -2912,7 +3035,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Sacred"],
   },
   {
     id: "WILD1-2",
@@ -2921,7 +3045,7 @@ export const pits = [
       y: 833,
     },
     photos: ["WILD1-2_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD1",
       position: 2,
@@ -2932,7 +3056,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.TALL_GRASS,
+    type: "Tall Grass",
+    purposes: ["Appearance", "Poles"],
   },
   {
     id: "WILD1-3",
@@ -2941,7 +3066,7 @@ export const pits = [
       y: 746,
     },
     photos: ["WILD1-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD1",
       position: 3,
@@ -2952,7 +3077,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "WILD1-4",
@@ -2961,7 +3087,7 @@ export const pits = [
       y: 696,
     },
     photos: ["WILD1-4_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD1",
       position: 4,
@@ -2972,7 +3098,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Sacred"],
   },
   {
     id: "WILD1-5",
@@ -2981,7 +3108,7 @@ export const pits = [
       y: 626,
     },
     photos: ["WILD1-5_20260826.webp", "WILD1-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD1",
       position: 5,
@@ -2992,7 +3119,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "WILD1-6",
@@ -3001,14 +3129,15 @@ export const pits = [
       y: 562,
     },
     photos: [],
-    status: STATUS.EMPTY,
+    status: "empty",
     location: {
       section: "WILD1",
       position: 6,
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.UNKNOWN,
+    type: "Unknown",
+    purposes: [],
   },
   {
     id: "WILD1-7",
@@ -3017,7 +3146,7 @@ export const pits = [
       y: 510,
     },
     photos: ["WILD1-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD1",
       position: 7,
@@ -3028,7 +3157,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Timber"],
   },
   {
     id: "WILD1-8",
@@ -3037,7 +3167,7 @@ export const pits = [
       y: 456,
     },
     photos: ["WILD1-8_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD1",
       position: 8,
@@ -3048,7 +3178,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Diversity", "Ornamental"],
   },
   {
     id: "WILD2-1",
@@ -3057,7 +3188,7 @@ export const pits = [
       y: 930,
     },
     photos: ["WILD2-1_20260826.webp", "WILD2-1_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD2",
       position: 1,
@@ -3068,7 +3199,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Diversity"],
   },
   {
     id: "WILD2-2",
@@ -3077,7 +3209,7 @@ export const pits = [
       y: 865,
     },
     photos: ["WILD2-2_20260826.webp", "WILD2-2_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD2",
       position: 2,
@@ -3088,7 +3220,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Fruit"],
   },
   {
     id: "WILD2-3",
@@ -3097,7 +3230,7 @@ export const pits = [
       y: 792,
     },
     photos: ["WILD2-3_20260826.webp", "WILD2-3_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD2",
       position: 3,
@@ -3108,7 +3241,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
+    type: "Medium Tree",
+    purposes: ["Ornamental"],
   },
   {
     id: "WILD2-4",
@@ -3117,7 +3251,7 @@ export const pits = [
       y: 720,
     },
     photos: ["WILD2-4_20260826.webp", "WILD2-4_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD2",
       position: 4,
@@ -3128,7 +3262,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
+    type: "Small Tree",
+    purposes: ["Fruit", "Biomass"],
   },
   {
     id: "WILD2-5",
@@ -3137,7 +3272,7 @@ export const pits = [
       y: 650,
     },
     photos: ["WILD2-5_20260826.webp", "WILD2-5_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD2",
       position: 5,
@@ -3148,7 +3283,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Medicinal"],
   },
   {
     id: "WILD2-6",
@@ -3157,7 +3293,7 @@ export const pits = [
       y: 578,
     },
     photos: ["WILD2-6_20260826.webp", "WILD2-6_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD2",
       position: 6,
@@ -3168,7 +3304,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Timber"],
   },
   {
     id: "WILD2-7",
@@ -3177,7 +3314,7 @@ export const pits = [
       y: 508,
     },
     photos: ["WILD2-7_20260826.webp", "WILD2-7_20261123.webp"],
-    status: STATUS.HEALTHY,
+    status: "healthy",
     location: {
       section: "WILD2",
       position: 7,
@@ -3188,6 +3325,7 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
+    type: "Big Tree",
+    purposes: ["Timber"],
   },
 ];
