@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import { readPitsCsv } from "./read-pits-csv.mjs";
+
+describe("readPitsCsv", () => {
+  it("reads the pit records from the CSV source", async () => {
+    const pits = await readPitsCsv();
+
+    assert.equal(pits.length, 152);
+    assert.deepEqual(pits[0], {
+      id: "AVENUE-1",
+      coordinates: { x: 258, y: 514 },
+      photos: ["AVENUE-1_20261123.webp"],
+      status: "healthy",
+      location: { section: "AVENUE", position: 1 },
+      plantationDate: "",
+      observation: {},
+      type: "Small Tree",
+      purposes: ["Ornamental"],
+      name: { common: "Kanchan", scientific: "" },
+    });
+  });
+
+  it("preserves empty pits without plant names", async () => {
+    const pits = await readPitsCsv();
+    const emptyPit = pits.find((pit) => pit.id === "R4-2");
+
+    assert.equal(emptyPit.status, "empty");
+    assert.equal(Object.hasOwn(emptyPit, "name"), false);
+  });
+});

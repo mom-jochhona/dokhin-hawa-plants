@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { pits } from "../demo/js/data.js";
+import { pits } from "../../demo/js/data.js";
 import { validateData } from "./validate-data.mjs";
 
 describe("validateData", () => {

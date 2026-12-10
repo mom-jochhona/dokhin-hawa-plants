@@ -1,44 +1,11 @@
-export const STATUS = {
-  HEALTHY: "healthy",
-  WEAK: "weak",
-  EMPTY: "empty",
-};
+import { PIT_STATUSES, PLANT_TYPES, PLANT_PURPOSES } from "./enums.js";
+
+export const STATUS = PIT_STATUSES;
 
 export const STATUS_STYLES = {
   [STATUS.HEALTHY]: { fill: "#32b900", stroke: "#17212b" },
   [STATUS.WEAK]: { fill: "#ff0000", stroke: "#17212b" },
   [STATUS.EMPTY]: { fill: "#ffffff", stroke: "#17212b" },
-};
-
-export const PLANT_TYPES = {
-  BIG_TREE: "Big Tree",
-  MEDIUM_TREE: "Medium Tree",
-  SMALL_TREE: "Small Tree",
-  SHRUB: "Shrub",
-  HERB: "Herb",
-  GROUND_COVER: "Ground Cover",
-  CLIMBER: "Climber",
-  ROOT_LAYER: "Root Layer",
-  TALL_GRASS: "Tall Grass",
-  PALM: "Palm",
-  UNKNOWN: "Unknown",
-};
-
-export const PLANT_PURPOSES = {
-  ORNAMENTAL: "Ornamental",
-  SACRED: "Sacred",
-  FRAGRANT: "Fragrant",
-  FRUIT: "Fruit",
-  SHADE: "Shade",
-  AROMATIC: "Aromatic",
-  TIMBER: "Timber",
-  BIOMASS: "Biomass",
-  KEYSTONE: "Keystone",
-  SUSTAINABILITY: "Sustainability",
-  DIVERSITY: "Diversity",
-  MEDICINAL: "Medicinal",
-  APPEARANCE: "Appearance",
-  POLES: "Poles",
 };
 
 const string = { type: "string" };
@@ -57,7 +24,11 @@ export const schema = {
       },
     },
     photos: { type: "array", required: true, items: string },
-    status: { type: "enum", required: true, values: Object.values(STATUS) },
+    status: {
+      type: "enum",
+      required: true,
+      values: Object.values(PIT_STATUSES),
+    },
     location: {
       type: "object",
       required: true,
@@ -69,8 +40,8 @@ export const schema = {
     },
     name: {
       type: "object",
-      requiredWhen: { field: "status", notEquals: STATUS.EMPTY },
-      forbiddenWhen: { field: "status", equals: STATUS.EMPTY },
+      requiredWhen: { field: "status", notEquals: PIT_STATUSES.EMPTY },
+      forbiddenWhen: { field: "status", equals: PIT_STATUSES.EMPTY },
       additionalProperties: false,
       properties: {
         common: { ...string, required: true },
@@ -84,7 +55,11 @@ export const schema = {
       default: {},
       values: string,
     },
-    type: { type: "enum", required: true, values: Object.values(PLANT_TYPES) },
+    type: {
+      type: "enum",
+      required: true,
+      values: Object.values(PLANT_TYPES),
+    },
     purposes: {
       type: "array",
       required: true,
@@ -108,7 +83,7 @@ export const schema = {
   },
   pitCount: 152,
   statusCounts: {
-    [STATUS.EMPTY]: 9,
-    [STATUS.WEAK]: 2,
+    [PIT_STATUSES.EMPTY]: 9,
+    [PIT_STATUSES.WEAK]: 2,
   },
 };
