@@ -34,20 +34,17 @@ export const PLANT_TYPES = {
 };
 
 export const PLANT_PURPOSES = {
-  ORNAMENTAL: "Ornamental",
+  FLOWERS_SHOWY: "Flowers (Showy)",
+  FLOWERS_FRAGRANT: "Flowers (Fragrant)",
+  FLOWERS_EDIBLE: "Flowers (Edible)",
   SACRED: "Sacred",
-  FRAGRANT: "Fragrant",
   FRUIT: "Fruit",
-  SHADE: "Shade",
   AROMATIC: "Aromatic",
   TIMBER: "Timber",
   BIOMASS: "Biomass",
-  KEYSTONE: "Keystone",
-  SUSTAINABILITY: "Sustainability",
-  DIVERSITY: "Diversity",
+  NATURAL_CLEANING: "Natural Cleaning",
+  BIODIVERSITY: "Biodiversity",
   MEDICINAL: "Medicinal",
-  APPEARANCE: "Appearance",
-  POLES: "Poles",
 };
 
 export const pits = [
@@ -66,7 +63,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Kanchan",
       scientific: "",
@@ -87,7 +84,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Tabebuia rosea",
       scientific: "",
@@ -108,7 +105,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Kanchan",
       scientific: "",
@@ -129,7 +126,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Palash",
       scientific: "",
@@ -150,7 +147,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Golden Shower",
       scientific: "",
@@ -171,7 +168,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Pink Shower",
       scientific: "",
@@ -192,7 +189,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.FRAGRANT],
+    purposes: [PLANT_PURPOSES.FLOWERS_FRAGRANT],
     name: {
       common: "Akash Mallige",
       scientific: "",
@@ -213,7 +210,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.KEYSTONE],
+    purposes: [PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Cluster Fig",
       scientific: "",
@@ -297,7 +294,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Tabebuia pallida",
       scientific: "",
@@ -318,7 +315,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.SHADE],
+    purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Avocado",
       scientific: "",
@@ -341,8 +338,8 @@ export const pits = [
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [
       PLANT_PURPOSES.SACRED,
-      PLANT_PURPOSES.FRAGRANT,
-      PLANT_PURPOSES.ORNAMENTAL,
+      PLANT_PURPOSES.FLOWERS_FRAGRANT,
+      PLANT_PURPOSES.FLOWERS_SHOWY,
     ],
     name: {
       common: "Sampige",
@@ -385,7 +382,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.FRAGRANT],
+    purposes: [PLANT_PURPOSES.FLOWERS_FRAGRANT],
     name: {
       common: "Akash Mallige",
       scientific: "",
@@ -451,7 +448,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.SUSTAINABILITY],
+    purposes: [PLANT_PURPOSES.NATURAL_CLEANING],
     name: {
       common: "Soap Nut",
       scientific: "",
@@ -688,7 +685,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.FRAGRANT, PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_FRAGRANT, PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Spanish Cherry",
       scientific: "",
@@ -709,7 +706,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Kadam",
       scientific: "",
@@ -768,7 +765,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.SUSTAINABILITY],
+    purposes: [PLANT_PURPOSES.NATURAL_CLEANING],
     name: {
       common: "Soap Nut",
       scientific: "",
@@ -914,7 +911,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Pterospermum suberifolium",
       scientific: "",
@@ -939,7 +936,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Bottle Brush",
       scientific: "",
@@ -981,7 +978,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Pink Shower",
       scientific: "",
@@ -1288,7 +1285,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.FRAGRANT, PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_FRAGRANT, PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Cannonball",
       scientific: "",
@@ -1309,7 +1306,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Golden Shower",
       scientific: "",
@@ -1563,7 +1560,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Pterospermum suberifolium",
       scientific: "",
@@ -1588,7 +1585,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.FRAGRANT, PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_FRAGRANT, PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Cannonball",
       scientific: "",
@@ -1656,8 +1653,8 @@ export const pits = [
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [
       PLANT_PURPOSES.SACRED,
-      PLANT_PURPOSES.FRAGRANT,
-      PLANT_PURPOSES.ORNAMENTAL,
+      PLANT_PURPOSES.FLOWERS_FRAGRANT,
+      PLANT_PURPOSES.FLOWERS_SHOWY,
     ],
     name: {
       common: "Sampige",
@@ -1919,7 +1916,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.KEYSTONE],
+    purposes: [PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Cluster Fig",
       scientific: "",
@@ -1940,7 +1937,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.FRAGRANT, PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_FRAGRANT, PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Spanish Cherry",
       scientific: "",
@@ -1962,8 +1959,8 @@ export const pits = [
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [
-      PLANT_PURPOSES.FRAGRANT,
-      PLANT_PURPOSES.ORNAMENTAL,
+      PLANT_PURPOSES.FLOWERS_FRAGRANT,
+      PLANT_PURPOSES.FLOWERS_SHOWY,
       PLANT_PURPOSES.MEDICINAL,
     ],
     name: {
@@ -2031,7 +2028,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.SHADE],
+    purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Cashew",
       scientific: "",
@@ -2052,7 +2049,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.DIVERSITY],
+    purposes: [PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Rubber",
       scientific: "",
@@ -2111,7 +2108,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.SUSTAINABILITY],
+    purposes: [PLANT_PURPOSES.NATURAL_CLEANING],
     name: {
       common: "Soap Nut",
       scientific: "",
@@ -2351,7 +2348,12 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [
+      PLANT_PURPOSES.SACRED,
+      PLANT_PURPOSES.FLOWERS_FRAGRANT,
+      PLANT_PURPOSES.FLOWERS_EDIBLE,
+      PLANT_PURPOSES.FRUIT,
+    ],
     name: {
       common: "Mahua",
       scientific: "",
@@ -2414,7 +2416,12 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [
+      PLANT_PURPOSES.SACRED,
+      PLANT_PURPOSES.FLOWERS_FRAGRANT,
+      PLANT_PURPOSES.FLOWERS_EDIBLE,
+      PLANT_PURPOSES.FRUIT,
+    ],
     name: {
       common: "Mahua",
       scientific: "",
@@ -2566,7 +2573,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.FRAGRANT, PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_FRAGRANT, PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Sultan Chanpa",
       scientific: "",
@@ -2654,7 +2661,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.SHADE],
+    purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Cashew",
       scientific: "",
@@ -2675,7 +2682,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.KEYSTONE],
+    purposes: [PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Elephant Fig",
       scientific: "",
@@ -2911,7 +2918,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.SUSTAINABILITY],
+    purposes: [PLANT_PURPOSES.NATURAL_CLEANING],
     name: {
       common: "Soap Nut",
       scientific: "",
@@ -2977,7 +2984,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.AROMATIC, PLANT_PURPOSES.SHADE],
+    purposes: [PLANT_PURPOSES.AROMATIC, PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Camphor Laurel",
       scientific: "",
@@ -3061,7 +3068,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.TALL_GRASS,
-    purposes: [PLANT_PURPOSES.APPEARANCE, PLANT_PURPOSES.POLES],
+    purposes: [PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Buddha Bamboo",
       scientific: "",
@@ -3082,7 +3089,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Pink Tabebuia",
       scientific: "",
@@ -3183,7 +3190,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.DIVERSITY, PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Silver Oak",
       scientific: "",
@@ -3204,7 +3211,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.DIVERSITY],
+    purposes: [PLANT_PURPOSES.BIODIVERSITY],
     name: {
       common: "Drooping Ashoka",
       scientific: "",
@@ -3246,7 +3253,7 @@ export const pits = [
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    purposes: [PLANT_PURPOSES.FLOWERS_SHOWY],
     name: {
       common: "Honge",
       scientific: "",

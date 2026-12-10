@@ -17,7 +17,7 @@ describe("readPitsCsv", () => {
       plantationDate: "",
       observation: {},
       type: "Small Tree",
-      purposes: ["Ornamental"],
+      purposes: ["Flowers (Showy)"],
       name: { common: "Kanchan", scientific: "" },
     });
   });

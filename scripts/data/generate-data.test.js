@@ -36,7 +36,7 @@ describe("generateData", () => {
         plantationDate: "2026-01-02",
         observation: { height: "2m" },
         type: "Small Tree",
-        purposes: ["Ornamental", "Shade"],
+        purposes: ["Flowers (Showy)", "Biodiversity"],
         remark: {
           title: "Example",
           titleColor: "#ffffff",
@@ -60,8 +60,8 @@ describe("generateData", () => {
     assert.match(source, /"status": STATUS\.HEALTHY/);
     assert.match(source, /"type": PLANT_TYPES\.SMALL_TREE/);
     assert.match(source, /"purposes": \[/);
-    assert.match(source, /PLANT_PURPOSES\.ORNAMENTAL/);
-    assert.match(source, /PLANT_PURPOSES\.SHADE/);
+    assert.match(source, /PLANT_PURPOSES\.FLOWERS_SHOWY/);
+    assert.match(source, /PLANT_PURPOSES\.BIODIVERSITY/);
   });
 
   it("rejects unknown enum values", () => {
@@ -69,7 +69,7 @@ describe("generateData", () => {
       id: "R1-1",
       status: "healthy",
       type: "Small Tree",
-      purposes: ["Ornamental"],
+      purposes: ["Flowers (Showy)"],
     };
 
     assert.throws(

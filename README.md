@@ -15,7 +15,7 @@ A small project to document and explore a plantation through an interactive map.
 - Pit details and associated photographs in a modal viewer.
 - Photograph navigation within a pit.
 - Navigation between pits.
-- Filter pits by plant status and species.
+- Filter pits by plant status, name, type, and purpose.
 - Shareable URLs that preserve selected filters and the currently open pit.
 - Image loading indicator for externally hosted photographs.
 
@@ -23,6 +23,10 @@ A small project to document and explore a plantation through an interactive map.
 
 ```text
 demo/
+  data/
+    pits.csv              # Plantation data source of truth
+    data-schema.js        # Data structure and validation rules
+    enums.js              # Allowed statuses, plant types, and purposes
   components/
     footer/
     header/
@@ -37,7 +41,7 @@ demo/
   js/
     app.js
     config.js
-    data.js
+    data.js                 # Generated runtime data module
   index.template.html
 
 lib/
@@ -59,8 +63,10 @@ scripts/
   build-demo.mjs
   dev-build.mjs
   optimize_images.py
-  update-schema.js
-  validate-data.mjs
+  data/
+    generate-data.mjs
+    read-pits-csv.mjs
+    validate-data.mjs
 
 .github/
   workflows/
@@ -92,7 +98,10 @@ The `demo/` directory contains the application used to demonstrate and validate 
 
 - `demo/index.template.html`: Page template. HTML fragments from `demo/components/` are included during the build. The map's SVG artwork is supplied by the demo to `<map-component>`.
 - `demo/js/app.js`: Application entry point and coordination between modules.
-- `demo/js/data.js`: Source of truth for plantation pit data and plant status definitions.
+- `demo/data/pits.csv`: Authoring source of truth for plantation pit records.
+- `demo/data/data-schema.js`: Data structure, field requirements, and validation rules.
+- `demo/data/enums.js`: Allowed pit statuses, plant types, and plant purposes.
+- `demo/js/data.js`: Generated runtime data module imported by the demo. Do not edit it directly.
 - `demo/js/config.js`: Application configuration, including the photograph base URL.
 - `demo/css/`: Demo styles, responsive page-level rules, and demo-only design tokens.
 - `demo/components/`: Application-specific header, footer, and map artwork/styles.
@@ -118,7 +127,7 @@ The build:
 - Assembles the HTML template and its fragments.
 - Bundles the demo and required library JavaScript into `app.js`.
 - Bundles the CSS into `style.css`.
-- Copies `demo/js/data.js` unchanged.
+- Copies the generated `demo/js/data.js` unchanged.
 - Copies the demo images.
 
 The generated `dist/` directory is not committed to the repository. It is the deployment artifact used by GitHub Pages.
@@ -237,21 +246,25 @@ npm run test:coverage
 
 Coverage reports are generated in the `coverage/` directory.
 
-### Validate plantation data
+### Update and validate plantation data
+
+Edit `demo/data/pits.csv` to add or update pit records. Keep the allowed values in `demo/data/enums.js` and the data structure and validation rules in `demo/data/data-schema.js` up to date when the data model changes.
+
+Generate the runtime module and validate the source data:
 
 ```bash
-npm run validate:data
+npm run data
 ```
 
-### Update the data schema
+This runs the generator, validates the CSV against the schema and enums, and formats `demo/js/data.js`. The generated file is committed because it is consumed directly by the browser build; do not edit it by hand.
 
-Make the required schema changes in `scripts/update-schema.js`, then run:
+To validate the CSV without regenerating the runtime module:
 
 ```bash
-node scripts/update-schema.js
+npm run data:validate
 ```
 
-Review the resulting changes to `demo/js/data.js` before committing.
+`npm test` runs the data generation and validation workflow before linting, formatting checks, and tests.
 
 ### Build the demo
 
@@ -325,9 +338,8 @@ The workflow:
 
 1. Sets up Node.js 26.
 2. Installs dependencies using `npm ci`.
-3. Runs `npm test`.
-4. Validates plantation data.
-5. Builds the demo application.
+3. Runs `npm test`, which generates and validates the plantation data, runs linting and formatting checks, and executes the test suite.
+4. Builds the demo application.
 
 Pull requests are validated but do not trigger deployment.
 

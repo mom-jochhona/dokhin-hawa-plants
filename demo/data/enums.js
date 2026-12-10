@@ -19,18 +19,15 @@ export const PLANT_TYPES = {
 };
 
 export const PLANT_PURPOSES = {
-  ORNAMENTAL: "Ornamental",
+  FLOWERS_SHOWY: "Flowers (Showy)",
+  FLOWERS_FRAGRANT: "Flowers (Fragrant)",
+  FLOWERS_EDIBLE: "Flowers (Edible)",
   SACRED: "Sacred",
-  FRAGRANT: "Fragrant",
   FRUIT: "Fruit",
-  SHADE: "Shade",
   AROMATIC: "Aromatic",
   TIMBER: "Timber",
   BIOMASS: "Biomass",
-  KEYSTONE: "Keystone",
-  SUSTAINABILITY: "Sustainability",
-  DIVERSITY: "Diversity",
+  NATURAL_CLEANING: "Natural Cleaning",
+  BIODIVERSITY: "Biodiversity",
   MEDICINAL: "Medicinal",
-  APPEARANCE: "Appearance",
-  POLES: "Poles",
 };
