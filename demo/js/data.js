@@ -1525,7 +1525,7 @@ export const pits = [
       y: 536,
     },
     photos: ["R6-12_20260924.webp", "R6-12_20261123.webp"],
-    status: "weak",
+    status: "healthy",
     location: {
       section: "R6",
       position: 12,
@@ -2697,13 +2697,13 @@ export const pits = [
       y: 550,
     },
     photos: ["R10-6_20260924.webp", "R10-6_20261123.webp"],
-    status: "weak",
+    status: "empty",
     location: {
       section: "R10",
       position: 6,
     },
     name: {
-      common: "Apple Ber",
+      common: "",
       scientific: "",
     },
     remark: {
