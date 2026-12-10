@@ -1539,11 +1539,6 @@ export const pits = [
       common: "Apple Ber",
       scientific: "",
     },
-    remark: {
-      title: "Action Required",
-      titleColor: "#ff0000",
-      text: "This plant is suffering, take an immediate look",
-    },
   },
   {
     id: "R6-13",
@@ -2723,13 +2718,8 @@ export const pits = [
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.FRUIT],
-    remark: {
-      title: "Action Required",
-      titleColor: "#ff0000",
-      text: "This plant is suffering, take an immediate look",
-    },
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
   },
   {
     id: "R10-7",
