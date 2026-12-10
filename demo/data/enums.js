@@ -19,9 +19,9 @@ export const PLANT_TYPES = {
 };
 
 export const PLANT_PURPOSES = {
-  FLOWERS_SHOWY: "Flowers (Showy)",
-  FLOWERS_FRAGRANT: "Flowers (Fragrant)",
-  FLOWERS_EDIBLE: "Flowers (Edible)",
+  FLOWER_SHOWY: "Flower (Showy)",
+  FLOWER_FRAGRANT: "Flower (Fragrant)",
+  FLOWER_EDIBLE: "Flower (Edible)",
   SACRED: "Sacred",
   FRUIT: "Fruit",
   AROMATIC: "Aromatic",
