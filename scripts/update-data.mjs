@@ -63,7 +63,36 @@ export function generateData(sourcePits) {
     )
     .join("\n");
 
-  return `${exports}\nexport const pits = ${JSON.stringify(normalizedPits, null, 2)};\n`;
+  const enumReferences = new Map();
+  function enumReference(enumName, values, value) {
+    const entry = Object.entries(values).find(
+      ([, enumValue]) => enumValue === value,
+    );
+    if (!entry) {
+      throw new Error(`Unknown ${enumName} value "${value}"`);
+    }
+
+    const [key] = entry;
+    const marker = `__ENUM_REFERENCE_${enumName}_${key}__`;
+    enumReferences.set(JSON.stringify(marker), `${enumName}.${key}`);
+    return marker;
+  }
+
+  const serializablePits = normalizedPits.map((pit) => ({
+    ...pit,
+    status: enumReference("STATUS", STATUS, pit.status),
+    type: enumReference("PLANT_TYPES", PLANT_TYPES, pit.type),
+    purposes: pit.purposes.map((purpose) =>
+      enumReference("PLANT_PURPOSES", PLANT_PURPOSES, purpose),
+    ),
+  }));
+
+  let serializedPits = JSON.stringify(serializablePits, null, 2);
+  for (const [marker, reference] of enumReferences) {
+    serializedPits = serializedPits.replaceAll(marker, reference);
+  }
+
+  return `${exports}\nexport const pits = ${serializedPits};\n`;
 }
 
 export async function updateData() {

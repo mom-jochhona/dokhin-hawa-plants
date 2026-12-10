@@ -45,8 +45,8 @@ test("every pit has valid status, location, coordinates, and photos", () => {
 });
 
 test("the dataset contains the expected number of empty and weak pits", () => {
-  assert.equal(pits.filter((pit) => pit.status === STATUS.EMPTY).length, 8);
-  assert.equal(pits.filter((pit) => pit.status === STATUS.WEAK).length, 4);
+  assert.equal(pits.filter((pit) => pit.status === STATUS.EMPTY).length, 9);
+  assert.equal(pits.filter((pit) => pit.status === STATUS.WEAK).length, 2);
 });
 
 test("empty pits do not have plant names", () => {

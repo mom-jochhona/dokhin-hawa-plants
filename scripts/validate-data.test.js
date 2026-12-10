@@ -71,7 +71,7 @@ describe("validateData", () => {
     const errors = validateData([]);
 
     assert.ok(errors.includes("Expected 152 pits, found 0"));
-    assert.ok(errors.includes("Expected 8 empty pits, found 0"));
-    assert.ok(errors.includes("Expected 4 weak pits, found 0"));
+    assert.ok(errors.includes("Expected 9 empty pits, found 0"));
+    assert.ok(errors.includes("Expected 2 weak pits, found 0"));
   });
 });
