@@ -1,6 +1,7 @@
 import { pathToFileURL } from "node:url";
-import { pits } from "../demo/js/data.js";
-import { schema, STATUS } from "./data-schema.js";
+import { readPitsCsv } from "./read-pits-csv.mjs";
+import { schema } from "../../demo/data/data-schema.js";
+import { PIT_STATUSES } from "../../demo/data/enums.js";
 
 function validateValue(value, definition, path, errors) {
   if (definition.type === "enum") {
@@ -136,7 +137,8 @@ export function validateData(sourcePits) {
   return errors;
 }
 
-function runValidation() {
+async function runValidation() {
+  const pits = await readPitsCsv();
   const errors = validateData(pits);
 
   if (errors.length) {
@@ -147,12 +149,12 @@ function runValidation() {
   }
 
   console.log(`Validated ${pits.length} pits successfully.`);
-  console.log(`Statuses: ${Object.values(STATUS).join(", ")}`);
+  console.log(`Statuses: ${Object.values(PIT_STATUSES).join(", ")}`);
 }
 
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  runValidation();
+  await runValidation();
 }

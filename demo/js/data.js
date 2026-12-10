@@ -63,14 +63,14 @@ export const pits = [
       section: "AVENUE",
       position: 1,
     },
-    name: {
-      common: "Kanchan",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Kanchan",
+      scientific: "",
+    },
   },
   {
     id: "AVENUE-2",
@@ -84,14 +84,14 @@ export const pits = [
       section: "AVENUE",
       position: 2,
     },
-    name: {
-      common: "Tabebuia rosea",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Tabebuia rosea",
+      scientific: "",
+    },
   },
   {
     id: "AVENUE-3",
@@ -105,14 +105,14 @@ export const pits = [
       section: "AVENUE",
       position: 3,
     },
-    name: {
-      common: "Kanchan",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Kanchan",
+      scientific: "",
+    },
   },
   {
     id: "AVENUE-4",
@@ -126,14 +126,14 @@ export const pits = [
       section: "AVENUE",
       position: 4,
     },
-    name: {
-      common: "Palash",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Palash",
+      scientific: "",
+    },
   },
   {
     id: "AVENUE-5",
@@ -147,14 +147,14 @@ export const pits = [
       section: "AVENUE",
       position: 5,
     },
-    name: {
-      common: "Golden Shower",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Golden Shower",
+      scientific: "",
+    },
   },
   {
     id: "AVENUE-6",
@@ -168,14 +168,14 @@ export const pits = [
       section: "AVENUE",
       position: 6,
     },
-    name: {
-      common: "Pink Shower",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Pink Shower",
+      scientific: "",
+    },
   },
   {
     id: "AVENUE-7",
@@ -189,14 +189,14 @@ export const pits = [
       section: "AVENUE",
       position: 7,
     },
-    name: {
-      common: "Akash Mallige",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRAGRANT],
+    name: {
+      common: "Akash Mallige",
+      scientific: "",
+    },
   },
   {
     id: "R1-1",
@@ -210,14 +210,14 @@ export const pits = [
       section: "R1",
       position: 1,
     },
-    name: {
-      common: "Cluster Fig",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.KEYSTONE],
+    name: {
+      common: "Cluster Fig",
+      scientific: "",
+    },
   },
   {
     id: "R1-2",
@@ -231,14 +231,14 @@ export const pits = [
       section: "R1",
       position: 2,
     },
-    name: {
-      common: "Jamun",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Jamun",
+      scientific: "",
+    },
   },
   {
     id: "R1-3",
@@ -252,14 +252,14 @@ export const pits = [
       section: "R1",
       position: 3,
     },
-    name: {
-      common: "Guava",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Guava",
+      scientific: "",
+    },
   },
   {
     id: "R1-4",
@@ -273,14 +273,14 @@ export const pits = [
       section: "R1",
       position: 4,
     },
-    name: {
-      common: "Curry Leaves",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.AROMATIC],
+    name: {
+      common: "Curry Leaves",
+      scientific: "",
+    },
   },
   {
     id: "R1-5",
@@ -294,14 +294,14 @@ export const pits = [
       section: "R1",
       position: 5,
     },
-    name: {
-      common: "Tabebuia pallida",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Tabebuia pallida",
+      scientific: "",
+    },
   },
   {
     id: "R1-6",
@@ -315,14 +315,14 @@ export const pits = [
       section: "R1",
       position: 6,
     },
-    name: {
-      common: "Avocado",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.SHADE],
+    name: {
+      common: "Avocado",
+      scientific: "",
+    },
   },
   {
     id: "R2-1",
@@ -336,10 +336,6 @@ export const pits = [
       section: "R2",
       position: 1,
     },
-    name: {
-      common: "Sampige",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
@@ -348,6 +344,10 @@ export const pits = [
       PLANT_PURPOSES.FRAGRANT,
       PLANT_PURPOSES.ORNAMENTAL,
     ],
+    name: {
+      common: "Sampige",
+      scientific: "",
+    },
   },
   {
     id: "R2-2",
@@ -361,14 +361,14 @@ export const pits = [
       section: "R2",
       position: 2,
     },
-    name: {
-      common: "Rudraksh",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.SACRED],
+    name: {
+      common: "Rudraksh",
+      scientific: "",
+    },
   },
   {
     id: "R2-3",
@@ -382,14 +382,14 @@ export const pits = [
       section: "R2",
       position: 3,
     },
-    name: {
-      common: "Akash Mallige",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRAGRANT],
+    name: {
+      common: "Akash Mallige",
+      scientific: "",
+    },
   },
   {
     id: "R2-4",
@@ -403,14 +403,14 @@ export const pits = [
       section: "R2",
       position: 4,
     },
-    name: {
-      common: "Wild Amla",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Wild Amla",
+      scientific: "",
+    },
   },
   {
     id: "R2-5",
@@ -424,6 +424,10 @@ export const pits = [
       section: "R2",
       position: 5,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Wild",
       scientific: "",
@@ -431,10 +435,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R2-6",
@@ -448,14 +448,14 @@ export const pits = [
       section: "R2",
       position: 6,
     },
-    name: {
-      common: "Soap Nut",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.SUSTAINABILITY],
+    name: {
+      common: "Soap Nut",
+      scientific: "",
+    },
   },
   {
     id: "R2-7",
@@ -469,14 +469,14 @@ export const pits = [
       section: "R2",
       position: 7,
     },
-    name: {
-      common: "Wood Apple",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Wood Apple",
+      scientific: "",
+    },
   },
   {
     id: "R2-8",
@@ -490,14 +490,14 @@ export const pits = [
       section: "R2",
       position: 8,
     },
-    name: {
-      common: "Unknown",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.UNKNOWN,
     purposes: [],
+    name: {
+      common: "Unknown",
+      scientific: "",
+    },
   },
   {
     id: "R3-1",
@@ -511,14 +511,14 @@ export const pits = [
       section: "R3",
       position: 1,
     },
-    name: {
-      common: "Mango",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango",
+      scientific: "",
+    },
   },
   {
     id: "R3-2",
@@ -532,14 +532,14 @@ export const pits = [
       section: "R3",
       position: 2,
     },
-    name: {
-      common: "Mango Mallika",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Mallika",
+      scientific: "",
+    },
   },
   {
     id: "R3-3",
@@ -553,14 +553,14 @@ export const pits = [
       section: "R3",
       position: 3,
     },
-    name: {
-      common: "Ramphal",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Ramphal",
+      scientific: "",
+    },
   },
   {
     id: "R3-4",
@@ -574,6 +574,10 @@ export const pits = [
       section: "R3",
       position: 4,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Justicia beddomei",
       scientific: "",
@@ -581,10 +585,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R3-5",
@@ -598,14 +598,14 @@ export const pits = [
       section: "R3",
       position: 5,
     },
-    name: {
-      common: "Rose Apple",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Rose Apple",
+      scientific: "",
+    },
   },
   {
     id: "R3-6",
@@ -619,14 +619,14 @@ export const pits = [
       section: "R3",
       position: 6,
     },
-    name: {
-      common: "Cinnamon",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.AROMATIC],
+    name: {
+      common: "Cinnamon",
+      scientific: "",
+    },
   },
   {
     id: "R3-7",
@@ -640,14 +640,14 @@ export const pits = [
       section: "R3",
       position: 7,
     },
-    name: {
-      common: "Teak",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.TIMBER],
+    name: {
+      common: "Teak",
+      scientific: "",
+    },
   },
   {
     id: "R3-8",
@@ -661,6 +661,10 @@ export const pits = [
       section: "R3",
       position: 8,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
+    purposes: [],
     name: {
       common: "Lipstick Plant",
       scientific: "",
@@ -668,10 +672,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
-    purposes: [],
   },
   {
     id: "R3-9",
@@ -685,14 +685,14 @@ export const pits = [
       section: "R3",
       position: 9,
     },
-    name: {
-      common: "Spanish Cherry",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRAGRANT, PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Spanish Cherry",
+      scientific: "",
+    },
   },
   {
     id: "R3-10",
@@ -706,14 +706,14 @@ export const pits = [
       section: "R3",
       position: 10,
     },
-    name: {
-      common: "Kadam",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Kadam",
+      scientific: "",
+    },
   },
   {
     id: "R4-1",
@@ -727,14 +727,14 @@ export const pits = [
       section: "R4",
       position: 1,
     },
-    name: {
-      common: "Sapota",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Sapota",
+      scientific: "",
+    },
   },
   {
     id: "R4-2",
@@ -765,14 +765,14 @@ export const pits = [
       section: "R4",
       position: 3,
     },
-    name: {
-      common: "Soap Nut",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.SUSTAINABILITY],
+    name: {
+      common: "Soap Nut",
+      scientific: "",
+    },
   },
   {
     id: "R4-4",
@@ -803,14 +803,14 @@ export const pits = [
       section: "R4",
       position: 5,
     },
-    name: {
-      common: "Drum Stick",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.BIOMASS],
+    name: {
+      common: "Drum Stick",
+      scientific: "",
+    },
   },
   {
     id: "R4-6",
@@ -824,6 +824,10 @@ export const pits = [
       section: "R4",
       position: 6,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Wild",
       scientific: "",
@@ -831,10 +835,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R4-7",
@@ -848,14 +848,14 @@ export const pits = [
       section: "R4",
       position: 7,
     },
-    name: {
-      common: "Unknown",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [],
+    name: {
+      common: "Unknown",
+      scientific: "",
+    },
   },
   {
     id: "R4-8",
@@ -869,14 +869,14 @@ export const pits = [
       section: "R4",
       position: 8,
     },
-    name: {
-      common: "Wild Pomegranate",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SHRUB,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Wild Pomegranate",
+      scientific: "",
+    },
   },
   {
     id: "R4-9",
@@ -890,14 +890,14 @@ export const pits = [
       section: "R4",
       position: 9,
     },
-    name: {
-      common: "Mango Badami",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Badami",
+      scientific: "",
+    },
   },
   {
     id: "R4-10",
@@ -911,14 +911,14 @@ export const pits = [
       section: "R4",
       position: 10,
     },
-    name: {
-      common: "Pterospermum suberifolium",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Pterospermum suberifolium",
+      scientific: "",
+    },
   },
   {
     id: "R4-11",
@@ -936,14 +936,14 @@ export const pits = [
       section: "R4",
       position: 11,
     },
-    name: {
-      common: "Bottle Brush",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Bottle Brush",
+      scientific: "",
+    },
   },
   {
     id: "R4-12",
@@ -957,14 +957,14 @@ export const pits = [
       section: "R4",
       position: 12,
     },
-    name: {
-      common: "Sisham",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.TIMBER],
+    name: {
+      common: "Sisham",
+      scientific: "",
+    },
   },
   {
     id: "R5-1",
@@ -978,14 +978,14 @@ export const pits = [
       section: "R5",
       position: 1,
     },
-    name: {
-      common: "Pink Shower",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Pink Shower",
+      scientific: "",
+    },
   },
   {
     id: "R5-2",
@@ -999,6 +999,10 @@ export const pits = [
       section: "R5",
       position: 2,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
+    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.FRUIT],
     name: {
       common: "Bilva Patra",
       scientific: "",
@@ -1006,10 +1010,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.FRUIT],
   },
   {
     id: "R5-3",
@@ -1023,14 +1023,14 @@ export const pits = [
       section: "R5",
       position: 3,
     },
-    name: {
-      common: "Teak",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.TIMBER],
+    name: {
+      common: "Teak",
+      scientific: "",
+    },
   },
   {
     id: "R5-4",
@@ -1044,13 +1044,13 @@ export const pits = [
       section: "R5",
       position: 4,
     },
-    overrides: {
-      stroke: "#ff0000",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.UNKNOWN,
     purposes: [],
+    overrides: {
+      stroke: "#ff0000",
+    },
   },
   {
     id: "R5-5",
@@ -1064,6 +1064,10 @@ export const pits = [
       section: "R5",
       position: 5,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Wild",
       scientific: "",
@@ -1071,10 +1075,6 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R5-6",
@@ -1088,13 +1088,13 @@ export const pits = [
       section: "R5",
       position: 6,
     },
-    overrides: {
-      stroke: "#ff0000",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.UNKNOWN,
     purposes: [],
+    overrides: {
+      stroke: "#ff0000",
+    },
   },
   {
     id: "R5-7",
@@ -1108,6 +1108,10 @@ export const pits = [
       section: "R5",
       position: 7,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Pterospermum suberifolium",
       scientific: "",
@@ -1115,10 +1119,6 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R5-8",
@@ -1132,6 +1132,10 @@ export const pits = [
       section: "R5",
       position: 8,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
+    purposes: [],
     name: {
       common: "Spanish Cherry",
       scientific: "",
@@ -1139,10 +1143,6 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
-    purposes: [],
   },
   {
     id: "R5-9",
@@ -1156,6 +1156,10 @@ export const pits = [
       section: "R5",
       position: 9,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
+    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.FRUIT],
     name: {
       common: "Bilva Patra",
       scientific: "",
@@ -1163,10 +1167,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.FRUIT],
   },
   {
     id: "R5-10",
@@ -1180,14 +1180,14 @@ export const pits = [
       section: "R5",
       position: 10,
     },
-    name: {
-      common: "Water Apple",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Water Apple",
+      scientific: "",
+    },
   },
   {
     id: "R5-11",
@@ -1201,14 +1201,14 @@ export const pits = [
       section: "R5",
       position: 11,
     },
-    name: {
-      common: "Mango Alphanso",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Alphanso",
+      scientific: "",
+    },
   },
   {
     id: "R5-12",
@@ -1222,14 +1222,14 @@ export const pits = [
       section: "R5",
       position: 12,
     },
-    name: {
-      common: "Sandal Wood",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.SACRED],
+    name: {
+      common: "Sandal Wood",
+      scientific: "",
+    },
   },
   {
     id: "R5-13",
@@ -1243,14 +1243,14 @@ export const pits = [
       section: "R5",
       position: 13,
     },
-    name: {
-      common: "Litchi",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Litchi",
+      scientific: "",
+    },
   },
   {
     id: "R5-14",
@@ -1264,14 +1264,14 @@ export const pits = [
       section: "R5",
       position: 14,
     },
-    name: {
-      common: "Mango Banganapalli",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Banganapalli",
+      scientific: "",
+    },
   },
   {
     id: "R6-1",
@@ -1285,14 +1285,14 @@ export const pits = [
       section: "R6",
       position: 1,
     },
-    name: {
-      common: "Cannonball",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRAGRANT, PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Cannonball",
+      scientific: "",
+    },
   },
   {
     id: "R6-2",
@@ -1306,6 +1306,10 @@ export const pits = [
       section: "R6",
       position: 2,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
+    purposes: [PLANT_PURPOSES.ORNAMENTAL],
     name: {
       common: "Golden Shower",
       scientific: "",
@@ -1315,10 +1319,6 @@ export const pits = [
       titleColor: "#ff0000",
       text: "This plant is suffering, take an immediate look",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.ORNAMENTAL],
   },
   {
     id: "R6-3",
@@ -1332,6 +1332,10 @@ export const pits = [
       section: "R6",
       position: 3,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Wild",
       scientific: "",
@@ -1339,10 +1343,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R6-4",
@@ -1356,6 +1356,10 @@ export const pits = [
       section: "R6",
       position: 4,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.SHRUB,
+    purposes: [],
     name: {
       common: "Wild Pomegranate",
       scientific: "",
@@ -1363,10 +1367,6 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.SHRUB,
-    purposes: [],
   },
   {
     id: "R6-5",
@@ -1380,13 +1380,13 @@ export const pits = [
       section: "R6",
       position: 5,
     },
-    overrides: {
-      stroke: "#ff0000",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.UNKNOWN,
     purposes: [],
+    overrides: {
+      stroke: "#ff0000",
+    },
   },
   {
     id: "R6-6",
@@ -1400,6 +1400,10 @@ export const pits = [
       section: "R6",
       position: 6,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
+    purposes: [],
     name: {
       common: "Guava",
       scientific: "",
@@ -1407,10 +1411,6 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
-    purposes: [],
   },
   {
     id: "R6-7",
@@ -1424,6 +1424,10 @@ export const pits = [
       section: "R6",
       position: 7,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Wild",
       scientific: "",
@@ -1431,10 +1435,6 @@ export const pits = [
     overrides: {
       stroke: "#ff0000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R6-8",
@@ -1448,13 +1448,13 @@ export const pits = [
       section: "R6",
       position: 8,
     },
-    overrides: {
-      stroke: "#ff0000",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.UNKNOWN,
     purposes: [],
+    overrides: {
+      stroke: "#ff0000",
+    },
   },
   {
     id: "R6-9",
@@ -1468,6 +1468,10 @@ export const pits = [
       section: "R6",
       position: 9,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Wild",
       scientific: "",
@@ -1475,10 +1479,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R6-10",
@@ -1492,14 +1492,14 @@ export const pits = [
       section: "R6",
       position: 10,
     },
-    name: {
-      common: "Citrus Lemon",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SHRUB,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Citrus Lemon",
+      scientific: "",
+    },
   },
   {
     id: "R6-11",
@@ -1513,14 +1513,14 @@ export const pits = [
       section: "R6",
       position: 11,
     },
-    name: {
-      common: "Wild Amla",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Wild Amla",
+      scientific: "",
+    },
   },
   {
     id: "R6-12",
@@ -1534,6 +1534,10 @@ export const pits = [
       section: "R6",
       position: 12,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
+    purposes: [PLANT_PURPOSES.FRUIT],
     name: {
       common: "Apple Ber",
       scientific: "",
@@ -1543,10 +1547,6 @@ export const pits = [
       titleColor: "#ff0000",
       text: "This plant is suffering, take an immediate look",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.FRUIT],
   },
   {
     id: "R6-13",
@@ -1560,14 +1560,14 @@ export const pits = [
       section: "R6",
       position: 13,
     },
-    name: {
-      common: "Pterospermum suberifolium",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Pterospermum suberifolium",
+      scientific: "",
+    },
   },
   {
     id: "R6-14",
@@ -1585,14 +1585,14 @@ export const pits = [
       section: "R6",
       position: 14,
     },
-    name: {
-      common: "Cannonball",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRAGRANT, PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Cannonball",
+      scientific: "",
+    },
   },
   {
     id: "R6-15",
@@ -1606,6 +1606,10 @@ export const pits = [
       section: "R6",
       position: 15,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
+    purposes: [],
     name: {
       common: "Lipstick Plant",
       scientific: "",
@@ -1613,10 +1617,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
-    purposes: [],
   },
   {
     id: "R6-16",
@@ -1630,14 +1630,14 @@ export const pits = [
       section: "R6",
       position: 16,
     },
-    name: {
-      common: "Pomelo",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Pomelo",
+      scientific: "",
+    },
   },
   {
     id: "R7-1",
@@ -1651,10 +1651,6 @@ export const pits = [
       section: "R7",
       position: 1,
     },
-    name: {
-      common: "Sampige",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
@@ -1663,6 +1659,10 @@ export const pits = [
       PLANT_PURPOSES.FRAGRANT,
       PLANT_PURPOSES.ORNAMENTAL,
     ],
+    name: {
+      common: "Sampige",
+      scientific: "",
+    },
   },
   {
     id: "R7-2",
@@ -1676,14 +1676,14 @@ export const pits = [
       section: "R7",
       position: 2,
     },
-    name: {
-      common: "Mango",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango",
+      scientific: "",
+    },
   },
   {
     id: "R7-3",
@@ -1697,14 +1697,14 @@ export const pits = [
       section: "R7",
       position: 3,
     },
-    name: {
-      common: "Bilva Patra",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Bilva Patra",
+      scientific: "",
+    },
   },
   {
     id: "R7-4",
@@ -1718,14 +1718,14 @@ export const pits = [
       section: "R7",
       position: 4,
     },
-    name: {
-      common: "Wood Apple",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Wood Apple",
+      scientific: "",
+    },
   },
   {
     id: "R7-5",
@@ -1739,14 +1739,14 @@ export const pits = [
       section: "R7",
       position: 5,
     },
-    name: {
-      common: "Mulberry",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.BIOMASS],
+    name: {
+      common: "Mulberry",
+      scientific: "",
+    },
   },
   {
     id: "R7-6",
@@ -1760,14 +1760,14 @@ export const pits = [
       section: "R7",
       position: 6,
     },
-    name: {
-      common: "Sandal Wood",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.SACRED],
+    name: {
+      common: "Sandal Wood",
+      scientific: "",
+    },
   },
   {
     id: "R7-7",
@@ -1781,14 +1781,14 @@ export const pits = [
       section: "R7",
       position: 7,
     },
-    name: {
-      common: "Mango Raspuri",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Raspuri",
+      scientific: "",
+    },
   },
   {
     id: "R7-8",
@@ -1802,14 +1802,14 @@ export const pits = [
       section: "R7",
       position: 8,
     },
-    name: {
-      common: "Red Sandal Wood",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.SACRED],
+    name: {
+      common: "Red Sandal Wood",
+      scientific: "",
+    },
   },
   {
     id: "R7-9",
@@ -1823,6 +1823,10 @@ export const pits = [
       section: "R7",
       position: 9,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
+    purposes: [],
     name: {
       common: "Wild",
       scientific: "",
@@ -1830,10 +1834,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
-    purposes: [],
   },
   {
     id: "R7-10",
@@ -1847,14 +1847,14 @@ export const pits = [
       section: "R7",
       position: 10,
     },
-    name: {
-      common: "Custard Apple",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Custard Apple",
+      scientific: "",
+    },
   },
   {
     id: "R7-11",
@@ -1868,6 +1868,10 @@ export const pits = [
       section: "R7",
       position: 11,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Spanish Cherry",
       scientific: "",
@@ -1875,10 +1879,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R7-12",
@@ -1892,6 +1892,10 @@ export const pits = [
       section: "R7",
       position: 12,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Wild",
       scientific: "",
@@ -1899,10 +1903,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R7-13",
@@ -1916,14 +1916,14 @@ export const pits = [
       section: "R7",
       position: 13,
     },
-    name: {
-      common: "Cluster Fig",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.KEYSTONE],
+    name: {
+      common: "Cluster Fig",
+      scientific: "",
+    },
   },
   {
     id: "R7-14",
@@ -1937,14 +1937,14 @@ export const pits = [
       section: "R7",
       position: 14,
     },
-    name: {
-      common: "Spanish Cherry",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRAGRANT, PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Spanish Cherry",
+      scientific: "",
+    },
   },
   {
     id: "R7-15",
@@ -1958,13 +1958,6 @@ export const pits = [
       section: "R7",
       position: 15,
     },
-    name: {
-      common: "Night Jasmine",
-      scientific: "",
-    },
-    overrides: {
-      fill: "#ffb000",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
@@ -1973,6 +1966,13 @@ export const pits = [
       PLANT_PURPOSES.ORNAMENTAL,
       PLANT_PURPOSES.MEDICINAL,
     ],
+    name: {
+      common: "Night Jasmine",
+      scientific: "",
+    },
+    overrides: {
+      fill: "#ffb000",
+    },
   },
   {
     id: "R7-16",
@@ -1986,14 +1986,14 @@ export const pits = [
       section: "R7",
       position: 16,
     },
-    name: {
-      common: "Mango Badami",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Badami",
+      scientific: "",
+    },
   },
   {
     id: "R7-17",
@@ -2007,14 +2007,14 @@ export const pits = [
       section: "R7",
       position: 17,
     },
-    name: {
-      common: "Unknown",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.UNKNOWN,
     purposes: [],
+    name: {
+      common: "Unknown",
+      scientific: "",
+    },
   },
   {
     id: "R7-18",
@@ -2028,14 +2028,14 @@ export const pits = [
       section: "R7",
       position: 18,
     },
-    name: {
-      common: "Cashew",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.SHADE],
+    name: {
+      common: "Cashew",
+      scientific: "",
+    },
   },
   {
     id: "R7-19",
@@ -2049,14 +2049,14 @@ export const pits = [
       section: "R7",
       position: 19,
     },
-    name: {
-      common: "Rubber",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.DIVERSITY],
+    name: {
+      common: "Rubber",
+      scientific: "",
+    },
   },
   {
     id: "R8-1",
@@ -2070,14 +2070,14 @@ export const pits = [
       section: "R8",
       position: 1,
     },
-    name: {
-      common: "Sisham",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.TIMBER],
+    name: {
+      common: "Sisham",
+      scientific: "",
+    },
   },
   {
     id: "R8-2",
@@ -2108,6 +2108,10 @@ export const pits = [
       section: "R8",
       position: 3,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
+    purposes: [PLANT_PURPOSES.SUSTAINABILITY],
     name: {
       common: "Soap Nut",
       scientific: "",
@@ -2115,10 +2119,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.SUSTAINABILITY],
   },
   {
     id: "R8-4",
@@ -2132,14 +2132,14 @@ export const pits = [
       section: "R8",
       position: 4,
     },
-    name: {
-      common: "Bay Leaves",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.AROMATIC],
+    name: {
+      common: "Bay Leaves",
+      scientific: "",
+    },
   },
   {
     id: "R8-5",
@@ -2153,14 +2153,14 @@ export const pits = [
       section: "R8",
       position: 5,
     },
-    name: {
-      common: "Ramphal",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Ramphal",
+      scientific: "",
+    },
   },
   {
     id: "R8-6",
@@ -2174,6 +2174,10 @@ export const pits = [
       section: "R8",
       position: 6,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
+    purposes: [],
     name: {
       common: "Lipstick Plant",
       scientific: "",
@@ -2181,10 +2185,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
-    purposes: [],
   },
   {
     id: "R8-7",
@@ -2198,14 +2198,14 @@ export const pits = [
       section: "R8",
       position: 7,
     },
-    name: {
-      common: "Mango Alphanso",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Alphanso",
+      scientific: "",
+    },
   },
   {
     id: "R8-8",
@@ -2219,6 +2219,10 @@ export const pits = [
       section: "R8",
       position: 8,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
     name: {
       common: "Wild",
       scientific: "",
@@ -2226,10 +2230,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.UNKNOWN,
-    purposes: [],
   },
   {
     id: "R8-9",
@@ -2243,14 +2243,14 @@ export const pits = [
       section: "R8",
       position: 9,
     },
-    name: {
-      common: "Pomelo",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Pomelo",
+      scientific: "",
+    },
   },
   {
     id: "R8-10",
@@ -2264,14 +2264,14 @@ export const pits = [
       section: "R8",
       position: 10,
     },
-    name: {
-      common: "Sandal Wood",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.SACRED],
+    name: {
+      common: "Sandal Wood",
+      scientific: "",
+    },
   },
   {
     id: "R8-11",
@@ -2285,14 +2285,14 @@ export const pits = [
       section: "R8",
       position: 11,
     },
-    name: {
-      common: "Star Fruit",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Star Fruit",
+      scientific: "",
+    },
   },
   {
     id: "R8-12",
@@ -2306,14 +2306,14 @@ export const pits = [
       section: "R8",
       position: 12,
     },
-    name: {
-      common: "Black Currant",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Black Currant",
+      scientific: "",
+    },
   },
   {
     id: "R8-13",
@@ -2327,14 +2327,14 @@ export const pits = [
       section: "R8",
       position: 13,
     },
-    name: {
-      common: "Mahaneem",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.TIMBER],
+    name: {
+      common: "Mahaneem",
+      scientific: "",
+    },
   },
   {
     id: "R9-1",
@@ -2348,14 +2348,14 @@ export const pits = [
       section: "R9",
       position: 1,
     },
-    name: {
-      common: "Mahua",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Mahua",
+      scientific: "",
+    },
   },
   {
     id: "R9-2",
@@ -2369,14 +2369,14 @@ export const pits = [
       section: "R9",
       position: 2,
     },
-    name: {
-      common: "Sandal Wood",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.SACRED],
+    name: {
+      common: "Sandal Wood",
+      scientific: "",
+    },
   },
   {
     id: "R9-3",
@@ -2390,14 +2390,14 @@ export const pits = [
       section: "R9",
       position: 3,
     },
-    name: {
-      common: "Strawberry Guava",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Strawberry Guava",
+      scientific: "",
+    },
   },
   {
     id: "R9-4",
@@ -2411,6 +2411,10 @@ export const pits = [
       section: "R9",
       position: 4,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.BIG_TREE,
+    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.ORNAMENTAL],
     name: {
       common: "Mahua",
       scientific: "",
@@ -2420,10 +2424,6 @@ export const pits = [
       titleColor: "#ff0000",
       text: "This plant is drying, take an immediate look",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.BIG_TREE,
-    purposes: [PLANT_PURPOSES.SACRED, PLANT_PURPOSES.ORNAMENTAL],
   },
   {
     id: "R9-5",
@@ -2437,14 +2437,14 @@ export const pits = [
       section: "R9",
       position: 5,
     },
-    name: {
-      common: "Mango Totapuri",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Totapuri",
+      scientific: "",
+    },
   },
   {
     id: "R9-6",
@@ -2458,14 +2458,14 @@ export const pits = [
       section: "R9",
       position: 6,
     },
-    name: {
-      common: "Custard Apple",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Custard Apple",
+      scientific: "",
+    },
   },
   {
     id: "R9-7",
@@ -2479,14 +2479,14 @@ export const pits = [
       section: "R9",
       position: 7,
     },
-    name: {
-      common: "Water Apple",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Water Apple",
+      scientific: "",
+    },
   },
   {
     id: "R9-8",
@@ -2500,14 +2500,14 @@ export const pits = [
       section: "R9",
       position: 8,
     },
-    name: {
-      common: "Phalsa",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Phalsa",
+      scientific: "",
+    },
   },
   {
     id: "R9-9",
@@ -2521,14 +2521,14 @@ export const pits = [
       section: "R9",
       position: 9,
     },
-    name: {
-      common: "Unknown",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.UNKNOWN,
     purposes: [],
+    name: {
+      common: "Unknown",
+      scientific: "",
+    },
   },
   {
     id: "R9-10",
@@ -2542,14 +2542,14 @@ export const pits = [
       section: "R9",
       position: 10,
     },
-    name: {
-      common: "Teak",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.TIMBER],
+    name: {
+      common: "Teak",
+      scientific: "",
+    },
   },
   {
     id: "R9-11",
@@ -2563,14 +2563,14 @@ export const pits = [
       section: "R9",
       position: 11,
     },
-    name: {
-      common: "Sultan Chanpa",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRAGRANT, PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Sultan Chanpa",
+      scientific: "",
+    },
   },
   {
     id: "R9-12",
@@ -2584,14 +2584,14 @@ export const pits = [
       section: "R9",
       position: 12,
     },
-    name: {
-      common: "Guava",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Guava",
+      scientific: "",
+    },
   },
   {
     id: "R10-1",
@@ -2605,14 +2605,14 @@ export const pits = [
       section: "R10",
       position: 1,
     },
-    name: {
-      common: "Star Fruit",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Star Fruit",
+      scientific: "",
+    },
   },
   {
     id: "R10-2",
@@ -2630,14 +2630,14 @@ export const pits = [
       section: "R10",
       position: 2,
     },
-    name: {
-      common: "Coconut",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.PALM,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Coconut",
+      scientific: "",
+    },
   },
   {
     id: "R10-3",
@@ -2651,14 +2651,14 @@ export const pits = [
       section: "R10",
       position: 3,
     },
-    name: {
-      common: "Cashew",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.SHADE],
+    name: {
+      common: "Cashew",
+      scientific: "",
+    },
   },
   {
     id: "R10-4",
@@ -2672,14 +2672,14 @@ export const pits = [
       section: "R10",
       position: 4,
     },
-    name: {
-      common: "Elephant Fig",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.KEYSTONE],
+    name: {
+      common: "Elephant Fig",
+      scientific: "",
+    },
   },
   {
     id: "R10-5",
@@ -2693,14 +2693,14 @@ export const pits = [
       section: "R10",
       position: 5,
     },
-    name: {
-      common: "Mango",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango",
+      scientific: "",
+    },
   },
   {
     id: "R10-6",
@@ -2714,15 +2714,15 @@ export const pits = [
       section: "R10",
       position: 6,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.SMALL_TREE,
+    purposes: [PLANT_PURPOSES.FRUIT],
     remark: {
       title: "Action Required",
       titleColor: "#ff0000",
       text: "This plant is suffering, take an immediate look",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.SMALL_TREE,
-    purposes: [PLANT_PURPOSES.FRUIT],
   },
   {
     id: "R10-7",
@@ -2736,14 +2736,14 @@ export const pits = [
       section: "R10",
       position: 7,
     },
-    name: {
-      common: "Mango Raspuri",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Raspuri",
+      scientific: "",
+    },
   },
   {
     id: "R10-8",
@@ -2757,14 +2757,14 @@ export const pits = [
       section: "R10",
       position: 8,
     },
-    name: {
-      common: "Sisham",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.TIMBER],
+    name: {
+      common: "Sisham",
+      scientific: "",
+    },
   },
   {
     id: "R10-9",
@@ -2778,14 +2778,14 @@ export const pits = [
       section: "R10",
       position: 9,
     },
-    name: {
-      common: "Rose Apple",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Rose Apple",
+      scientific: "",
+    },
   },
   {
     id: "R10-10",
@@ -2799,14 +2799,14 @@ export const pits = [
       section: "R10",
       position: 10,
     },
-    name: {
-      common: "Date Palm",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.PALM,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Date Palm",
+      scientific: "",
+    },
   },
   {
     id: "R11-1",
@@ -2820,14 +2820,14 @@ export const pits = [
       section: "R11",
       position: 1,
     },
-    name: {
-      common: "Red Sandal Wood",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.SACRED],
+    name: {
+      common: "Red Sandal Wood",
+      scientific: "",
+    },
   },
   {
     id: "R11-2",
@@ -2845,14 +2845,14 @@ export const pits = [
       section: "R11",
       position: 2,
     },
-    name: {
-      common: "Coconut",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.PALM,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Coconut",
+      scientific: "",
+    },
   },
   {
     id: "R11-3",
@@ -2866,14 +2866,14 @@ export const pits = [
       section: "R11",
       position: 3,
     },
-    name: {
-      common: "Mango Banganapalli",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Banganapalli",
+      scientific: "",
+    },
   },
   {
     id: "R11-4",
@@ -2887,14 +2887,14 @@ export const pits = [
       section: "R11",
       position: 4,
     },
-    name: {
-      common: "Star Gooseberry",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Star Gooseberry",
+      scientific: "",
+    },
   },
   {
     id: "R11-5",
@@ -2908,6 +2908,10 @@ export const pits = [
       section: "R11",
       position: 5,
     },
+    plantationDate: "",
+    observation: {},
+    type: PLANT_TYPES.MEDIUM_TREE,
+    purposes: [PLANT_PURPOSES.SUSTAINABILITY],
     name: {
       common: "Soap Nut",
       scientific: "",
@@ -2915,10 +2919,6 @@ export const pits = [
     overrides: {
       fill: "#ffb000",
     },
-    plantationDate: "",
-    observation: {},
-    type: PLANT_TYPES.MEDIUM_TREE,
-    purposes: [PLANT_PURPOSES.SUSTAINABILITY],
   },
   {
     id: "R11-6",
@@ -2932,14 +2932,14 @@ export const pits = [
       section: "R11",
       position: 6,
     },
-    name: {
-      common: "Strawberry Guava",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Strawberry Guava",
+      scientific: "",
+    },
   },
   {
     id: "R12-1",
@@ -2953,14 +2953,14 @@ export const pits = [
       section: "R12",
       position: 1,
     },
-    name: {
-      common: "Coconut",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.PALM,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Coconut",
+      scientific: "",
+    },
   },
   {
     id: "R12-2",
@@ -2974,14 +2974,14 @@ export const pits = [
       section: "R12",
       position: 2,
     },
-    name: {
-      common: "Camphor Laurel",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.AROMATIC, PLANT_PURPOSES.SHADE],
+    name: {
+      common: "Camphor Laurel",
+      scientific: "",
+    },
   },
   {
     id: "R12-3",
@@ -2995,14 +2995,14 @@ export const pits = [
       section: "R12",
       position: 3,
     },
-    name: {
-      common: "Coconut",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.PALM,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Coconut",
+      scientific: "",
+    },
   },
   {
     id: "R13-1",
@@ -3016,14 +3016,14 @@ export const pits = [
       section: "R13",
       position: 1,
     },
-    name: {
-      common: "Mango Mallika",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Mango Mallika",
+      scientific: "",
+    },
   },
   {
     id: "WILD1-1",
@@ -3037,14 +3037,14 @@ export const pits = [
       section: "WILD1",
       position: 1,
     },
-    name: {
-      common: "Red Sandal Wood",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.SACRED],
+    name: {
+      common: "Red Sandal Wood",
+      scientific: "",
+    },
   },
   {
     id: "WILD1-2",
@@ -3058,14 +3058,14 @@ export const pits = [
       section: "WILD1",
       position: 2,
     },
-    name: {
-      common: "Buddha Bamboo",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.TALL_GRASS,
     purposes: [PLANT_PURPOSES.APPEARANCE, PLANT_PURPOSES.POLES],
+    name: {
+      common: "Buddha Bamboo",
+      scientific: "",
+    },
   },
   {
     id: "WILD1-3",
@@ -3079,14 +3079,14 @@ export const pits = [
       section: "WILD1",
       position: 3,
     },
-    name: {
-      common: "Pink Tabebuia",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Pink Tabebuia",
+      scientific: "",
+    },
   },
   {
     id: "WILD1-4",
@@ -3100,14 +3100,14 @@ export const pits = [
       section: "WILD1",
       position: 4,
     },
-    name: {
-      common: "Red Sandal Wood",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.SACRED],
+    name: {
+      common: "Red Sandal Wood",
+      scientific: "",
+    },
   },
   {
     id: "WILD1-5",
@@ -3121,14 +3121,14 @@ export const pits = [
       section: "WILD1",
       position: 5,
     },
-    name: {
-      common: "Unknown",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.UNKNOWN,
     purposes: [],
+    name: {
+      common: "Unknown",
+      scientific: "",
+    },
   },
   {
     id: "WILD1-6",
@@ -3159,14 +3159,14 @@ export const pits = [
       section: "WILD1",
       position: 7,
     },
-    name: {
-      common: "Sisham",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.TIMBER],
+    name: {
+      common: "Sisham",
+      scientific: "",
+    },
   },
   {
     id: "WILD1-8",
@@ -3180,14 +3180,14 @@ export const pits = [
       section: "WILD1",
       position: 8,
     },
-    name: {
-      common: "Silver Oak",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.DIVERSITY, PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Silver Oak",
+      scientific: "",
+    },
   },
   {
     id: "WILD2-1",
@@ -3201,14 +3201,14 @@ export const pits = [
       section: "WILD2",
       position: 1,
     },
-    name: {
-      common: "Drooping Ashoka",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.DIVERSITY],
+    name: {
+      common: "Drooping Ashoka",
+      scientific: "",
+    },
   },
   {
     id: "WILD2-2",
@@ -3222,14 +3222,14 @@ export const pits = [
       section: "WILD2",
       position: 2,
     },
-    name: {
-      common: "Jamun",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.FRUIT],
+    name: {
+      common: "Jamun",
+      scientific: "",
+    },
   },
   {
     id: "WILD2-3",
@@ -3243,14 +3243,14 @@ export const pits = [
       section: "WILD2",
       position: 3,
     },
-    name: {
-      common: "Honge",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.MEDIUM_TREE,
     purposes: [PLANT_PURPOSES.ORNAMENTAL],
+    name: {
+      common: "Honge",
+      scientific: "",
+    },
   },
   {
     id: "WILD2-4",
@@ -3264,14 +3264,14 @@ export const pits = [
       section: "WILD2",
       position: 4,
     },
-    name: {
-      common: "Mulberry",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.SMALL_TREE,
     purposes: [PLANT_PURPOSES.FRUIT, PLANT_PURPOSES.BIOMASS],
+    name: {
+      common: "Mulberry",
+      scientific: "",
+    },
   },
   {
     id: "WILD2-5",
@@ -3285,14 +3285,14 @@ export const pits = [
       section: "WILD2",
       position: 5,
     },
-    name: {
-      common: "Arjuna",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.MEDICINAL],
+    name: {
+      common: "Arjuna",
+      scientific: "",
+    },
   },
   {
     id: "WILD2-6",
@@ -3306,14 +3306,14 @@ export const pits = [
       section: "WILD2",
       position: 6,
     },
-    name: {
-      common: "Teak",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.TIMBER],
+    name: {
+      common: "Teak",
+      scientific: "",
+    },
   },
   {
     id: "WILD2-7",
@@ -3327,13 +3327,13 @@ export const pits = [
       section: "WILD2",
       position: 7,
     },
-    name: {
-      common: "Mahgony",
-      scientific: "",
-    },
     plantationDate: "",
     observation: {},
     type: PLANT_TYPES.BIG_TREE,
     purposes: [PLANT_PURPOSES.TIMBER],
+    name: {
+      common: "Mahgony",
+      scientific: "",
+    },
   },
 ];
