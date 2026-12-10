@@ -108,7 +108,7 @@ export const schema = {
   },
   pitCount: 152,
   statusCounts: {
-    [STATUS.EMPTY]: 8,
-    [STATUS.WEAK]: 4,
+    [STATUS.EMPTY]: 9,
+    [STATUS.WEAK]: 2,
   },
 };
