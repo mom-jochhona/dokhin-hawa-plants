@@ -251,7 +251,7 @@ test("initializes filters, counts, map, modal, and filter panel from URL state",
   assert.equal(app.statusFilter.value, STATUS.HEALTHY);
   assert.equal(app.nameFilter.value, "Neem");
   assert.equal(app.typeFilter.value, "Big Tree");
-  assert.equal(app.filterResults.textContent, "1 pit shown.");
+  assert.equal(app.filterResults.textContent, "1 of 3 pits");
   assert.equal(app.activeFilterCount.textContent, 3);
   assert.equal(app.activeFilterCount.hidden, false);
   assert.equal(app.clearFiltersButton.hidden, false);
@@ -286,7 +286,7 @@ test("ignores invalid URL filters and initializes with all pits visible", () => 
 
   assert.equal(app.statusFilter.value, "");
   assert.equal(app.nameFilter.value, "");
-  assert.equal(app.filterResults.textContent, "3 pits shown.");
+  assert.equal(app.filterResults.textContent, "3 of 3 pits");
   assert.equal(app.activeFilterCount.hidden, true);
   assert.equal(app.clearFiltersButton.hidden, true);
 });
@@ -299,7 +299,7 @@ test("applies filter changes, updates counts and URL state, and rerenders the ma
   assert.deepEqual(app.urlState.replacedFilters, [
     { status: STATUS.WEAK, name: "", type: "", purpose: "" },
   ]);
-  assert.equal(app.filterResults.textContent, "1 pit shown.");
+  assert.equal(app.filterResults.textContent, "1 of 3 pits");
   assert.equal(app.activeFilterCount.textContent, 1);
   assert.equal(app.activeFilterCount.hidden, false);
   assert.equal(app.mapComponent.renderCount, 1);
@@ -336,7 +336,7 @@ test("handles popstate by restoring filters and opening the matching visible pit
 
   assert.equal(app.statusFilter.value, STATUS.WEAK);
   assert.equal(app.typeFilter.value, "Small Tree");
-  assert.equal(app.filterResults.textContent, "1 pit shown.");
+  assert.equal(app.filterResults.textContent, "1 of 3 pits");
   assert.deepEqual(app.modal.opened, [1]);
   assert.equal(app.mapComponent.renderCount, 1);
 });
@@ -403,7 +403,7 @@ test("applies the type filter and writes it to URL state", () => {
   assert.deepEqual(app.urlState.replacedFilters, [
     { status: "", name: "", type: "Small Tree", purpose: "" },
   ]);
-  assert.equal(app.filterResults.textContent, "1 pit shown.");
+  assert.equal(app.filterResults.textContent, "1 of 3 pits");
   assert.equal(app.pitData[0].isVisibleOnMap, false);
   assert.equal(app.pitData[1].isVisibleOnMap, true);
   assert.equal(app.pitData[2].isVisibleOnMap, false);
@@ -434,7 +434,7 @@ test("restores the type filter and dependent options on popstate", () => {
   assert.equal(app.statusFilter.value, STATUS.WEAK);
   assert.equal(app.nameFilter.value, "Neem");
   assert.equal(app.typeFilter.value, "Small Tree");
-  assert.equal(app.filterResults.textContent, "1 pit shown.");
+  assert.equal(app.filterResults.textContent, "1 of 3 pits");
 });
 
 test("clears all active filters, updates the URL, and rerenders every pit", () => {
@@ -454,7 +454,7 @@ test("clears all active filters, updates the URL, and rerenders every pit", () =
   assert.equal(app.typeFilter.value, "");
   assert.equal(app.activeFilterCount.hidden, true);
   assert.equal(app.clearFiltersButton.hidden, true);
-  assert.equal(app.filterResults.textContent, "3 pits shown.");
+  assert.equal(app.filterResults.textContent, "3 of 3 pits");
   assert.ok(app.pitData.every((pit) => pit.isVisibleOnMap));
   assert.deepEqual(app.urlState.replacedFilters.at(-1), {
     status: "",
@@ -471,7 +471,7 @@ test("initializes the purpose filter from URL state", () => {
   });
 
   assert.equal(app.purposeFilter.value, "Fruit");
-  assert.equal(app.filterResults.textContent, "2 pits shown.");
+  assert.equal(app.filterResults.textContent, "2 of 3 pits");
   assert.deepEqual(
     app.purposeFilter.configuration.options.map(({ value }) => value),
     ["", "Fruit", "Ornamental", "Shade"],
@@ -486,7 +486,7 @@ test("applies purpose changes, updates URL state, and rerenders the map", () => 
   assert.deepEqual(app.urlState.replacedFilters, [
     { status: "", name: "", type: "", purpose: "Fruit" },
   ]);
-  assert.equal(app.filterResults.textContent, "2 pits shown.");
+  assert.equal(app.filterResults.textContent, "2 of 3 pits");
   assert.deepEqual(
     app.pitData.map((pit) => pit.isVisibleOnMap),
     [true, true, false],
@@ -506,7 +506,7 @@ test("restores the purpose filter from browser history", () => {
   app.windowRef.dispatch("popstate");
 
   assert.equal(app.purposeFilter.value, "Ornamental");
-  assert.equal(app.filterResults.textContent, "1 pit shown.");
+  assert.equal(app.filterResults.textContent, "1 of 3 pits");
 });
 
 test("clears the purpose filter with the other filters", () => {
@@ -516,7 +516,7 @@ test("clears the purpose filter with the other filters", () => {
   app.clearFiltersButton.dispatch("click");
 
   assert.equal(app.purposeFilter.value, "");
-  assert.equal(app.filterResults.textContent, "3 pits shown.");
+  assert.equal(app.filterResults.textContent, "3 of 3 pits");
   assert.deepEqual(app.urlState.replacedFilters.at(-1), {
     status: "",
     name: "",
