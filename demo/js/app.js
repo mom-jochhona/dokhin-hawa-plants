@@ -117,8 +117,8 @@ export function initializeApp({
   }
 
   function updateVisiblePitCount() {
-    const count = pitData.filter((pit) => pit.isVisibleOnMap).length;
-    filterResults.textContent = `${count} ${count === 1 ? "pit" : "pits"} shown.`;
+    const filteredPits = pitData.filter((pit) => pit.isVisibleOnMap);
+    filterResults.textContent = `${filteredPits.length} of ${pitData.length} pits`;
   }
 
   function updateActiveFilterCount() {
