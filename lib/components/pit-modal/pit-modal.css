@@ -46,6 +46,24 @@
   line-height: 1.2;
 }
 
+/* Plant purposes */
+
+.pit-purposes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-2);
+  margin-top: var(--size-2);
+}
+
+.pit-purpose {
+  padding: var(--size-1) var(--size-2);
+  border-radius: var(--radius-md);
+  background: #ffffff18;
+  color: #d5ddda;
+  font-size: var(--font-xs);
+  line-height: 1.4;
+}
+
 .modal-close {
   width: var(--size-12);
   height: var(--size-12);
