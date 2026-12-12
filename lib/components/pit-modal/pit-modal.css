@@ -50,18 +50,36 @@
 
 /* Plant purposes */
 
+.pit-purposes,
+.photo-date-block,
+.photo-count {
+  font-size: var(--font-sm);
+}
+
 .pit-purposes {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  right: var(--size-6);
+  left: var(--size-6);
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--size-2);
-  margin-top: var(--size-2);
+  padding: 0;
+  background: transparent;
+}
+
+.pit-purposes[hidden] {
+  display: none;
 }
 
 .pit-purpose {
-  padding: var(--size-1);
-  border-radius: var(--radius-md);
+  padding: var(--size-3) var(--size-4);
+  border-radius: 7px;
+  background: #000b;
   color: #a8d8c8;
-  font-size: var(--font-sm);
+  font-size: inherit;
   line-height: 1.4;
   text-decoration: underline;
   text-underline-offset: var(--size-1);
@@ -212,13 +230,13 @@
 }
 
 .photo-age {
-  font-size: var(--font-sm);
+  font-size: inherit;
   font-weight: 600;
 }
 
 .photo-count {
   right: var(--size-6);
-  font-size: var(--font-sm);
+  font-size: inherit;
 }
 
 /* Pit navigation */
@@ -316,20 +334,24 @@
     font-size: var(--font-sm);
   }
 
+  .pit-purposes {
+    right: var(--size-3);
+    left: var(--size-3);
+  }
+
   /* Photo controls and metadata */
 
   .photo-controls {
     padding: 0 var(--size-3);
   }
 
-  .photo-date,
+  .photo-date-block,
   .photo-count {
     bottom: var(--size-3);
   }
 
   .photo-date-block {
     left: var(--size-3);
-    font-size: var(--font-xs);
   }
 
   .photo-date,
@@ -340,7 +362,6 @@
 
   .photo-count {
     right: var(--size-3);
-    font-size: var(--font-xs);
   }
 
   /* Pit navigation */
