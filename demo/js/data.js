@@ -2403,29 +2403,15 @@ export const pits = [
       y: 390,
     },
     photos: ["R9-4_20261123.webp"],
-    status: STATUS.WEAK,
+    status: STATUS.EMPTY,
     location: {
       section: "R9",
       position: 4,
     },
     plantationDate: "",
     observation: {},
-    type: PLANT_TYPES.BIG_TREE,
-    purposes: [
-      PLANT_PURPOSES.SACRED,
-      PLANT_PURPOSES.FLOWER_FRAGRANT,
-      PLANT_PURPOSES.FLOWER_EDIBLE,
-      PLANT_PURPOSES.FRUIT,
-    ],
-    name: {
-      common: "Mahua",
-      scientific: "",
-    },
-    remark: {
-      title: "Action Required",
-      titleColor: "#ff0000",
-      text: "This plant is drying, take an immediate look",
-    },
+    type: PLANT_TYPES.UNKNOWN,
+    purposes: [],
   },
   {
     id: "R9-5",
