@@ -184,20 +184,34 @@
 
 /* Photo metadata */
 
-.photo-date,
+.photo-date-block,
 .photo-count {
   position: absolute;
   z-index: 4;
   bottom: var(--size-5);
+  pointer-events: none;
+}
+
+.photo-date-block {
+  left: var(--size-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-1);
+  color: #fff;
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+.photo-date,
+.photo-age,
+.photo-count {
   padding: var(--size-3) var(--size-4);
   border-radius: 7px;
   background: #000b;
   color: #fff;
-  pointer-events: none;
 }
 
-.photo-date {
-  left: var(--size-6);
+.photo-age {
   font-size: var(--font-sm);
   font-weight: 600;
 }
@@ -311,12 +325,17 @@
   .photo-date,
   .photo-count {
     bottom: var(--size-3);
-    padding: var(--size-2) var(--size-3);
   }
 
-  .photo-date {
+  .photo-date-block {
     left: var(--size-3);
     font-size: var(--font-xs);
+  }
+
+  .photo-date,
+  .photo-age,
+  .photo-count {
+    padding: var(--size-2) var(--size-3);
   }
 
   .photo-count {
