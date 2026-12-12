@@ -132,3 +132,20 @@ test("encodes parameter values", () => {
 
   assert.equal(new URL(location.href).searchParams.get("species"), "Neem Tree");
 });
+
+test("prepares a URL with all search parameters cleared without changing history", () => {
+  const { location, history, calls } = createBrowserMocks(
+    "https://example.com/map?status=healthy&pitId=R1-1&source=viewer#map",
+  );
+  const urlState = createUrlState({ location, history });
+
+  const url = urlState.resetUrl("/map");
+
+  assert.equal(url.href, "https://example.com/map");
+  assert.equal(
+    location.href,
+    "https://example.com/map?status=healthy&pitId=R1-1&source=viewer#map",
+  );
+  assert.equal(calls.length, 0);
+  assert.equal(history.state.existing, true);
+});

@@ -11,6 +11,12 @@ export function createUrlState({ location, history }) {
     );
   }
 
+  function resetUrl(path) {
+    const url = new URL(path, location.href);
+    url.search = "";
+    return url;
+  }
+
   function setParam(
     name,
     value,
@@ -41,5 +47,5 @@ export function createUrlState({ location, history }) {
     history.replaceState(state, "", url);
   }
 
-  return { getParam, getParams, setParam, replaceParams };
+  return { getParam, getParams, resetUrl, setParam, replaceParams };
 }

@@ -4,10 +4,17 @@ import "../../lib/components/map/map.js";
 import "../../lib/components/filter-data/filter-data.js";
 import { initPitModal } from "../../lib/components/pit-modal/pit-modal.js";
 import { createUrlState } from "./utils/url-state.js";
+import { createRouter } from "./utils/router.js";
 import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
 import { initializeFilterPanel } from "./filter-panel.js";
 
 const MODAL_HISTORY_KEY = "pitModal";
+const FILTER_SEARCH_PARAMS = Object.freeze({
+  STATUS: "status",
+  NAME: "name",
+  TYPE: "type",
+  PURPOSE: "purpose",
+});
 
 export function initializeApp({
   root = globalThis.document,
@@ -62,8 +69,19 @@ export function initializeApp({
     };
   }
 
+  function getFiltersFromUrl(url) {
+    return getValidFilters(
+      Object.fromEntries(
+        Object.values(FILTER_SEARCH_PARAMS).map((name) => [
+          name,
+          url.searchParams.get(name) ?? "",
+        ]),
+      ),
+    );
+  }
+
   let filters = getValidFilters(
-    urlState.getParams(["status", "name", "type", "purpose"]),
+    urlState.getParams(Object.values(FILTER_SEARCH_PARAMS)),
   );
 
   statusFilter.initialize({
@@ -134,6 +152,22 @@ export function initializeApp({
   updateVisiblePitCount();
   updateActiveFilterCount();
 
+  function navigateTo(path, searchParams = {}) {
+    const url = new URL(path, windowRef.location.href);
+
+    for (const [name, value] of Object.entries(searchParams)) {
+      if (value !== "" && value != null) {
+        url.searchParams.set(name, value);
+      }
+    }
+
+    const historyState = { ...windowRef.history.state };
+    delete historyState[MODAL_HISTORY_KEY];
+    windowRef.history.pushState(historyState, "", url);
+
+    handleFilterChange(getFiltersFromUrl(url), { updateUrl: false });
+  }
+
   const pitModalElement = root.querySelector("pit-modal");
   const backgroundElements = [...root.body.children].filter(
     (element) => element !== pitModalElement,
@@ -144,6 +178,7 @@ export function initializeApp({
     backgroundElements,
     pits: pitData,
     imageBaseUrl,
+    purposeSearchParam: FILTER_SEARCH_PARAMS.PURPOSE,
 
     onPitNavigate: (pit) => {
       urlState.setParam("pitId", pit.id);
@@ -157,6 +192,16 @@ export function initializeApp({
 
       urlState.setParam("pitId", "");
       return false;
+    },
+    resetUrl: (path) => urlState.resetUrl(path),
+    navigateTo,
+  });
+
+  createRouter({
+    root,
+    location: windowRef.location,
+    onNavigate: (url) => {
+      navigateTo(url.pathname, Object.fromEntries(url.searchParams));
     },
   });
 
@@ -192,7 +237,7 @@ export function initializeApp({
     },
   });
 
-  function handleFilterChange(nextFilters) {
+  function handleFilterChange(nextFilters, { updateUrl = true } = {}) {
     filters = { ...filters, ...nextFilters };
 
     applyFilters(filters);
@@ -200,7 +245,7 @@ export function initializeApp({
     updateVisiblePitCount();
     updateActiveFilterCount();
 
-    urlState.replaceParams(filters);
+    if (updateUrl) urlState.replaceParams(filters);
 
     render();
   }
@@ -211,7 +256,7 @@ export function initializeApp({
 
   windowRef.addEventListener("popstate", () => {
     filters = getValidFilters(
-      urlState.getParams(["status", "name", "type", "purpose"]),
+      urlState.getParams(Object.values(FILTER_SEARCH_PARAMS)),
     );
 
     updateFilterOptions();
