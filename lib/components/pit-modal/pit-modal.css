@@ -36,8 +36,10 @@
 /* Modal header */
 
 .modal-header {
+  position: relative;
   gap: var(--size-5);
-  padding: var(--size-5) var(--size-7) var(--size-4);
+  padding: var(--size-5) calc(var(--size-7) + var(--size-12) + var(--size-3))
+    var(--size-4) var(--size-7);
 }
 
 .modal-title {
@@ -59,7 +61,7 @@
   padding: var(--size-1);
   border-radius: var(--radius-md);
   color: #a8d8c8;
-  font-size: var(--font-xs);
+  font-size: var(--font-sm);
   line-height: 1.4;
   text-decoration: underline;
   text-underline-offset: var(--size-1);
@@ -76,6 +78,9 @@
 }
 
 .modal-close {
+  position: absolute;
+  top: var(--size-5);
+  right: var(--size-7);
   width: var(--size-12);
   height: var(--size-12);
   padding: 0;
@@ -268,7 +273,8 @@
 
   .modal-header {
     gap: var(--size-3);
-    padding: var(--size-4) var(--size-4) var(--size-3);
+    padding: var(--size-4) calc(var(--size-4) + var(--size-11) + var(--size-3))
+      var(--size-3) var(--size-4);
   }
 
   .modal-title {
@@ -276,6 +282,8 @@
   }
 
   .modal-close {
+    top: var(--size-4);
+    right: var(--size-4);
     width: var(--size-11);
     height: var(--size-11);
     font-size: var(--font-xl);
