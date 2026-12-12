@@ -14,11 +14,11 @@ describe("readPitsCsv", () => {
       photos: ["AVENUE-1_20261123.webp"],
       status: "healthy",
       location: { section: "AVENUE", position: 1 },
-      plantationDate: "",
+      plantationDate: "20251225",
       observation: {},
       type: "Small Tree",
       purposes: ["Flower (Showy)"],
-      name: { common: "Kanchan", scientific: "" },
+      name: { common: "Kanchan", scientific: "Bauhinia variegata" },
     });
   });
 
