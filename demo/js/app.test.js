@@ -14,6 +14,10 @@ class EventTargetMock {
     this.listeners.set(type, listeners);
   }
 
+  contains(element) {
+    return element.insideRoot === true;
+  }
+
   dispatch(type, event = {}) {
     for (const listener of this.listeners.get(type) ?? []) {
       listener({ target: this, ...event });
@@ -142,9 +146,15 @@ function createApp({
   };
 
   const windowRef = new EventTargetMock();
-  windowRef.location = { href: "https://example.test/" };
+  windowRef.location = {
+    href: "https://example.test/map?status=healthy&name=Neem&type=Big+Tree&pitId=pit-1&source=viewer",
+  };
   windowRef.history = {
     state: null,
+    pushState(state, title, url) {
+      this.state = state;
+      windowRef.location.href = url.href;
+    },
     backCount: 0,
     back() {
       this.backCount += 1;
@@ -180,6 +190,11 @@ function createApp({
     replaceParams(filters) {
       this.replacedFilters.push({ ...filters });
       this.filters = { ...filters };
+    },
+    resetUrl(path) {
+      const url = new URL(path, windowRef.location.href);
+      url.search = "";
+      return url;
     },
   };
 
@@ -219,6 +234,7 @@ function createApp({
   });
 
   return {
+    root,
     pitData,
     statusFilter,
     nameFilter,
@@ -238,6 +254,45 @@ function createApp({
   };
 }
 
+test("routes internal purpose links through the existing filter flow", () => {
+  const app = createApp({ initialPitId: "pit-1" });
+  const purposeLink = {
+    insideRoot: true,
+    hasAttribute: () => false,
+    getAttribute(name) {
+      if (name === "href") return "/?purpose=Fruit";
+      if (name === "target") return null;
+      return null;
+    },
+    closest(selector) {
+      return selector === "a[data-router-link]" ? this : null;
+    },
+  };
+  let defaultPrevented = false;
+
+  app.root.dispatch("click", {
+    target: purposeLink,
+    button: 0,
+    preventDefault() {
+      defaultPrevented = true;
+    },
+  });
+
+  assert.equal(defaultPrevented, true);
+  assert.equal(
+    app.windowRef.location.href,
+    "https://example.test/?purpose=Fruit",
+  );
+  assert.deepEqual(app.windowRef.history.state, {});
+  assert.deepEqual(app.urlState.replacedFilters, []);
+  assert.equal(app.purposeFilter.value, "Fruit");
+  assert.equal(app.filterResults.textContent, "2 of 3 pits");
+  assert.deepEqual(
+    app.pitData.map((pit) => pit.isVisibleOnMap),
+    [true, true, false],
+  );
+  assert.equal(app.mapComponent.renderCount, 1);
+});
 test("initializes filters, counts, map, modal, and filter panel from URL state", () => {
   const app = createApp({
     initialFilters: {
