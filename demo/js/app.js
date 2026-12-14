@@ -7,6 +7,7 @@ import { createUrlState } from "./utils/url-state.js";
 import { createRouter } from "./utils/router.js";
 import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
 import { initializeFilterPanel } from "./filter-panel.js";
+import { isPitVisible } from "../../lib/components/map/rendering.js";
 
 const MODAL_HISTORY_KEY = "pitModal";
 const FILTER_SEARCH_PARAMS = Object.freeze({
@@ -135,7 +136,7 @@ export function initializeApp({
   }
 
   function updateVisiblePitCount() {
-    const filteredPits = pitData.filter((pit) => pit.isVisibleOnMap);
+    const filteredPits = pitData.filter(isPitVisible);
     filterResults.textContent = `${filteredPits.length} of ${pitData.length} pits`;
   }
 
@@ -212,7 +213,7 @@ export function initializeApp({
   function openPitFromUrl() {
     const pitId = urlState.getParam("pitId");
     const index = pitData.findIndex(
-      (pit) => pit.id === pitId && pit.isVisibleOnMap,
+      (pit) => pit.id === pitId && isPitVisible(pit),
     );
 
     if (index !== -1) {
@@ -272,7 +273,7 @@ export function initializeApp({
     }
 
     const index = pitData.findIndex(
-      (pit) => pit.id === pitId && pit.isVisibleOnMap,
+      (pit) => pit.id === pitId && isPitVisible(pit),
     );
 
     if (index !== -1) {
