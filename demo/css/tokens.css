@@ -4,5 +4,5 @@
   --header-height: 68px;
   --page-bg: #f4f4f4;
   --border-color: #aaa;
-  --radius-sm: var(--size-1);
+  --radius-xs: var(--size-1);
 }

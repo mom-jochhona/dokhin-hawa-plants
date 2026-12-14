@@ -37,8 +37,10 @@
   --size-12: 48px;
 
   /* Borders and shadows */
+  --radius-sm: 7px;
   --radius-md: 6px;
   --radius-lg: 18px;
+  --radius-pill: 999px;
   --shadow-map: 0 var(--size-0) var(--size-2) #0002;
   --shadow-modal: 0 12px 50px #0006;
 }

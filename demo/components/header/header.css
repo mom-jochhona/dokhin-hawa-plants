@@ -3,7 +3,6 @@
 .site-header {
   flex: 0 0 var(--header-height);
   padding: var(--size-3) var(--size-3) var(--size-4);
-  background: #fff;
 }
 
 .brand-logo {

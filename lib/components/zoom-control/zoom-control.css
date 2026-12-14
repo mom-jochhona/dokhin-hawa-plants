@@ -10,7 +10,6 @@
   min-width: var(--size-12);
   min-height: var(--size-12);
   padding: var(--size-2);
-  background: #fff;
   box-shadow: var(--shadow-map);
   border-radius: var(--size-6);
 }

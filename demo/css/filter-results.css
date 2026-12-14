@@ -10,12 +10,9 @@
   margin: 0;
   padding: 0 var(--size-4);
   border: 0;
-  border-radius: 999px;
-  background: #263238;
+  background: var(--text-main);
   box-shadow: var(--shadow-map);
-  color: #fff;
-  font-size: var(--font-sm);
-  font-weight: 600;
+  color: var(--surface);
   white-space: nowrap;
   pointer-events: none;
   animation: filter-results-attention 1.8s ease-out 2;
@@ -29,7 +26,7 @@
 
   50% {
     box-shadow:
-      0 0 0 5px #26323840,
+      0 0 0 5px color-mix(in srgb, var(--text-main) 25%, transparent),
       var(--shadow-map);
   }
 }

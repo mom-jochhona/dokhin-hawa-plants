@@ -20,16 +20,12 @@ body {
   flex-direction: column;
 }
 
-[hidden] {
-  display: none !important;
-}
-
 button,
 select {
   padding: var(--size-2) var(--size-3);
   border: var(--size-0) solid var(--border-color);
-  border-radius: var(--radius-sm);
-  background: #fff;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
   cursor: pointer;
   font: inherit;
 }

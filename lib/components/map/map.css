@@ -7,7 +7,6 @@
 .map-canvas {
   width: min(100%, 1772px);
   height: min(100%, 1000px);
-  background: #fff;
   box-shadow: var(--shadow-map);
   touch-action: none;
 }
@@ -53,18 +52,4 @@
   fill: #222;
   text-anchor: middle;
   pointer-events: none;
-}
-
-.pit-id {
-  font-size: 14px;
-}
-
-.pit-name {
-  font-size: 10px;
-}
-
-@media (max-width: 700px) {
-  .north-indicator {
-    height: 44px;
-  }
 }

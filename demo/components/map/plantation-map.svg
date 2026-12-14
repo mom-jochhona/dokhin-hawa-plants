@@ -36,7 +36,6 @@
 
     .map-label {
       font-family: Arial, sans-serif;
-      font-size: 26px;
       font-weight: 600;
       fill: #263238;
       text-anchor: middle;
@@ -48,7 +47,6 @@
     }
 
     .area-label {
-      font-size: 30px;
       letter-spacing: 2px;
     }
   </style>
@@ -99,34 +97,34 @@
   <!-- Map orientation and area labels -->
   <g id="map-labels">
     <!-- Avenue -->
-    <text id="label-avenue" class="map-label area-label" x="230" y="600" transform="rotate(18 230 600)">
+    <text id="label-avenue" class="map-label area-label text-xl" x="230" y="600" transform="rotate(18 230 600)">
       AVENUE
     </text>
 
     <!-- Plantation rows -->
     <g id="row-labels">
-      <text id="label-r1" class="map-label" x="190" y="500">R1</text>
-      <text id="label-r2" class="map-label" x="205" y="430">R2</text>
-      <text id="label-r3" class="map-label" x="222" y="360">R3</text>
-      <text id="label-r4" class="map-label" x="240" y="290">R4</text>
-      <text id="label-r5" class="map-label" x="255" y="220">R5</text>
-      <text id="label-r6" class="map-label" x="270" y="150">R6</text>
-      <text id="label-r7" class="map-label" x="290" y="80">R7</text>
-      <text id="label-r8" class="map-label" x="820" y="170">R8</text>
-      <text id="label-r9" class="map-label" x="960" y="220">R9</text>
-      <text id="label-r10" class="map-label" x="1100" y="270">R10</text>
-      <text id="label-r11" class="map-label" x="1220" y="310">R11</text>
-      <text id="label-r12" class="map-label" x="1320" y="355">R12</text>
-      <text id="label-r13" class="map-label" x="1410" y="380">R13</text>
+      <text id="label-r1" class="map-label text-lg" x="190" y="500">R1</text>
+      <text id="label-r2" class="map-label text-lg" x="205" y="430">R2</text>
+      <text id="label-r3" class="map-label text-lg" x="222" y="360">R3</text>
+      <text id="label-r4" class="map-label text-lg" x="240" y="290">R4</text>
+      <text id="label-r5" class="map-label text-lg" x="255" y="220">R5</text>
+      <text id="label-r6" class="map-label text-lg" x="270" y="150">R6</text>
+      <text id="label-r7" class="map-label text-lg" x="290" y="80">R7</text>
+      <text id="label-r8" class="map-label text-lg" x="820" y="170">R8</text>
+      <text id="label-r9" class="map-label text-lg" x="960" y="220">R9</text>
+      <text id="label-r10" class="map-label text-lg" x="1100" y="270">R10</text>
+      <text id="label-r11" class="map-label text-lg" x="1220" y="310">R11</text>
+      <text id="label-r12" class="map-label text-lg" x="1320" y="355">R12</text>
+      <text id="label-r13" class="map-label text-lg" x="1410" y="380">R13</text>
     </g>
 
     <!-- Wild areas -->
     <g id="wild-area-labels">
-      <text id="label-wild1" class="map-label area-label" x="1540" y="390" transform="rotate(18 1540 390)">
+      <text id="label-wild1" class="map-label area-label text-xl" x="1540" y="390" transform="rotate(18 1540 390)">
         WILD1
       </text>
 
-      <text id="label-wild2" class="map-label area-label" x="1660" y="428" transform="rotate(18 1660 428)">
+      <text id="label-wild2" class="map-label area-label text-xl" x="1660" y="428" transform="rotate(18 1660 428)">
         WILD2
       </text>
     </g>
