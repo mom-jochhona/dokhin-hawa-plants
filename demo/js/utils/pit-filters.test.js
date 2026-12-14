@@ -166,6 +166,23 @@ test("derives purpose options from the other active filters", () => {
   );
 });
 
+test("keeps each filter's options independent of its active value", () => {
+  assert.deepEqual(
+    getFilters(createPits(), {
+      status: STATUS.HEALTHY,
+      name: "Mango",
+      type: TYPE.BIG_TREE,
+      purpose: "Fruit",
+    }),
+    {
+      statuses: [STATUS.HEALTHY],
+      names: ["Mango"],
+      types: [TYPE.BIG_TREE],
+      purposes: ["Fruit", "Shade"],
+    },
+  );
+});
+
 test("combines purpose with status, name, and type filters using AND logic", () => {
   const pits = createPits();
   const applyFilters = initializePitFiltering(pits);
