@@ -147,10 +147,14 @@ export function initializeApp({
     clearFiltersButton.hidden = count === 0;
   }
 
-  updateFilterOptions();
-  applyFilters(filters);
-  updateVisiblePitCount();
-  updateActiveFilterCount();
+  function refreshFilterState() {
+    applyFilters(filters);
+    updateFilterOptions();
+    updateVisiblePitCount();
+    updateActiveFilterCount();
+  }
+
+  refreshFilterState();
 
   function navigateTo(path, searchParams = {}) {
     const url = new URL(path, windowRef.location.href);
@@ -240,10 +244,7 @@ export function initializeApp({
   function handleFilterChange(nextFilters, { updateUrl = true } = {}) {
     filters = { ...filters, ...nextFilters };
 
-    applyFilters(filters);
-    updateFilterOptions();
-    updateVisiblePitCount();
-    updateActiveFilterCount();
+    refreshFilterState();
 
     if (updateUrl) urlState.replaceParams(filters);
 
@@ -259,10 +260,7 @@ export function initializeApp({
       urlState.getParams(Object.values(FILTER_SEARCH_PARAMS)),
     );
 
-    updateFilterOptions();
-    applyFilters(filters);
-    updateVisiblePitCount();
-    updateActiveFilterCount();
+    refreshFilterState();
     render();
 
     const pitId = urlState.getParam("pitId");
