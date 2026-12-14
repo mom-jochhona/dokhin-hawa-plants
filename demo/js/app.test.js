@@ -102,6 +102,7 @@ function createApp({
       photos: [],
     },
   ],
+  initializePitFilteringFn = initializePitFiltering,
 } = {}) {
   const filtersContainer = new ElementMock();
   const filterToggle = new ElementMock();
@@ -222,7 +223,7 @@ function createApp({
     pitData,
     statusStyles: STATUS_STYLES,
     imageBaseUrl: "https://images.example.test",
-    initializePitFilteringFn: initializePitFiltering,
+    initializePitFilteringFn,
     getFiltersFn: getFilters,
     createUrlStateFn: () => urlState,
     initializeFilterPanelFn: (options) =>
@@ -578,4 +579,25 @@ test("clears the purpose filter with the other filters", () => {
     type: "",
     purpose: "",
   });
+});
+
+test("counts and opens pits with no explicit visibility value", () => {
+  const pitData = [
+    {
+      id: "pit-uninitialized",
+      status: STATUS.HEALTHY,
+      name: { common: "Neem" },
+      type: "Big Tree",
+      purposes: [],
+      photos: [],
+    },
+  ];
+  const app = createApp({
+    pitData,
+    initialPitId: "pit-uninitialized",
+    initializePitFilteringFn: () => () => {},
+  });
+
+  assert.equal(app.filterResults.textContent, "1 of 1 pits");
+  assert.deepEqual(app.modal.opened, [0]);
 });
