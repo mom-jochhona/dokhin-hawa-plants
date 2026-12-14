@@ -40,12 +40,20 @@
   padding: 0;
 }
 
+.rounded-sm {
+  border-radius: var(--radius-sm);
+}
+
 .rounded-md {
   border-radius: var(--radius-md);
 }
 
+.rounded-full {
+  border-radius: var(--radius-pill);
+}
+
 .bg-white {
-  background: #fff;
+  background: var(--surface);
 }
 
 .text-main {
@@ -66,6 +74,10 @@
 
 .text-xl {
   font-size: var(--font-xl);
+}
+
+.font-bold {
+  font-weight: 600;
 }
 
 .relative {

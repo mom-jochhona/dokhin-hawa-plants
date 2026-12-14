@@ -26,7 +26,6 @@
   background: var(--surface-glass);
   box-shadow: var(--shadow-map);
   color: var(--text-main);
-  font-size: var(--font-lg);
   line-height: 1;
   cursor: pointer;
   pointer-events: auto;
@@ -35,10 +34,6 @@
 
 .filters-toggle:hover {
   background: var(--surface);
-}
-
-.filters-close-icon {
-  font-size: var(--font-xl);
 }
 
 .filters-active-count {
@@ -51,8 +46,6 @@
   border-radius: 50%;
   background: var(--focus-color);
   color: #fff;
-  font-size: var(--font-xs);
-  font-weight: 700;
   line-height: var(--size-5);
   text-align: center;
 }
@@ -96,12 +89,9 @@
   height: var(--filters-toggle-size);
   padding: 0 var(--size-4);
   border: 0;
-  border-radius: 999px;
   background: var(--focus-color);
   box-shadow: var(--shadow-map);
   color: #fff;
-  font-size: var(--font-sm);
-  font-weight: 600;
   cursor: pointer;
   pointer-events: auto;
 }
