@@ -1,7 +1,7 @@
 /* Demo-only design tokens. Shared tokens are defined in lib/tokens.css. */
 
 :root {
-  --header-height: 68px;
+  --header-height: var(--size-17);
   --page-bg: #f4f4f4;
   --border-color: #aaa;
   --radius-xs: var(--size-1);

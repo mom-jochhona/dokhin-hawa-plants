@@ -2,7 +2,7 @@
 
 :root {
   /* Component dimensions */
-  --photo-control-size: 64px;
+  --photo-control-size: var(--size-16);
   --photo-control-font: var(--font-xl);
 
   /* Colors */
@@ -20,6 +20,7 @@
 
   /* Effects */
   --blur-sm: 8px;
+  --blur-md: 10px;
 
   /* Spacing scale */
   --size-0: 2px;
@@ -35,6 +36,19 @@
   --size-10: 40px;
   --size-11: 44px;
   --size-12: 48px;
+  --size-13: 52px;
+  --size-14: 56px;
+  --size-15: 60px;
+  --size-16: 64px;
+  --size-17: 68px;
+  --size-18: 72px;
+  --size-19: 76px;
+
+  /* Component-specific dimensions */
+  --pit-footer-divider-height: 42px;
+  --pit-footer-divider-height-mobile: 34px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
 
   /* Borders and shadows */
   --radius-sm: 7px;

@@ -20,6 +20,10 @@
   gap: var(--size-3);
 }
 
+.gap-4 {
+  gap: var(--size-4);
+}
+
 .flex-1 {
   flex: 1 1 0;
 }
@@ -110,6 +114,26 @@
 
 .w-full {
   width: 100%;
+}
+
+.w-max {
+  width: max-content;
+}
+
+.block {
+  display: block;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.pointer-events-none {
+  pointer-events: none;
 }
 
 .h-full {

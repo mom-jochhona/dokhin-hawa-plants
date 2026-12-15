@@ -3,10 +3,8 @@
   position: absolute;
   z-index: 20;
   top: var(--size-5);
-  right: calc(var(--size-4) + 3rem + var(--size-3));
-  display: flex;
-  height: 44px;
-  align-items: center;
+  right: calc(var(--size-4) + var(--size-12) + var(--size-3));
+  height: var(--size-11);
   margin: 0;
   padding: 0 var(--size-4);
   border: 0;
@@ -33,7 +31,7 @@
 
 @media (max-width: 700px) {
   .filter-results {
-    right: calc(var(--size-4) + 2.5rem + var(--size-2));
+    right: calc(var(--size-4) + var(--size-10) + var(--size-2));
   }
 }
 

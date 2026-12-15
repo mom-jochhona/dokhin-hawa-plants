@@ -11,7 +11,7 @@
   min-height: var(--size-12);
   padding: var(--size-2);
   box-shadow: var(--shadow-map);
-  border-radius: var(--size-6);
+  border-radius: var(--radius-pill);
   font-size: var(--font-xl);
   line-height: 1;
 }
