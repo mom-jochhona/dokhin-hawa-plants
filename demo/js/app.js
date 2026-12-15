@@ -7,7 +7,7 @@ import { createUrlState } from "./utils/url-state.js";
 import { createRouter } from "./utils/router.js";
 import { getFilters, initializePitFiltering } from "./utils/pit-filters.js";
 import { initializeFilterPanel } from "./filter-panel.js";
-import { isPitVisible } from "../../lib/components/map/rendering.js";
+import { isPitVisible } from "../../lib/utils/pit-visibility.js";
 
 const MODAL_HISTORY_KEY = "pitModal";
 const FILTER_SEARCH_PARAMS = Object.freeze({
