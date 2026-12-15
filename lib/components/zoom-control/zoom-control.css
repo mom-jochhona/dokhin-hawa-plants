@@ -12,9 +12,6 @@
   padding: var(--size-2);
   box-shadow: var(--shadow-map);
   border-radius: var(--size-6);
-}
-
-.zoom-control-button {
   font-size: var(--font-xl);
   line-height: 1;
 }
