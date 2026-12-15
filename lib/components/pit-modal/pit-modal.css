@@ -51,36 +51,10 @@
 
 .pit-purposes {
   position: absolute;
-  z-index: 4;
-  top: 0;
+  top: var(--size-2);
   right: var(--size-6);
   left: var(--size-6);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--size-2);
-  padding: 0;
-  background: transparent;
-}
-
-.pit-purpose {
-  padding: var(--size-3) var(--size-4);
-  background: #000b;
-  color: #a8d8c8;
-  font-size: inherit;
-  line-height: 1.4;
-  text-decoration: underline;
-  text-underline-offset: var(--size-1);
-  cursor: pointer;
-  transition:
-    color 150ms ease,
-    background-color 150ms ease;
-}
-
-.pit-purpose:hover {
-  background: #ffffff18;
-  color: #fff;
-  text-decoration-thickness: var(--size-0);
+  z-index: 4;
 }
 
 .modal-close {
@@ -96,6 +70,7 @@
   color: #fff;
 
   line-height: 1;
+  z-index: 10;
 }
 
 .modal-close:hover {
@@ -205,12 +180,28 @@
   color: #fff;
 }
 
+.pit-purpose,
 .photo-date,
 .photo-age,
 .photo-count {
   padding: var(--size-3) var(--size-4);
   background: #000b;
   color: #fff;
+}
+
+.pit-purpose {
+  text-decoration: underline;
+  text-underline-offset: var(--size-1);
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.pit-purpose:hover {
+  background: #ffffff18;
+  color: #fff;
+  text-decoration-thickness: var(--size-0);
 }
 
 .photo-age {
