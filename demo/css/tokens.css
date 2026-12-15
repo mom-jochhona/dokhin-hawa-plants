@@ -2,7 +2,7 @@
 
 :root {
   --header-height: var(--size-17);
-  --page-bg: #f4f4f4;
+  --page-bg: #fff;
   --border-color: #aaa;
   --radius-xs: var(--size-1);
 }
