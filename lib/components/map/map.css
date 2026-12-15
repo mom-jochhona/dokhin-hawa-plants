@@ -15,7 +15,7 @@
   z-index: 20;
   top: var(--size-5);
   right: var(--size-4);
-  height: 44px;
+  height: var(--size-11);
   width: auto;
   pointer-events: none;
   user-select: none;

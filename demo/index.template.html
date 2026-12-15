@@ -15,7 +15,7 @@
     <div class="filters-container">
       <button
         id="filters-toggle"
-        class="filters-toggle text-lg"
+        class="filters-toggle grid place-items-center text-lg"
         type="button"
         aria-label="Open filters"
         aria-expanded="false"
@@ -40,7 +40,12 @@
       >
         Reset
       </button>
-      <div id="filters-panel" class="filters-panel" aria-hidden="true" inert>
+      <div
+        id="filters-panel"
+        class="filters-panel flex flex-col gap-4 overflow-y-auto"
+        aria-hidden="true"
+        inert
+      >
         <filter-data label="Status"></filter-data>
         <filter-data label="Species"></filter-data>
         <filter-data label="Types"></filter-data>
@@ -48,7 +53,7 @@
       </div>
     </div>
     <pit-modal></pit-modal>
-    <map-component>
+    <map-component class="block">
       <!-- @include components/map/plantation-map.svg -->
     </map-component>
     <!-- @include components/footer/footer.html -->

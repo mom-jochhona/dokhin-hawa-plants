@@ -34,7 +34,7 @@ demo/
   css/
     base.css
     filters.css
-    responsive.css
+    filter-results.css
     styles.css
     tokens.css              # Demo-only tokens
   images/
@@ -194,9 +194,9 @@ Specialized visual behavior that does not fit clearly into the shared utility vo
 
 When markup is repeated, prefer extracting it into a component, template, or partial rather than repeating long combinations of utility classes.
 
-### Migration status
+### Styling boundaries
 
-The utility-based styling model is being introduced incrementally. Existing component stylesheets remain in place until each component is migrated. Shared design tokens and utilities are provided through `lib/style.css`; the demo keeps only its page-specific tokens.
+Utility classes are the default for reusable, property-oriented layout and presentation in component markup. Shared values belong in design tokens. Component stylesheets remain responsible for component-specific visuals, interaction states, SVG presentation, and rules that depend on the component's internal structure. The demo owns page layout and responsive behavior; the library does not impose page-level layout on its consumers.
 
 ## Development
 
